@@ -41,7 +41,7 @@ A zone folder holds `zone.json` and the zone's terrain. Regions are named `<x>-<
 
 A zone's `showcase` lays out every block and piece of a pack from [content/catalogue.js](../content/catalogue.js), so a new piece shows after the next bake without being placed by hand. The Hearthmere Test Field, `?zone=kitfield`, shows the `hearthmere` pack on flat ground.
 
-1. A room of stone, with a plank floor, a slate roof and a doorway facing +z, stands at the corner. A candelabra in each corner lights it. Inside, a small sample of each of the pack's blocks stands in rows, followed by each of its objects, so they can be judged by lamplight.
+1. A room of stone, with a plank floor, a slate roof and a doorway 4 cubes wide facing +z, stands at the corner. A candelabra in each corner lights it. Inside, a small sample of each of the pack's blocks stands in rows, followed by each of its objects, so they can be judged by lamplight.
 2. In the open, south of the room, a sample wall 4 cubes wide and 6 high shows each block, so it can be judged by day and by moonlight.
 3. The pack's prefabs and objects follow in rows, one or more for each type in the catalogue's order.
 
@@ -94,7 +94,7 @@ The bake writes `zones/<id>/index.json` and one file per region, `zones/<id>/<x>
 
 ## Prefabs and Runs
 
-A prefab is a prop built at the origin, facing +z, at a scale of 1. The bake runs each prefab function once and records its blocks, its colliders and the light spots where lamps hang. Species such as `pine`, `oak`, `deadTree`, `rock`, `bush`, `weeds` and `grave` bake eight variants each, seeded apart, so a forest repeats a species without repeating one shape.
+A prefab is a prop built at the origin, facing +z, at a scale of 1. The bake runs each prefab function once and records its blocks, its colliders and the light spots where lamps hang. Species such as `pine`, `oak`, `deadTree`, `rock`, `bush`, `weeds` and `grave` bake eight variants each, seeded apart, so a forest repeats a species without repeating one shape. The `appleTree` and `autumnOak` are oaks in fruiting and autumn leaves, the `berryBush` is a bush in berry leaves, and the `bramble` sprawls low and wide. The `ivy` prefab stands one cube deep against a wall behind it, and the `haystack` rounds to its top. Reeds are a fine-cube object, `reeds`, so their stalks stay thin.
 
 | Prefab functions return | Used for |
 |---|---|

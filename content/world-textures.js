@@ -68,4 +68,11 @@ export const TEXTURES =
     { name: "print", seed: 1154, paint: (r, a, random) => Surfaces.print(r, a, random, "#cdbf98") },
     { name: "wax", seed: 1167, paint: (r, a, random) => Surfaces.wax(r, a, random, "#d8ccae") },
     { name: "wicker", seed: 1180, paint: (r, a, random) => Surfaces.wicker(r, a, random, "#8a6e3e") },
+    { name: "berryLeaves", seed: 1193, paint: (r, a, random) => Surfaces.berryLeaves(r, a, random) },
+    { name: "fruitLeaves", seed: 1206, paint: (r, a, random) => Surfaces.fruitLeaves(r, a, random) },
+    { name: "autumnLeaves", seed: 1219, paint: (r, a, random) => Surfaces.leaves(r, a, random, "#7e4218") },
+    { name: "ivy", seed: 1232, paint: (r, a, random) => Surfaces.ivy(r, a, random) },
+    { name: "bramble", seed: 1245, paint: (r, a, random) => Surfaces.bramble(r, a, random) },
+    { name: "reeds", seed: 1258, paint: (r, a, random) => Surfaces.reeds(r, a, random) },
+    { name: "hay", seed: 1271, paint: (r, a, random) => Surfaces.hay(r, a, random) },
 ];

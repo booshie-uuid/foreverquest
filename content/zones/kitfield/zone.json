@@ -4,7 +4,7 @@
     "welcome": [
         "You arrive in the Hearthmere Test Field, where the Hearthmere kit is laid out."
     ],
-    "columns": 96,
+    "columns": 128,
     "height": 64,
     "base": 16,
     "water": 8,
@@ -34,7 +34,7 @@
     },
     "spawn": {
         "x": 0,
-        "z": 7,
+        "z": 19,
         "heading": 3.141593
     },
     "people": {

@@ -12,4 +12,11 @@ export const BLOCKS =
     pottery: { faces: { all: "pottery" } },
     linen: { faces: { all: "linen" } },
     apple: { faces: { all: "apple" } },
+    berryLeaves: { faces: { all: "berryLeaves" }, kind: "clear" },
+    fruitLeaves: { faces: { all: "fruitLeaves" }, kind: "clear" },
+    autumnLeaves: { faces: { all: "autumnLeaves" }, kind: "clear" },
+    ivy: { faces: { all: "ivy" }, kind: "clear" },
+    bramble: { faces: { all: "bramble" }, kind: "clear" },
+    reeds: { faces: { all: "reeds" }, kind: "clear" },
+    hay: { faces: { all: "hay" } },
 };

@@ -24,7 +24,7 @@ function named(props)
 
 describe("Showcase", () =>
 {
-    it("places a room, then a sample of each of the pack's blocks inside it and a sample wall outside, and each object in the room and in the open", () =>
+    it("places a room, then a sample of each of the pack's blocks inside it and a sample wall outside, each object in the room and in the open, and one variant of each prefab in the open", () =>
     {
         const problems = [];
         const shown = Showcase.expand(SHOWCASE, context, "Zone", problems);
@@ -36,7 +36,8 @@ describe("Showcase", () =>
         assert.equal(shown.props[0].prefab, "showcase.room");
         assert.ok(blocks.length > 0 && pieces.length > 0, "The Hearthmere pack is empty");
         assert.deepEqual(blocks.filter((id) => count("showcase.small." + id) !== 1 || count("showcase." + id) !== 1), []);
-        assert.deepEqual(pieces.filter((id) => count(id) !== 2), []);
+        assert.deepEqual(pieces.filter((id) => context.objects[id] && count(id) !== 2), []);
+        assert.deepEqual([...new Set(pieces.filter((id) => !context.objects[id]).map((id) => id.split(".")[0]))].filter((base) => named(shown.props).filter((name) => name.split(".")[0] === base).length !== 1), []);
         assert.equal(count("candelabra"), 4);
     });
 

@@ -9,7 +9,7 @@ export const BLOCK_TYPES =
     metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass"] },
     glass: { label: "Glass", ids: ["window", "clearGlass", "leadedGlass", "stainedGlass", "grimyGlass", "glassGreen", "glassBrown"] },
     cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print"] },
-    plants: { label: "Plants", ids: ["needles", "leaves", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple"] },
+    plants: { label: "Plants", ids: ["needles", "leaves", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay"] },
     light: { label: "Light", ids: ["embers", "wax"] },
 };
 
@@ -21,7 +21,7 @@ export const PIECE_TYPES =
     lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce"] },
     faith: { label: "Faith", ids: ["altar", "cross"] },
     mechanisms: { label: "Mechanisms", ids: ["leverBase", "leverHandle", "liftPlatform", "lockedDoor", "millWheel", "portcullis"] },
-    plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "oak", "deadTree", "bush", "weeds", "rock"] },
+    plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "oak", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"] },
     structures:
     {
         label: "Structures",
@@ -40,7 +40,11 @@ export const PACKS =
     hearthmere:
     {
         label: "Hearthmere",
-        blocks: ["glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker"],
-        pieces: ["bottles", "jug", "bowl", "books", "candlestick"],
+        blocks:
+        [
+            "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
+            "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay",
+        ],
+        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
     },
 };

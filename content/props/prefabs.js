@@ -24,6 +24,10 @@ const SPECIES =
     bush: (b, random) => Props.bush(b, 0, 0, 0, 1, random),
     weeds: (b, random) => Props.weeds(b, 0, 0, 0, random),
     grave: (b, random) => Props.grave(b, 0, 0, 0, 0, random),
+    appleTree: (b, random) => Props.oak(b, 0, 0, 0, 0.9, random, "fruitLeaves"),
+    autumnOak: (b, random) => Props.oak(b, 0, 0, 0, 1, random, "autumnLeaves"),
+    berryBush: (b, random) => Props.bush(b, 0, 0, 0, 1, random, "berryLeaves"),
+    bramble: (b, random) => Props.bramble(b, 0, 0, 0, random),
 };
 
 function pedestal(b)
@@ -55,6 +59,8 @@ export const PREFABS =
     gibbet: (b) => Props.gibbet(b, 0, 0, 0, 0),
     chapel: (b) => Props.chapel(b, 0, 0, 0, 0),
     archway: (b) => Props.archway(b, 0, 0, 0, 0),
+    ivy: (b) => Props.ivy(b, 0, 0, 0),
+    haystack: (b) => Props.haystack(b, 0, 0, 0),
     landing: (b) => Props.landing(b, 0, 0, 0, 0),
     bridge: (b) => Props.bridge(b, 0, 0, 0, 0),
     ...Buildings.PREFABS,

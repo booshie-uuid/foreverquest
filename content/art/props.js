@@ -510,19 +510,19 @@ export function pine(builder, x, y, z, scale, random)
     return { x, z, radius: 0.35 * scale };
 }
 
-export function oak(builder, x, y, z, scale, random)
+export function oak(builder, x, y, z, scale, random, foliage = "leaves")
 {
     const put = placed(builder, x, y, z, random.range(0, Math.PI / 2));
     const trunk = 2.0 * scale;
 
     put([0.5 * scale, trunk, 0.5 * scale], [0, trunk / 2, 0], "bark");
-    put([2.6 * scale, 1.6 * scale, 2.6 * scale], [0, trunk + 0.6 * scale, 0], "leaves");
+    put([2.6 * scale, 1.6 * scale, 2.6 * scale], [0, trunk + 0.6 * scale, 0], foliage);
 
     for(let i = 0; i < 4; i++)
     {
         const size = random.range(1.0, 1.5) * scale;
 
-        put([size, size * 0.8, size], [random.range(-1, 1) * scale, trunk + random.range(0.2, 1.4) * scale, random.range(-1, 1) * scale], "leaves");
+        put([size, size * 0.8, size], [random.range(-1, 1) * scale, trunk + random.range(0.2, 1.4) * scale, random.range(-1, 1) * scale], foliage);
     }
 
     return { x, z, radius: 0.4 * scale };
@@ -535,10 +535,48 @@ export function rock(builder, x, y, z, scale, random)
     return { x, z, radius: scale * 0.65 };
 }
 
-export function bush(builder, x, y, z, scale, random)
+export function bush(builder, x, y, z, scale, random, foliage = "leaves")
 {
-    block(builder, [0.9 * scale, 0.6 * scale, 0.8 * scale], [x, y + 0.3 * scale, z], "leaves", [0, random.range(0, 3), 0]);
-    block(builder, [0.6 * scale, 0.5 * scale, 0.6 * scale], [x + 0.35 * scale, y + 0.45 * scale, z + 0.2 * scale], "leaves", [0, random.range(0, 3), 0]);
+    block(builder, [0.9 * scale, 0.6 * scale, 0.8 * scale], [x, y + 0.3 * scale, z], foliage, [0, random.range(0, 3), 0]);
+    block(builder, [0.6 * scale, 0.5 * scale, 0.6 * scale], [x + 0.35 * scale, y + 0.45 * scale, z + 0.2 * scale], foliage, [0, random.range(0, 3), 0]);
+}
+
+export function bramble(builder, x, y, z, random)
+{
+    for(let i = 0; i < 4; i++)
+    {
+        const width = random.range(0.6, 1.0);
+
+        block(builder, [width, random.range(0.3, 0.6), width * random.range(0.6, 1)], [x + random.range(-0.6, 0.6), y + 0.2, z + random.range(-0.5, 0.5)], "bramble", [0, random.range(0, 3), 0]);
+    }
+}
+
+// Stands against a wall behind it, along -z.
+export function ivy(builder, x, y, z)
+{
+    block(builder, [1.4, 1.4, 1 / 3], [x, y + 0.7, z - 1 / 6], "ivy");
+    block(builder, [0.7, 0.35, 1 / 3], [x - 0.35, y + 1.55, z - 1 / 6], "ivy");
+    block(builder, [0.35, 0.7, 1 / 3], [x + 0.5, y + 1.7, z - 1 / 6], "ivy");
+}
+
+// Each layer is a cross of two boxes, so its corners fall away; whole even
+// widths keep every layer on whole cubes.
+export function haystack(builder, x, y, z)
+{
+    const CUBE = 1 / 3;
+    const layers = [[6, 6, 2], [6, 4, 2], [4, 4, 1], [4, 2, 1], [2, 2, 1]];
+    let bottom = 0;
+
+    for(const [wide, narrow, up] of layers)
+    {
+        const height = up * CUBE;
+
+        block(builder, [wide * CUBE, height, narrow * CUBE], [x, y + bottom + height / 2, z], "hay");
+        block(builder, [narrow * CUBE, height, wide * CUBE], [x, y + bottom + height / 2, z], "hay");
+        bottom += height;
+    }
+
+    return { x, z, radius: 1.0 };
 }
 
 export function weeds(builder, x, y, z, random)

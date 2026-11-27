@@ -397,6 +397,98 @@ export function leaves(raster, target, random, colour = "#3a3f24")
     }
 }
 
+// Clusters of two to four berries over the leaves.
+export function berryLeaves(raster, target, random, colour = "#3a3f24", berry = "#8a1c22")
+{
+    leaves(raster, target, random, colour);
+
+    for(let i = 0; i < target.w * target.h * 0.006; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        for(const [dx, dy] of [[0, 0], [1, 1], [-1, 1], [0, 2]].slice(0, 2 + Math.floor(random.next() * 3)))
+        {
+            Pixels.dot(raster, target, x + dx, y + dy, tone(berry, random, 0.2));
+        }
+
+        Pixels.dot(raster, target, x, y, Colour.shade(berry, 1.5));
+    }
+}
+
+// Fruit three texels across, lit at the top left, among the leaves.
+export function fruitLeaves(raster, target, random, colour = "#3a3f24", fruit = "#9a2c22")
+{
+    leaves(raster, target, random, colour);
+
+    for(let i = 0; i < target.w * target.h * 0.003; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const tint = Colour.mix(fruit, "#8a8a2c", random.next() * 0.4);
+
+        for(const [dx, dy] of [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]]) { Pixels.dot(raster, target, x + dx, y + dy, tint); }
+
+        Pixels.dot(raster, target, x + 1, y + 2, Colour.shade(tint, 0.7));
+        Pixels.dot(raster, target, x, y + 1, Colour.shade(tint, 1.35));
+    }
+}
+
+// Dense, dark, glossy leaves of three lobes, with lighter veins.
+export function ivy(raster, target, random, colour = "#24321c")
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.6), random, 0.3);
+
+    for(let i = 0; i < target.w * target.h * 0.09; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const leaf = Colour.shade(colour, 0.85 + random.next() * 0.5);
+
+        for(const [dx, dy] of [[0, 0], [2, 0], [1, 1], [0, 1], [2, 1], [1, 2]]) { Pixels.dot(raster, target, x + dx, y + dy, leaf); }
+
+        Pixels.dot(raster, target, x + 1, y + 1, Colour.shade(leaf, 1.45));
+    }
+}
+
+// Arching thorny canes over dark leaves, with a few blackberries.
+export function bramble(raster, target, random, colour = "#2e3220", cane = "#3a2428")
+{
+    leaves(raster, target, random, colour);
+    strokes(raster, target, random, [cane, Colour.shade(cane, 1.2)], target.w * 0.25, 3, 7, 1, 1);
+    strokes(raster, target, random, [cane, Colour.shade(cane, 1.2)], target.w * 0.15, 3, 7, -1, 1);
+    Pixels.speckle(raster, target, ["#1e1420", "#2a1a2c"], 0.012, random);
+}
+
+// Upright stalks, green below and dry above, with a few seed heads.
+export function reeds(raster, target, random, colour = "#5e6236", dry = "#8a7a4a")
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.5), random, 0.3);
+
+    for(let x = 0; x < target.w; x++)
+    {
+        if(random.next() < 0.35) { continue; }
+
+        const stalk = Colour.mix(colour, dry, random.next());
+
+        for(let y = 0; y < target.h; y++) { Pixels.dot(raster, target, x, y, tone(Colour.mix(stalk, dry, (target.h - y) / target.h * 0.5), random, 0.12)); }
+    }
+
+    Pixels.speckle(raster, target, ["#4a3a22"], 0.006, random);
+}
+
+// Loose strands lying every way, paler and messier than thatch.
+export function hay(raster, target, random, colour = "#a08a48")
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.7), random, 0.2);
+
+    const tones = [Colour.shade(colour, 0.85), colour, Colour.shade(colour, 1.18), Colour.shade(colour, 1.3)];
+
+    strokes(raster, target, random, tones, target.w * target.h * 0.07, 3, 9, 1, 0);
+    strokes(raster, target, random, tones, target.w * target.h * 0.01, 2, 4, 1, 1);
+    strokes(raster, target, random, tones, target.w * target.h * 0.01, 2, 4, -1, 1);
+}
+
 
 /******************************************************************************/
 /* SMALL OBJECTS                                                              */

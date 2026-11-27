@@ -3,7 +3,7 @@ const GAP = 1;
 const WIDTH = 24;
 const ROOM_WIDTH = 8;
 const STOREY = 9;
-const DOOR = [2, 7];
+const DOOR = [4, 7];
 const ROOM = { floor: "planks", wall: "stone", roof: "slate" };
 const LAMP = "candelabra";
 
