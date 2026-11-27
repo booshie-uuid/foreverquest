@@ -67,5 +67,34 @@
         "x": -14,
         "z": -14
     },
-    "props": []
+    "props": [
+        {
+            "construct": "armour",
+            "x": 2,
+            "z": -12,
+            "angle": 0,
+            "wake": {}
+        },
+        {
+            "construct": "gargoyle",
+            "x": 5,
+            "z": -12,
+            "angle": 0,
+            "wake": {}
+        },
+        {
+            "construct": "golem",
+            "x": 8,
+            "z": -12,
+            "angle": 0,
+            "wake": {}
+        },
+        {
+            "construct": "mimic",
+            "x": 11,
+            "z": -12,
+            "angle": 0,
+            "wake": {}
+        }
+    ]
 }

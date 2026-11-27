@@ -75,4 +75,8 @@ export const TEXTURES =
     { name: "bramble", seed: 1245, paint: (r, a, random) => Surfaces.bramble(r, a, random) },
     { name: "reeds", seed: 1258, paint: (r, a, random) => Surfaces.reeds(r, a, random) },
     { name: "hay", seed: 1271, paint: (r, a, random) => Surfaces.hay(r, a, random) },
+    { name: "plateSteel", seed: 1284, paint: (r, a, random) => Surfaces.plateSteel(r, a, random) },
+    { name: "weatheredStone", seed: 1297, paint: (r, a, random) => Surfaces.weatheredStone(r, a, random) },
+    { name: "carvedStone", seed: 1310, paint: (r, a, random) => Surfaces.carvedStone(r, a, random) },
+    { name: "oak", seed: 1323, paint: (r, a, random) => Surfaces.planks(r, a, random, "#5e4228") },
 ];

@@ -184,6 +184,8 @@ describe("Edit sessions", () =>
         const shown = session.zone.props.length;
         const answer = await session.apply([{ type: "move", prop: shown, by: [3, 0, 0], turns: 0 }, { type: "delete", prop: shown + 1 }]);
 
+        assert.ok(shown > 0, "The field's own constructs come before its showcase");
+
         assert.equal(JSON.stringify(session.zone), before);
         assert.equal(answer.messages.length, 2);
         assert.match(answer.messages[0], /showcase/);

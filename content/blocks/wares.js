@@ -9,4 +9,8 @@ export const BLOCKS =
     print: { faces: { all: "print" } },
     wax: { faces: { all: "wax" } },
     wicker: { faces: { all: "wicker" } },
+    plateSteel: { faces: { all: "plateSteel" } },
+    weatheredStone: { faces: { all: "weatheredStone" }, weathers: ["moss", "grime"] },
+    carvedStone: { faces: { all: "carvedStone" }, weathers: ["moss", "cracks"] },
+    oak: { faces: { all: "oak" } },
 };

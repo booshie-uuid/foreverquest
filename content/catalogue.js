@@ -4,9 +4,9 @@
 export const BLOCK_TYPES =
 {
     ground: { label: "Ground", ids: ["grass", "moss", "earth", "mud", "sand", "cobble", "rock", "water"] },
-    stone: { label: "Stone", ids: ["stone", "rubble", "slab", "slate", "plaster", "pottery", "glaze"] },
-    wood: { label: "Wood", ids: ["timber", "planks", "oldPlanks", "bark", "thatch", "polishedWood", "wicker"] },
-    metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass"] },
+    stone: { label: "Stone", ids: ["stone", "rubble", "slab", "slate", "plaster", "pottery", "glaze", "weatheredStone", "carvedStone"] },
+    wood: { label: "Wood", ids: ["timber", "planks", "oldPlanks", "bark", "thatch", "polishedWood", "wicker", "oak"] },
+    metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass", "plateSteel"] },
     glass: { label: "Glass", ids: ["window", "clearGlass", "leadedGlass", "stainedGlass", "grimyGlass", "glassGreen", "glassBrown"] },
     cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print"] },
     plants: { label: "Plants", ids: ["needles", "leaves", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay"] },
@@ -43,8 +43,8 @@ export const PACKS =
         blocks:
         [
             "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
-            "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay",
+            "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone", "oak",
         ],
-        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
+        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
     },
 };

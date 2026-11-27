@@ -269,6 +269,42 @@ export function slab(raster, target, random, colour = "#7a776e")
     Pixels.speckle(raster, target, ["#4a5438", "#5c6440"], 0.01, random);
 }
 
+// Dressed stone left out in the weather: pale lichen, and dark streaks where
+// rain runs down.
+export function weatheredStone(raster, target, random, colour = "#76726a")
+{
+    Pixels.grit(raster, target, colour, random, 0.1);
+    blots(raster, target, random, Colour.shade(colour, 0.9), 6, 3, 9);
+    strokes(raster, target, random, [Colour.shade(colour, 0.62), Colour.shade(colour, 0.72)], target.w * 0.8, 6, 18, 0, 1);
+    blots(raster, target, random, "#9a9a62", 10, 1, 2.5);
+    blots(raster, target, random, "#62704a", 8, 1, 2);
+    Pixels.speckle(raster, target, ["#8a8a68", Colour.shade(colour, 0.6)], 0.01, random);
+}
+
+// Great blocks a cube high and two to three wide, chisel marks across their
+// faces, and a few faint carved signs.
+export function carvedStone(raster, target, random, colour = "#6a655c")
+{
+    const heights = new Array(target.h / CUBE).fill(CUBE);
+
+    courses(raster, target, random, colour, heights, (rng) => lengths(target.w / HALF, 4, 6, rng).map((halves) => halves * HALF), 0.24);
+    strokes(raster, target, random, [Colour.shade(colour, 0.86)], target.w * target.h * 0.015, 2, 3, 1, 1);
+    strokes(raster, target, random, [Colour.shade(colour, 0.5)], target.w * 0.2, 3, 7, 1, 1);
+    blots(raster, target, random, "#4a5238", 9, 1.5, 4);
+    blots(raster, target, random, "#3a3e2c", 4, 1, 2.5);
+
+    for(let i = 0; i < 7; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const mark = Colour.shade(colour, 0.58);
+
+        Pixels.rect(raster, target, x + 1, y, 1, 5, mark);
+        Pixels.rect(raster, target, x, y + 1 + Math.floor(random.next() * 3), 3, 1, mark);
+        Pixels.dot(raster, target, x + (random.next() < 0.5 ? 0 : 2), y + 4, mark);
+    }
+}
+
 export function plaster(raster, target, random, colour = "#8c836f")
 {
     Pixels.grit(raster, target, colour, random, 0.08);
@@ -611,6 +647,34 @@ export function iron(raster, target, random, colour = "#2a2a2c")
     Pixels.grit(raster, target, colour, random, 0.24);
     blots(raster, target, random, "#3a2a22", 4, 2, 5);
     Pixels.speckle(raster, target, [Colour.shade(colour, 1.6)], 0.01, random);
+}
+
+// Worn steel in plates that overlap in bands a cube high, each lit along its
+// top edge and dark at the seam below, with rivets along the top.
+export function plateSteel(raster, target, random, colour = "#5e6166")
+{
+    steel(raster, target, random, colour);
+
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            if(y % CUBE === CUBE - 1 || x % (CUBE * 2) === CUBE * 2 - 1) { Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.45)); }
+            else if(y % CUBE === 0) { Pixels.dot(raster, target, x, y, Colour.shade(colour, 1.22)); }
+        }
+    }
+
+    for(let y = 2; y < target.h; y += CUBE)
+    {
+        for(let x = 3; x < target.w; x += 6)
+        {
+            Pixels.dot(raster, target, x, y, Colour.shade(colour, 1.5));
+            Pixels.dot(raster, target, x, y + 1, Colour.shade(colour, 0.6));
+        }
+    }
+
+    blots(raster, target, random, "#5a3a24", 5, 1, 2.5);
+    Pixels.speckle(raster, target, ["#6a4428", "#3e3a36"], 0.012, random);
 }
 
 // Worn plate steel: grey, with fine scratches, a little rust and grime.

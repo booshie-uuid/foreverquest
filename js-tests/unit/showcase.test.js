@@ -1,5 +1,7 @@
 import * as Blocks from "../../tools/bake/blocks.js";
 import * as Catalogue from "../../tools/bake/catalogue.js";
+import * as Constructs from "../../tools/bake/constructs.js";
+import * as Models from "../../tools/bake/models.js";
 import * as Objects from "../../tools/bake/objects.js";
 import * as Props from "../../tools/bake/props.js";
 import * as Showcase from "../../tools/bake/showcase.js";
@@ -13,7 +15,7 @@ import { describe, it } from "node:test";
 const FOLDER = path.resolve(import.meta.dirname, "..", "..", "content", "zones", "kitfield");
 const context = {};
 
-for(const baker of [WorldTextures, Blocks, Props, Objects, Catalogue]) { await baker.bake([], context); }
+for(const baker of [WorldTextures, Blocks, Models, Props, Objects, Catalogue, Constructs]) { await baker.bake([], context); }
 
 const SHOWCASE = { pack: "hearthmere", x: -14, z: -14 };
 
@@ -65,7 +67,8 @@ describe("Showcase", () =>
         const baked = await Zones.bakeZone(zone, FOLDER, await Zones.loadPeople(), context, "Zone", problems);
         const room = baked.index.objects.find((entry) => entry.name === "showcase.room").box;
         const outside = Showcase.expand(zone.showcase, context, "Zone", []).props.findIndex((prop) => /^showcase\.(?!small\.|room$)/.test(prop.prefab ?? ""));
-        const inRoom = baked.index.objects.filter((entry) => entry.object && entry.prop < outside);
+        const own = zone.props.length;
+        const inRoom = baked.index.objects.filter((entry) => entry.object && entry.prop >= own && entry.prop < own + outside);
         const isInside = (box) => box[0] > room[0] && box[2] > room[2] && box[3] < room[3] && box[5] < room[5] && box[4] < room[4];
 
         assert.deepEqual(problems, []);
