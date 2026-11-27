@@ -37,7 +37,7 @@ export function expand(showcase, context, where, problems)
     const props = [{ prefab: "showcase.room", x: room.x, z: room.z, angle: 0 }];
 
     prefabs["showcase.room"] = roomPrefab(across, deep);
-    props.push(...layout([...samples, ...objects], room.x - across / 2 + GAP, room.z - deep / 2 + GAP, ROOM_WIDTH).props);
+    props.push(...layout([...samples, ...objects], room.x - across / 2 + GAP, room.z - deep / 2 + GAP, ROOM_WIDTH).props.map((prop) => (context.objects[prop.object]?.hangs ? { ...prop, on: "ceiling" } : prop)));
 
     if(context.objects[LAMP])
     {
@@ -49,7 +49,8 @@ export function expand(showcase, context, where, problems)
 
     let top = room.z + deep / 2 + CUBE + 2 * GAP;
     const walls = blocks.map((id) => prefabItem("showcase." + id, sample(prefabs, "showcase." + id, id, [4, 6, 1])));
-    const rows = [walls, ...catalogue.pieceTypes.map(([type]) => pieces.filter((piece) => piece.type === type).map((piece) => itemOf(piece.id, context)))];
+    const standing = pieces.filter((piece) => !context.objects[piece.id]?.hangs);
+    const rows = [walls, ...catalogue.pieceTypes.map(([type]) => standing.filter((piece) => piece.type === type).map((piece) => itemOf(piece.id, context)))];
 
     for(const items of rows.filter((row) => row.length > 0))
     {

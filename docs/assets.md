@@ -139,8 +139,9 @@ An object is a thing built from fine cubes, eight to a world cube's edge, such a
 | `palette` | The block ids the fine cubes use, after a first `null` for no cube |
 | `runs` | Pairs of a palette index and a count, over the fine cubes in order of y, then z, then x, counted from the object's lower corner |
 | `isSolid` | Optional. `false` lets entities walk through the object; it defaults to `true` |
-| `lights` | Optional. A list of the object's cells, each as `[x, y, z]` in world cubes, that give lamp light, such as the cell holding a lamp post's lantern or an altar's candles |
+| `lights` | Optional. A list of the object's cells, each as `[x, y, z]` in world cubes, that give lamp light, such as the cell holding a lamp post's lantern or an altar's candles; only a solid object's lights give light |
 | `glow` | Optional, for an object with lights. The colour of its light, by name from [content/light-colours.js](../content/light-colours.js); `candle` is the default |
+| `hangs` | Optional. `true` for an object that hangs from a ceiling, such as a string of onions: the editor's Place tool hangs it from the ceiling above the cell clicked, and a showcase hangs it in its room only |
 
 A fine cube takes the textures of its block type, so a timber fine cube shows end grain on top. The bake fails on runs that do not fill the object's cells exactly, so an object never reaches beyond the cubes it claims; on an unknown block; and on a mesh of more than 6,000 triangles. The game builds each object's mesh once at load with [js/render/fine-mesher.js](../js/render/fine-mesher.js), which merges the faces of each texture into rectangles; the bake uses the same module to count the triangles. To place an object, add `{ object, x, z, angle }` to a zone's `props`; [World](world.md#fine-cube-objects) describes placement.
 

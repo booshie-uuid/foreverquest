@@ -464,6 +464,7 @@ export class Bench
         if(this.object.isSolid === false) { data.isSolid = false; }
         if(this.lights.length > 0) { data.lights = this.lights; }
         if(this.object.glow && this.lights.length > 0) { data.glow = this.object.glow; }
+        if(this.object.hangs) { data.hangs = true; }
 
         return data;
     }

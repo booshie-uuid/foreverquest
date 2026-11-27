@@ -79,4 +79,8 @@ export const TEXTURES =
     { name: "weatheredStone", seed: 1297, paint: (r, a, random) => Surfaces.weatheredStone(r, a, random) },
     { name: "carvedStone", seed: 1310, paint: (r, a, random) => Surfaces.carvedStone(r, a, random) },
     { name: "oak", seed: 1323, paint: (r, a, random) => Surfaces.planks(r, a, random, "#5e4228") },
+    { name: "bread", seed: 1336, paint: (r, a, random) => Surfaces.bread(r, a, random) },
+    { name: "cheese", seed: 1349, paint: (r, a, random) => Surfaces.cheese(r, a, random) },
+    { name: "onion", seed: 1362, paint: (r, a, random) => Surfaces.onion(r, a, random) },
+    { name: "herbs", seed: 1375, paint: (r, a, random) => Surfaces.leaves(r, a, random, "#56603a") },
 ];

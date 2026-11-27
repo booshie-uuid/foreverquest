@@ -52,7 +52,7 @@ Select picks a placement: a prefab, a run such as a wall, an object, a construct
 | Ctrl+↑ | Select the building that a part belongs to |
 | Escape | Stop linking, or clear the selection; in Place, go back to Select; in Capture, put the box away |
 
-The palette lists the prefabs, the objects, the buildings or the constructs, chosen in a drop-down under its search. The first three lists can show a single type or a single pack, as the Blocks palette can. Selecting a placement in the world finds it in the palette: the palette opens its list, shows every type and pack if they hide it, and scrolls to it. A middle click in Cubes mode finds the block in the Blocks palette the same way. Choosing a name in the palette switches to Place, where each click adds that piece at the pointer and a box shows the cells it will take. Choosing the name again puts it down.
+The palette lists the prefabs, the objects, the buildings or the constructs, chosen in a drop-down under its search. The first three lists can show a single type or a single pack, as the Blocks palette can. Selecting a placement in the world finds it in the palette: the palette opens its list, shows every type and pack if they hide it, and scrolls to it. A middle click in Cubes mode finds the block in the Blocks palette the same way. Choosing a name in the palette switches to Place, where each click adds that piece at the pointer and a box shows the cells it will take. An object that hangs, such as a string of onions, hangs from the ceiling above the cell clicked, or stands there where nothing is above it. Choosing the name again puts it down.
 
 #### Movers and Triggers
 

@@ -547,6 +547,28 @@ function smooth(raster, target, random, colour, swell, spread)
     }
 }
 
+// A baked crust with pale scores across it and a dusting of flour.
+export function bread(raster, target, random, colour = "#8a5a2a")
+{
+    smooth(raster, target, random, colour, 0.12, 0.08);
+    strokes(raster, target, random, [Colour.shade(colour, 1.35)], target.w * 0.3, 3, 6, 1, 1);
+    Pixels.speckle(raster, target, ["#c8b890"], 0.02, random);
+}
+
+// A waxed rind with a few small holes.
+export function cheese(raster, target, random, colour = "#cdb872")
+{
+    smooth(raster, target, random, colour, 0.06, 0.04);
+    Pixels.speckle(raster, target, [Colour.shade(colour, 0.7)], 0.01, random);
+}
+
+// Papery skins with fine lines from root to stalk.
+export function onion(raster, target, random, colour = "#a8702a")
+{
+    smooth(raster, target, random, colour, 0.1, 0.06);
+    strokes(raster, target, random, [Colour.shade(colour, 0.78), Colour.shade(colour, 1.2)], target.w * 0.8, 3, 8, 0, 1);
+}
+
 export function bottleGlass(raster, target, random, colour)
 {
     smooth(raster, target, random, colour, 0.1, 0.03);

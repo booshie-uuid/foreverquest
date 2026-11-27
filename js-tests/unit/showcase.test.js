@@ -26,7 +26,7 @@ function named(props)
 
 describe("Showcase", () =>
 {
-    it("places a room, then a sample of each of the pack's blocks inside it and a sample wall outside, each object in the room and in the open, and one variant of each prefab in the open", () =>
+    it("places a room, then a sample of each of the pack's blocks inside it and a sample wall outside, each object in the room and in the open, a hanging object only in the room, from its ceiling, and one variant of each prefab in the open", () =>
     {
         const problems = [];
         const shown = Showcase.expand(SHOWCASE, context, "Zone", problems);
@@ -38,7 +38,8 @@ describe("Showcase", () =>
         assert.equal(shown.props[0].prefab, "showcase.room");
         assert.ok(blocks.length > 0 && pieces.length > 0, "The Hearthmere pack is empty");
         assert.deepEqual(blocks.filter((id) => count("showcase.small." + id) !== 1 || count("showcase." + id) !== 1), []);
-        assert.deepEqual(pieces.filter((id) => context.objects[id] && count(id) !== 2), []);
+        assert.deepEqual(pieces.filter((id) => context.objects[id] && count(id) !== (context.objects[id].hangs ? 1 : 2)), []);
+        assert.deepEqual(shown.props.filter((prop) => context.objects[prop.object]?.hangs && prop.on !== "ceiling"), []);
         assert.deepEqual([...new Set(pieces.filter((id) => !context.objects[id]).map((id) => id.split(".")[0]))].filter((base) => named(shown.props).filter((name) => name.split(".")[0] === base).length !== 1), []);
         assert.equal(count("candelabra"), 4);
     });
@@ -52,6 +53,28 @@ describe("Showcase", () =>
         assert.ok(!named(Showcase.expand(SHOWCASE, context, "Zone", []).props).includes("cart"));
     });
 
+    it("keeps an object's hangs through the bake, and refuses one that is not true", () =>
+    {
+        const problems = [];
+        const blocks = new Map(context.blocks.map((block) => [block.id, block]));
+        const data = JSON.parse(fs.readFileSync(path.join(FOLDER, "..", "..", "objects", "onionString.json"), "utf8"));
+
+        assert.equal(Objects.bakeData("onionString", data, blocks, "Object", problems).hangs, true);
+        assert.equal(Objects.bakeData("onionString", { ...data, hangs: "yes" }, blocks, "Object", problems), null);
+        assert.deepEqual(problems, ["Object needs hangs to be true, or left out"]);
+    });
+
+    it("stands a hanging object on the ground where no ceiling is above it", async () =>
+    {
+        const problems = [];
+        const zone = JSON.parse(fs.readFileSync(path.join(FOLDER, "zone.json"), "utf8"));
+        const open = { ...zone, props: [{ object: "onionString", x: 18, z: 18, on: "ceiling", angle: 0 }] };
+        const baked = await Zones.bakeZone(open, FOLDER, await Zones.loadPeople(), context, "Zone", problems);
+
+        assert.deepEqual(problems, []);
+        assert.equal(baked.index.objects.find((entry) => entry.prop === 0).y, 0);
+    });
+
     it("reports an unknown pack", () =>
     {
         const problems = [];
@@ -60,7 +83,7 @@ describe("Showcase", () =>
         assert.deepEqual(problems, ["Zone shows an unknown pack: nowhere"]);
     });
 
-    it("bakes the Hearthmere Test Field with every object of the room inside its walls, under its roof", async () =>
+    it("bakes the Hearthmere Test Field with every object of the room inside its walls, under its roof, and each hanging object up against the ceiling", async () =>
     {
         const problems = [];
         const zone = JSON.parse(fs.readFileSync(path.join(FOLDER, "zone.json"), "utf8"));
@@ -74,5 +97,9 @@ describe("Showcase", () =>
         assert.deepEqual(problems, []);
         assert.ok(inRoom.length > 0);
         assert.deepEqual(inRoom.filter((entry) => !isInside(entry.box)).map((entry) => entry.object), []);
+        const isUnderCeiling = ([x0, , z0, , y1]) => baked.placed.get(((y1 + 1) * zone.columns + z0) * zone.columns + x0) > 0;
+
+        assert.deepEqual(inRoom.filter((entry) => context.objects[entry.object].hangs && !isUnderCeiling(entry.box)).map((entry) => entry.object), [], "A hanging object does not reach the ceiling");
+        assert.ok(inRoom.some((entry) => entry.object === "onionString") && inRoom.some((entry) => entry.object === "herbBundles"));
     });
 });

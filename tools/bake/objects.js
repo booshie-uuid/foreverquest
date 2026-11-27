@@ -37,7 +37,8 @@ export function bake(problems, context)
 }
 
 // An object holds its `cells`, `palette` and `runs` as the bake writes them,
-// with an optional `isSolid`, `lights` and `glow`.
+// with an optional `isSolid`, `lights`, `glow` and `hangs`, which marks an
+// object that hangs from a ceiling.
 export function bakeData(id, data, blocks, where, problems)
 {
     const before = problems.length;
@@ -75,6 +76,7 @@ function finish(object, grid, blocks, where, problems, before)
     if(grid.count === 0) { problems.push(where + " has no fine cubes"); }
     if(object.lights !== undefined && !(Array.isArray(object.lights) && object.lights.every((cell) => isCellOf(cell, cells)))) { problems.push(where + " needs its lights to be a list of its cells, each as [x, y, z]"); }
     if(object.glow !== undefined && !(object.lights && LightColours.LIGHT_COLOURS[object.glow])) { problems.push(where + " needs lights and a glow from light-colours.js, not " + object.glow); }
+    if(object.hangs !== undefined && object.hangs !== true) { problems.push(where + " needs hangs to be true, or left out"); }
     if(problems.length > before) { return null; }
 
     const mesh = FineMesher.mesh(grid, (block) => blocks.get(block).faces, WorldTextures.TEXELS_PER_METRE / WorldTextures.SIZE);
@@ -86,6 +88,7 @@ function finish(object, grid, blocks, where, problems, before)
 
     if(object.lights) { baked.lights = object.lights; }
     if(object.glow) { baked.glow = object.glow; }
+    if(object.hangs) { baked.hangs = true; }
 
     return baked;
 }

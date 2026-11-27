@@ -267,7 +267,7 @@ export function placeObjects(cells, zone, placements, objects, numbers, groundOf
         const row = Math.round((placement.z + half) * CUBES - along / 2);
         const middle = [column + Math.floor(across / 2), row + Math.floor(along / 2)];
         const stated = placement.y === undefined ? undefined : () => Math.round(placement.y * CUBES + zone.base);
-        const floor = { top: () => topOf(cells, zone, middle, groundOf), ceiling: () => ceilingOf(cells, zone, middle, groundOf) - height }[placement.on]?.() ?? stated?.() ?? floorOf(cells, zone, middle, groundOf);
+        const floor = { top: () => topOf(cells, zone, middle, groundOf), ceiling: () => hangingFloor(cells, zone, middle, groundOf, height) }[placement.on]?.() ?? stated?.() ?? floorOf(cells, zone, middle, groundOf);
 
         if(object.isSolid && !occupied.has(placement.object)) { occupied.set(placement.object, occupiedCells(object)); }
 
@@ -343,6 +343,14 @@ function floorOf(cells, zone, middle, groundOf)
     while(y > 0 && !isFilled(cells, zone, middle, y - 1, groundOf)) { y--; }
 
     return y;
+}
+
+// An object with no ceiling above it stands on the floor.
+function hangingFloor(cells, zone, middle, groundOf, height)
+{
+    const ceiling = ceilingOf(cells, zone, middle, groundOf);
+
+    return ceiling >= zone.height ? floorOf(cells, zone, middle, groundOf) : ceiling - height;
 }
 
 // The lowest filled cell above the floor.

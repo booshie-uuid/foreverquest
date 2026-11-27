@@ -11,14 +11,15 @@ export const BLOCK_TYPES =
     cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print"] },
     plants: { label: "Plants", ids: ["needles", "leaves", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay"] },
     light: { label: "Light", ids: ["embers", "wax"] },
+    food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs"] },
 };
 
 export const PIECE_TYPES =
 {
     furniture: { label: "Furniture", ids: ["bed", "bench", "pew", "stool", "table", "shelf", "lectern", "books", "banner", "runner"] },
     storage: { label: "Storage", ids: ["barrel", "chest", "crate", "crateLarge", "crateSmall", "crate70", "crate65", "crate55", "crate50", "sacks", "cart"] },
-    kitchen: { label: "Kitchen", ids: ["bottles", "bowl", "jug", "mugs"] },
-    lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce"] },
+    kitchen: { label: "Kitchen", ids: ["bottles", "bowl", "jug", "mugs", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack"] },
+    lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce", "candleBottle"] },
     faith: { label: "Faith", ids: ["altar", "cross"] },
     mechanisms: { label: "Mechanisms", ids: ["leverBase", "leverHandle", "liftPlatform", "lockedDoor", "millWheel", "portcullis"] },
     plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "oak", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"] },
@@ -44,7 +45,8 @@ export const PACKS =
         [
             "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
             "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone", "oak",
+            "bread", "cheese", "onion", "herbs",
         ],
-        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
+        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
     },
 };

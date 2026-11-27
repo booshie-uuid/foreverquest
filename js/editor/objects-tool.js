@@ -329,7 +329,10 @@ export class ObjectsTool
         {
             const [width, , depth] = this.cellsOf(this.adding);
 
-            placement = { [this.adding.kind]: this.adding.id, x: round((cell[0] + width / 2) / CUBES - zone.half), z: round((cell[2] + depth / 2) / CUBES - zone.half), y: round(zone.metresY(cell[1])), angle: 0 };
+            const isHanging = this.adding.kind === "object" && this.editor.content.objects[this.adding.id].hangs;
+            const height = isHanging ? { on: "ceiling" } : { y: round(zone.metresY(cell[1])) };
+
+            placement = { [this.adding.kind]: this.adding.id, x: round((cell[0] + width / 2) / CUBES - zone.half), z: round((cell[2] + depth / 2) / CUBES - zone.half), ...height, angle: 0 };
         }
         else
         {
