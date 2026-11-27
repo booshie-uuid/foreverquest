@@ -699,6 +699,36 @@ export function plateSteel(raster, target, random, colour = "#5e6166")
     Pixels.speckle(raster, target, ["#6a4428", "#3e3a36"], 0.012, random);
 }
 
+// Brass wheels with teeth around their rims, turning on steel axles, over
+// the dark of the works behind them.
+export function clockwork(raster, target, random, colour = "#9a7a34", axle = "#8a8e94")
+{
+    Pixels.grit(raster, target, "#2a2622", random, 0.2);
+
+    for(let i = 0; i < 7; i++)
+    {
+        const [cx, cy] = [random.next() * target.w, random.next() * target.h];
+        const radius = 4 + random.next() * 6;
+        const teeth = Math.round(radius * 1.6);
+
+        for(let y = Math.floor(-radius - 2); y <= radius + 2; y++)
+        {
+            for(let x = Math.floor(-radius - 2); x <= radius + 2; x++)
+            {
+                const distance = Math.hypot(x, y);
+                const isTooth = distance <= radius + 1.2 && distance > radius - 0.2 && Math.cos(Math.atan2(y, x) * teeth) > 0.2;
+                const isRim = distance <= radius && distance > radius - 1.4;
+                const isSpoke = distance < radius - 1.4 && (Math.abs(x) < 0.8 || Math.abs(y) < 0.8);
+
+                if(isTooth || isRim || isSpoke) { Pixels.dot(raster, target, cx + x, cy + y, tone(Colour.shade(colour, isTooth ? 0.85 : 1.1), random, 0.12)); }
+            }
+        }
+
+        Pixels.rect(raster, target, cx - 1, cy - 1, 2, 2, axle);
+        Pixels.dot(raster, target, cx - 1, cy - 1, Colour.shade(axle, 1.3));
+    }
+}
+
 // Worn plate steel: grey, with fine scratches, a little rust and grime.
 export function steel(raster, target, random, colour = "#5e6166")
 {

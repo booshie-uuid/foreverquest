@@ -83,4 +83,5 @@ export const TEXTURES =
     { name: "cheese", seed: 1349, paint: (r, a, random) => Surfaces.cheese(r, a, random) },
     { name: "onion", seed: 1362, paint: (r, a, random) => Surfaces.onion(r, a, random) },
     { name: "herbs", seed: 1375, paint: (r, a, random) => Surfaces.leaves(r, a, random, "#56603a") },
+    { name: "clockwork", seed: 1388, paint: (r, a, random) => Surfaces.clockwork(r, a, random) },
 ];

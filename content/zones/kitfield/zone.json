@@ -4,7 +4,7 @@
     "welcome": [
         "You arrive in the Hearthmere Test Field, where the Hearthmere kit is laid out."
     ],
-    "columns": 128,
+    "columns": 192,
     "height": 64,
     "base": 16,
     "water": 8,
@@ -34,7 +34,7 @@
     },
     "spawn": {
         "x": 0,
-        "z": 19,
+        "z": 28,
         "heading": 3.141593
     },
     "people": {
@@ -64,35 +64,35 @@
     },
     "showcase": {
         "pack": "hearthmere",
-        "x": -14,
-        "z": -14
+        "x": -24,
+        "z": -26
     },
     "props": [
         {
             "construct": "armour",
-            "x": 2,
-            "z": -12,
+            "x": 12,
+            "z": -22,
             "angle": 0,
             "wake": {}
         },
         {
             "construct": "gargoyle",
-            "x": 5,
-            "z": -12,
+            "x": 15,
+            "z": -22,
             "angle": 0,
             "wake": {}
         },
         {
             "construct": "golem",
-            "x": 8,
-            "z": -12,
+            "x": 18,
+            "z": -22,
             "angle": 0,
             "wake": {}
         },
         {
             "construct": "mimic",
-            "x": 11,
-            "z": -12,
+            "x": 21,
+            "z": -22,
             "angle": 0,
             "wake": {}
         }
