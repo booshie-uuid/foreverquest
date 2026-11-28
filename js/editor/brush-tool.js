@@ -1,5 +1,6 @@
 import * as Controls from "../ui/controls.js";
 import { BrushStroke } from "./brush-stroke.js";
+import { EditorPanel } from "./editor-panel.js";
 import { ZoneData } from "../sim/zone-data.js";
 
 const CUBES = ZoneData.CUBES_PER_METRE;
@@ -64,17 +65,13 @@ export class BrushTool
 
     groundList()
     {
-        const list = Controls.element("div", "editor-swatches");
+        const list = Controls.element("div", "editor-tiles");
 
         for(const ground of BrushStroke.GROUNDS)
         {
-            const entry = Controls.button("", () => this.set("ground", ground.id), "editor-swatch");
+            const item = { id: ground.id, label: ground.label, swatch: this.editor.icon(this.editor.blocks.number(ground.top)), isOn: this.brush.ground === ground.id };
 
-            entry.title = ground.label;
-            entry.dataset.id = ground.id;
-            entry.style.backgroundImage = "url(" + this.editor.swatch(this.editor.blocks.number(ground.top)) + ")";
-            entry.classList.toggle("is-on", this.brush.ground === ground.id);
-            list.append(entry);
+            list.append(EditorPanel.entry(item, (id) => this.set("ground", id)));
         }
 
         return list;

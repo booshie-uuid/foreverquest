@@ -62,6 +62,34 @@ describe("Brush strokes", () =>
         });
     });
 
+    it("offer only grounds whose blocks exist", () =>
+    {
+        for(const ground of BrushStroke.GROUNDS) { assert.doesNotThrow(() => [blocks.number(ground.top), blocks.number(ground.under)], ground.id); }
+    });
+
+    it("paint over the cells another ground left under its top, such as peat", () =>
+    {
+        const [cx, , cz] = MIDDLE;
+        const top = topOf(cx, cz);
+        const peat = strokeOf({ kind: "ground", ground: "peat" });
+
+        peat.dab(MIDDLE);
+
+        try
+        {
+            assert.equal(zone.blockAt(cx, top - 1, cz), blocks.number("peat"));
+
+            withStroke(strokeOf({ kind: "ground", ground: "grass" }), [MIDDLE], () =>
+            {
+                assert.deepEqual([zone.blockAt(cx, top, cz), zone.blockAt(cx, top - 1, cz)], [blocks.number("grass"), blocks.number("earth")]);
+            });
+        }
+        finally
+        {
+            zone.setCells(peat.cells().old);
+        }
+    });
+
     it("paint exactly the circle or the square when clean", () =>
     {
         const sand = blocks.number("sand");

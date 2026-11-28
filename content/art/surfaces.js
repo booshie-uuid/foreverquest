@@ -163,6 +163,191 @@ export function earth(raster, target, random, colour = "#3a2e23")
     }
 }
 
+export function trodden(raster, target, random, colour = "#3f4428", soil = "#3a2e23")
+{
+    grass(raster, target, random, colour);
+    blots(raster, target, random, soil, 7, 3, 8);
+    blots(raster, target, random, Colour.shade(soil, 1.15), 5, 2, 4);
+    Pixels.speckle(raster, target, ["#56504a", "#625b52"], 0.01, random);
+    strokes(raster, target, random, [Colour.shade(colour, 1.2), colour], target.w * target.h * 0.02, 1, 2, 0, -1);
+}
+
+export function tilled(raster, target, random, colour = "#3a2e23")
+{
+    const profile = [1.12, 1.26, 1.3, 1.2, 1.02, 0.78, 0.5, 0.42];
+
+    earth(raster, target, random, colour);
+
+    for(let x = 0; x < target.w; x++)
+    {
+        const wave = Math.round(Math.sin((x / target.w) * Math.PI * 2) * 1.2);
+
+        for(let y = 0; y < target.h; y++) { tint(raster, target, x, y, Colour.shade(colour, profile[(((y + wave) % HALF) + HALF) % HALF]), 0.7); }
+    }
+
+    for(let i = 0; i < target.w * 1.5; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const ridge = Math.floor(random.next() * (target.h / HALF)) * HALF + 1 + Math.floor(random.next() * 2);
+        const y = ridge - Math.round(Math.sin((x / target.w) * Math.PI * 2) * 1.2);
+        const clod = tone(Colour.shade(colour, 1.2), random, 0.16);
+
+        Pixels.rect(raster, target, x, y, 2, 1, clod);
+        Pixels.dot(raster, target, x, y + 1, Colour.shade(clod, 0.6));
+        Pixels.dot(raster, target, x + 1, y + 1, Colour.shade(clod, 0.6));
+    }
+}
+
+export function packedEarth(raster, target, random, colour = "#4a3c2e")
+{
+    Pixels.grit(raster, target, colour, random, 0.1);
+    blots(raster, target, random, Colour.shade(colour, 1.08), 6, 4, 9);
+    blots(raster, target, random, Colour.shade(colour, 0.9), 5, 3, 7);
+    strokes(raster, target, random, [Colour.shade(colour, 0.62)], target.w * 0.15, 2, 5, 1, 1);
+    Pixels.speckle(raster, target, ["#625b52", "#56504a", Colour.shade(colour, 1.25)], 0.015, random);
+}
+
+export function peat(raster, target, random, colour = "#2a2018")
+{
+    Pixels.grit(raster, target, colour, random, 0.24);
+
+    for(const [dx, dy] of [[1, 0], [1, 1], [1, -1]]) { strokes(raster, target, random, [Colour.shade(colour, 1.4), Colour.shade(colour, 0.6)], target.w * target.h * 0.02, 2, 4, dx, dy); }
+
+    strokes(raster, target, random, ["#5a4a36"], target.w * 0.12, 3, 7, 1, 0);
+}
+
+export function clay(raster, target, random, colour = "#5c4a3a")
+{
+    Pixels.grit(raster, target, colour, random, 0.1);
+    strokes(raster, target, random, [Colour.shade(colour, 0.88), Colour.shade(colour, 1.08)], target.h * 0.8, 6, 16, 1, 0);
+    Pixels.speckle(raster, target, [Colour.shade(colour, 0.75)], 0.01, random);
+}
+
+export function crackedClay(raster, target, random, colour = "#5c4a3a")
+{
+    const plates = [];
+
+    for(let y = 0; y < target.h; y += HALF)
+    {
+        for(let x = 0; x < target.w; x += HALF) { plates.push({ x: x + HALF * (0.15 + random.next() * 0.7), y: y + HALF * (0.15 + random.next() * 0.7), colour: tone(colour, random, 0.12) }); }
+    }
+
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            const [nearest, next] = plates.map((plate) =>
+            {
+                const dx = Math.abs(plate.x - x);
+                const dy = Math.abs(plate.y - y);
+
+                return { plate, distance: Math.hypot(Math.min(dx, target.w - dx), Math.min(dy, target.h - dy)) };
+            }).sort((a, b) => a.distance - b.distance);
+            const gap = next.distance - nearest.distance;
+
+            if(gap < 0.9) { Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.5)); }
+            else { Pixels.dot(raster, target, x, y, tone(Colour.shade(nearest.plate.colour, gap < 2.2 ? 1.12 : 1), random, 0.08)); }
+        }
+    }
+}
+
+export function gravel(raster, target, random, colours, size = [2, 3])
+{
+    Pixels.fill(raster, target, Colour.shade(colours[0], 0.4));
+
+    for(let i = 0; i < target.w * target.h * 1.6 / (size[0] * size[1]); i++)
+    {
+        const colour = tone(pick(colours, random), random, 0.16);
+        const w = size[0] + Math.floor(random.next() * (size[1] - size[0] + 1));
+        const h = Math.max(1, w - Math.floor(random.next() * 2));
+
+        pebble(raster, target, random.next() * target.w, random.next() * target.h, w, h, colour);
+    }
+}
+
+function pebble(raster, target, x, y, w, h, colour)
+{
+    for(let row = 0; row < h; row++)
+    {
+        for(let column = 0; column < w; column++)
+        {
+            const isCorner = w > 2 && h > 2 && (row === 0 || row === h - 1) && (column === 0 || column === w - 1);
+            let factor = 1;
+
+            if(isCorner) { continue; }
+            if(row === 0 || column === 0) { factor = 1.2; }
+            if(row === h - 1 || column === w - 1) { factor = 0.72; }
+
+            Pixels.dot(raster, target, x + column, y + row, Colour.shade(colour, factor));
+        }
+    }
+}
+
+export function scree(raster, target, random, colour = "#5a5650")
+{
+    const open = new Uint8Array(target.w * target.h);
+
+    Pixels.grit(raster, target, Colour.shade(colour, 0.5), random, 0.2);
+    fragments(raster, target, random, { colours: [colour, Colour.shade(colour, 0.85), Colour.shade(colour, 1.15)], count: 150, smallest: 2, largest: 4 }, open);
+    fragments(raster, target, random, { colours: [Colour.shade(colour, 0.7), colour], count: 80, smallest: 0.8, largest: 1.6 }, open);
+}
+
+// `leaves` lists [colour, length] pairs; a leaf 5 or more texels long is
+// drawn two texels wide.
+export function litter(raster, target, random, leaves, soil = "#3a2e23")
+{
+    earth(raster, target, random, soil);
+
+    for(let i = 0; i < target.w * target.h * 0.045; i++)
+    {
+        const [colour, length] = pick(leaves, random);
+        const [dx, dy] = pick([[1, 0], [1, 1], [1, -1], [0, 1]], random);
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const leaf = tone(colour, random, 0.2);
+
+        for(let step = 0; step < length; step++) { Pixels.dot(raster, target, x + step * dx, y + step * dy, leaf); }
+
+        if(length >= 5)
+        {
+            for(let step = 1; step < length - 1; step++) { Pixels.dot(raster, target, x + step * dx + (dy === 0 ? 0 : 1), y + step * dy + (dy === 0 ? 1 : 0), Colour.shade(leaf, 0.85)); }
+        }
+
+        Pixels.dot(raster, target, x + length * dx, y + length * dy + 1, Colour.shade(soil, 0.6));
+    }
+}
+
+export function snow(raster, target, random, colour = "#9a9ea4")
+{
+    Pixels.grit(raster, target, colour, random, 0.05);
+    blots(raster, target, random, Colour.shade(colour, 0.92), 6, 4, 10);
+    blots(raster, target, random, Colour.shade(colour, 1.05), 5, 3, 7);
+    Pixels.speckle(raster, target, [Colour.shade(colour, 1.18)], 0.012, random);
+}
+
+export function packedSnow(raster, target, random, colour = "#888e94")
+{
+    snow(raster, target, random, colour);
+    strokes(raster, target, random, [Colour.shade(colour, 1.14), Colour.shade(colour, 1.08)], target.w * 0.5, 3, 9, 1, 0);
+
+    for(let i = 0; i < target.w * 0.25; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        Pixels.rect(raster, target, x, y, 2, 3, Colour.shade(colour, 0.84));
+        Pixels.rect(raster, target, x, y + 3, 2, 1, Colour.shade(colour, 1.1));
+    }
+}
+
+export function ash(raster, target, random, colour = "#4a4846")
+{
+    Pixels.grit(raster, target, colour, random, 0.1);
+    blots(raster, target, random, Colour.shade(colour, 1.12), 6, 4, 10);
+    blots(raster, target, random, Colour.shade(colour, 0.88), 5, 3, 8);
+    Pixels.speckle(raster, target, ["#8a8680", "#22201e"], 0.015, random);
+}
+
 // A texture spans four cubes, so the fringe tops every cube face.
 export function edged(raster, target, random, base, colour)
 {

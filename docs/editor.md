@@ -108,7 +108,7 @@ Brush mode shapes and paints a locked zone's ground under a round brush. Pressin
 
 | Brush | Effect |
 |---|---|
-| Ground | Paints a ground on the top cube of each column: grass, moss, mud, sand, earth, cobble or rock, with the ground's under block in the earth and sand cubes up to three below it. Its edge is ragged, with a few stray cubes just outside it, or, with Clean, exactly the circle or the square. A column whose top cube a placement reaches down to stays as it is |
+| Ground | Paints a ground, chosen from a tile for each, on the top cube of each column, with the ground's under block in the soft cubes up to three below it. The soft cubes are earth, sand, peat, red sand, black sand, gravel and volcanic ash, so painting over a ground replaces what it left below. Its edge is ragged, with a few stray cubes just outside it, or, with Clean, exactly the circle or the square. A column whose top cube a placement reaches down to stays as it is |
 | Age | Weathers the columns towards an age from 0 to 100, by the strength at the middle and less towards the edge. A placement with its own `age` keeps it over its footprint. Grass, sand and mud do not weather, so the age shows on what stands on the ground and on stone |
 | Sculpt | Raises, lowers, smooths or flattens the ground, by the strength at the middle and less towards the edge. A raised column keeps its top block on top; a lowered one takes its top block down, and the cells it leaves fill with water below the zone's water. Flatten levels towards the height where the stroke began. A column under a placement stays as it is, as the bake stands placements on the ground; a run such as a wall follows the ground, so it does not hold the ground under it, though its own cubes stay |
 

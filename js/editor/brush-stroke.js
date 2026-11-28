@@ -3,7 +3,7 @@ import { ZoneData } from "../sim/zone-data.js";
 
 const CUBES = ZoneData.CUBES_PER_METRE;
 const UNDER_DEPTH = 3;
-const SOFT = ["earth", "sand"];
+const SOFT = ["earth", "sand", "peat", "redSand", "blackSand", "gravel", "volcanicAsh"];
 
 // A ground stroke's edge wanders WOBBLE of the radius in and out over SCALE
 // cells, and a share STRAY of the columns up to STRAYS of the radius past
@@ -28,9 +28,26 @@ export class BrushStroke
     [
         { id: "grass", label: "Grass", top: "grass", under: "earth" },
         { id: "moss", label: "Moss", top: "moss", under: "earth" },
-        { id: "mud", label: "Mud", top: "mud", under: "earth" },
-        { id: "sand", label: "Sand", top: "sand", under: "sand" },
+        { id: "dryGrass", label: "Dry Grass", top: "dryGrass", under: "earth" },
+        { id: "troddenGrass", label: "Trodden Grass", top: "troddenGrass", under: "earth" },
         { id: "earth", label: "Earth", top: "earth", under: "earth" },
+        { id: "tilledEarth", label: "Tilled Earth", top: "tilledEarth", under: "earth" },
+        { id: "packedEarth", label: "Packed Earth", top: "packedEarth", under: "earth" },
+        { id: "mud", label: "Mud", top: "mud", under: "earth" },
+        { id: "peat", label: "Peat", top: "peat", under: "peat" },
+        { id: "crackedClay", label: "Cracked Clay", top: "crackedClay", under: "earth" },
+        { id: "sand", label: "Sand", top: "sand", under: "sand" },
+        { id: "wetSand", label: "Wet Sand", top: "wetSand", under: "sand" },
+        { id: "redSand", label: "Red Sand", top: "redSand", under: "redSand" },
+        { id: "blackSand", label: "Black Sand", top: "blackSand", under: "blackSand" },
+        { id: "gravel", label: "Gravel", top: "gravel", under: "gravel" },
+        { id: "riverPebbles", label: "River Pebbles", top: "riverPebbles", under: "gravel" },
+        { id: "scree", label: "Scree", top: "scree", under: "gravel" },
+        { id: "leafLitter", label: "Leaf Litter", top: "leafLitter", under: "earth" },
+        { id: "needleLitter", label: "Needle Litter", top: "needleLitter", under: "earth" },
+        { id: "snow", label: "Snow", top: "snow", under: "earth" },
+        { id: "packedSnow", label: "Packed Snow", top: "packedSnow", under: "earth" },
+        { id: "volcanicAsh", label: "Volcanic Ash", top: "volcanicAsh", under: "volcanicAsh" },
         { id: "cobble", label: "Cobble", top: "cobble", under: "earth" },
         { id: "rock", label: "Rock", top: "rock", under: "rock" },
     ];

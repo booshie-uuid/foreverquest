@@ -19,7 +19,6 @@ import { ZoneData } from "../sim/zone-data.js";
 
 const CUBES = ZoneData.CUBES_PER_METRE;
 const RANGE = 90;
-const SWATCH_SIZE = 16;
 const CUBE_TEXELS = 16;
 const ICON_SIZE = 64;
 const ICON_EDGE = 32;
@@ -43,7 +42,6 @@ export class EditMode
         this.fly = new FlyCamera(screen.camera);
         this.blocks = screen.content.blocks;
         this.blockNumbers = [];
-        this.swatches = new Map();
         this.icons = new Map();
         this.client = null;
         this.marks = null;
@@ -283,30 +281,6 @@ export class EditMode
         const count = this.state.steps;
 
         this.panel.setStatus(parts, this.state.isDirty ? "● " + count + " change" + (count === 1 ? "" : "s") + " not saved" : "");
-    }
-
-    swatch(number)
-    {
-        if(this.swatches.has(number)) { return this.swatches.get(number); }
-
-        const atlas = this.screen.materials.atlas;
-        const layer = atlas.layer(this.blocks.block(number).faces.top);
-        const canvas = document.createElement("canvas");
-        const size = atlas.size;
-        const bytes = size * size * 4;
-
-        canvas.width = size;
-        canvas.height = size;
-        canvas.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(atlas.upload.subarray(layer * bytes, (layer + 1) * bytes)), size, size), 0, 0);
-
-        const scaled = document.createElement("canvas");
-
-        scaled.width = SWATCH_SIZE;
-        scaled.height = SWATCH_SIZE;
-        scaled.getContext("2d").drawImage(canvas, 0, 0, SWATCH_SIZE, SWATCH_SIZE);
-        this.swatches.set(number, scaled.toDataURL());
-
-        return this.swatches.get(number);
     }
 
     // One cube's worth of texture on the top and two sides, seen from above.

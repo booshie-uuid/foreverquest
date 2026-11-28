@@ -748,30 +748,6 @@ button
     width: 0;
 }
 
-.editor-swatches
-{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    overflow-y: auto;
-}
-
-.editor-swatch
-{
-    aspect-ratio: 1;
-    border: 1px solid rgba(0, 0, 0, 0.5);
-    border-radius: 3px;
-    background-size: cover;
-    image-rendering: pixelated;
-    cursor: pointer;
-}
-
-.editor-swatch.is-on
-{
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-}
-
 .editor-tiles
 {
     display: grid;

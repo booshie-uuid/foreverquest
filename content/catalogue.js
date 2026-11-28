@@ -7,7 +7,15 @@ import * as Woods from "./blocks/woods.js";
 // never lists it.
 export const BLOCK_TYPES =
 {
-    ground: { label: "Ground", ids: ["grass", "moss", "earth", "mud", "sand", "cobble", "water"] },
+    ground:
+    {
+        label: "Ground",
+        ids:
+        [
+            "grass", "moss", "dryGrass", "troddenGrass", "earth", "tilledEarth", "packedEarth", "mud", "peat", "crackedClay", "sand", "wetSand", "redSand",
+            "blackSand", "gravel", "riverPebbles", "scree", "leafLitter", "needleLitter", "snow", "packedSnow", "volcanicAsh", "cobble", "water",
+        ],
+    },
     stone: { label: "Stone", ids: ["rock", "cobblestone", "mossyCobblestone", "stoneSlab", "stoneBricks", "weatheredStone", "carvedStone", ...Object.values(Stones.VARIANTS).flat(), "slate", "plaster", "pottery", "glaze"] },
     wood: { label: "Wood", ids: ["thatch", "polishedWood", "wicker", ...Woods.SPECIES.flatMap((wood) => [wood + "Log", wood + "StrippedLog", wood + "Planks"])] },
     metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass", "plateSteel", "clockwork"] },
@@ -59,7 +67,13 @@ export const PACKS =
 // type.
 export const FAMILIES =
 {
-    grass: ["moss"],
+    grass: ["moss", "dryGrass", "troddenGrass"],
+    earth: ["tilledEarth", "packedEarth"],
+    mud: ["peat", "crackedClay"],
+    sand: ["wetSand", "redSand", "blackSand"],
+    gravel: ["riverPebbles", "scree"],
+    leafLitter: ["needleLitter"],
+    snow: ["packedSnow"],
     rock: ["cobblestone", "mossyCobblestone", "stoneSlab", "stoneBricks", "weatheredStone", "carvedStone"],
     ...Object.fromEntries(Object.values(Stones.VARIANTS).map(([stone, ...variants]) => [stone, variants])),
     clearGlass: ["leadedGlass", "stainedGlass", "grimyGlass"],
