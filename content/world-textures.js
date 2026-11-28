@@ -11,13 +11,13 @@ const STONES =
     bluestone:
     {
         colour: "#3d4044",
-        cut: "#474d53",
+        cut: "#3d4044",
         chip: 2,
         marks:
         [
             { kind: "pits", colour: "#1c1e21", density: 0.05, on: "raw" },
             { kind: "pits", colour: "#2a2d31", density: 0.02, on: "cut" },
-            { kind: "flecks", colours: ["#52575c", "#2c2f32"], density: 0.03 },
+            { kind: "flecks", colours: ["#45484c", "#2c2f32"], density: 0.03 },
         ],
         weather:
         {
@@ -40,8 +40,7 @@ const STONES =
             { kind: "nodules", colours: ["#62402a", "#6e5032", "#4a3a3e"], count: 14, smallest: 1.5, largest: 3.5, on: "raw" },
             { kind: "patches", colours: ["#6e4a2e", "#4a3c40", "#5a3026"], count: 10, smallest: 2, largest: 5, amount: 0.4 },
             { kind: "flecks", colours: ["#2a2624", "#36302e"], density: 0.035 },
-            { kind: "flecks", colours: ["#8a8682"], density: 0.004 },
-            { kind: "veins", colour: "#a29480", count: 5, shortest: 4, longest: 10, wander: 0.5, amount: 0.55, on: "cut" },
+            { kind: "veins", colour: "#a29480", count: 5, shortest: 4, longest: 10, wander: 0.5, amount: 0.22, on: "cut" },
         ],
         weather:
         {
@@ -61,7 +60,7 @@ const STONES =
         marks:
         [
             { kind: "pits", colour: "#7e786c", density: 0.03 },
-            { kind: "flecks", colours: ["#aaa494", "#8c8678"], density: 0.05 },
+            { kind: "flecks", colours: ["#a09a8c", "#8c8678"], density: 0.05 },
             { kind: "patches", colours: ["#a8a292"], count: 8, smallest: 2, largest: 5, amount: 0.4, on: "raw" },
         ],
         weather:
@@ -83,7 +82,7 @@ const STONES =
         marks:
         [
             { kind: "bands", colours: ["#86704e", "#6a6660", "#908468", "#74624a"], thinnest: 2, thickest: 5, wave: 1.5, amount: 0.4 },
-            { kind: "flecks", colours: ["#6a5034", "#9a8e72"], density: 0.04 },
+            { kind: "flecks", colours: ["#6a5034", "#867860"], density: 0.04 },
             { kind: "bands", colours: ["#7a5a38", "#8e7858"], thinnest: 3, thickest: 6, wave: 3, amount: 0.25, on: "cut" },
         ],
         weather:
@@ -104,9 +103,8 @@ const STONES =
         marks:
         [
             { kind: "veins", colour: "#4e6448", count: 10, shortest: 6, longest: 16, wander: 0.6, amount: 0.7 },
-            { kind: "veins", colour: "#7e8476", count: 4, shortest: 3, longest: 8, wander: 0.4, amount: 0.5 },
+            { kind: "veins", colour: "#7e8476", count: 4, shortest: 3, longest: 8, wander: 0.4, amount: 0.3, on: "raw" },
             { kind: "flecks", colours: ["#384031", "#22281f"], density: 0.04 },
-            { kind: "flecks", colours: ["#56685a"], density: 0.01, on: "cut" },
         ],
         weather:
         {
@@ -128,7 +126,6 @@ const STONES =
         marks:
         [
             { kind: "fragments", colours: ["#5c5e56", "#33372f", "#545a49", "#666254"], count: 16, smallest: 1.2, largest: 3 },
-            { kind: "flecks", colours: ["#9a9a86", "#8a8c7e"], density: 0.012 },
             { kind: "flecks", colours: ["#2c2e2a"], density: 0.03 },
         ],
         weather:
@@ -149,7 +146,7 @@ const STONES =
         marks:
         [
             { kind: "lenses", colour: "#2a2624", count: 14, shortest: 3, longest: 7 },
-            { kind: "patches", colours: ["#9a948a"], count: 9, smallest: 1, largest: 2.2, amount: 0.6 },
+            { kind: "patches", colours: ["#9a948a"], count: 9, smallest: 1, largest: 2.2, amount: 0.3 },
             { kind: "flecks", colours: ["#5e574e", "#847c72"], density: 0.04 },
         ],
         weather:

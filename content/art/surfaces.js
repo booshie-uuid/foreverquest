@@ -675,10 +675,7 @@ function pits(raster, target, random, detail, joints)
         const x = Math.floor(random.next() * target.w);
         const y = Math.floor(random.next() * target.h);
 
-        if(joints[cell(target, x, y)] === 1 || joints[cell(target, x, y + 1)] === 1) { continue; }
-
-        Pixels.dot(raster, target, x, y, detail.colour);
-        tint(raster, target, x, y + 1, "#ffffff", 0.14);
+        if(joints[cell(target, x, y)] === 0) { Pixels.dot(raster, target, x, y, detail.colour); }
     }
 }
 
