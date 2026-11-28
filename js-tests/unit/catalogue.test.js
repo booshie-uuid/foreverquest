@@ -1,5 +1,6 @@
 import * as Blocks from "../../tools/bake/blocks.js";
 import * as Catalogue from "../../tools/bake/catalogue.js";
+import * as Names from "../../js/editor/names.js";
 import * as Objects from "../../tools/bake/objects.js";
 import * as Props from "../../tools/bake/props.js";
 import * as WorldTextures from "../../tools/bake/world-textures.js";
@@ -68,6 +69,46 @@ describe("catalogue", () =>
             "The catalogue's two pack names a piece with no type: pine",
         ]);
     });
+
+    it("gives each member of a family its parent, and keeps the names the catalogue gives", () =>
+    {
+        const problems = [];
+        const baked = Catalogue.bakeCatalogue(source({ BLOCK_TYPES: { wood: { label: "Wood", ids: ["log", "planks", "bark"] } }, PACKS: { core: { label: "Core" } }, FAMILIES: { log: ["planks", "bark"] }, BLOCK_NAMES: { log: "Oak Log" }, PIECE_NAMES: { stool: "Milking Stool" } }), ["log", "planks", "bark"], ["stool", "pine.0"], problems);
+
+        assert.deepEqual(problems, []);
+        assert.deepEqual([baked.blocks.log.parent, baked.blocks.planks.parent, baked.blocks.bark.parent], [undefined, "log", "log"]);
+        assert.deepEqual(baked.names, { blocks: { log: "Oak Log" }, pieces: { stool: "Milking Stool" } });
+    });
+
+    it("reports a family of an unknown block, a member of two families, one with a family of its own or of another type, and a name for an unknown id", () =>
+    {
+        const problems = [];
+        const types = { wood: { label: "Wood", ids: ["log", "planks", "bark"] }, stone: { label: "Stone", ids: ["slab"] } };
+        const families = { log: ["planks", "slab", "bark", "nothing"], bark: ["planks"], gone: ["log"] };
+
+        Catalogue.bakeCatalogue(source({ BLOCK_TYPES: types, PACKS: { core: { label: "Core" } }, FAMILIES: families, BLOCK_NAMES: { nothing: "Nothing" }, PIECE_NAMES: { chair: "Chair" } }), ["log", "planks", "bark", "slab"], ["stool", "pine.0"], problems);
+
+        assert.deepEqual(problems,
+        [
+            "The catalogue's log family names slab, which is of another type",
+            "The catalogue's log family names bark, which has a family of its own",
+            "The catalogue's log family names a block with no type: nothing",
+            "The catalogue puts the block planks in both the log and bark families",
+            "The catalogue's gone family is not a block with a type",
+            "The catalogue names an unknown block: nothing",
+            "The catalogue names an unknown piece: chair",
+        ]);
+    });
+});
+
+describe("names", () =>
+{
+    it("names an id in capitalised words with numbers apart, a variant after its base, and takes a name the catalogue gives", () =>
+    {
+        const named = ["lampPost", "crate70", "pine.3", "house.inn", "huonPineLog", "oakLog", "oakLog.2"].map((id) => Names.of(id, { oakLog: "Log of Oak" }));
+
+        assert.deepEqual(named, ["Lamp Post", "Crate 70", "Pine 3", "House (Inn)", "Huon Pine Log", "Log of Oak", "Log of Oak 2"]);
+    });
 });
 
 describe("palette filter", () =>
@@ -108,5 +149,18 @@ describe("palette filter", () =>
 
         assert.equal(filter.pack, "hearthmere");
         assert.equal(changes, 1);
+    });
+
+    it("shows one tile for a family, its members once it is open, and a member alone when its parent is filtered out", () =>
+    {
+        const family = { log: { type: "wood", pack: "core" }, planks: { type: "wood", pack: "core", parent: "log" }, bark: { type: "wood", pack: "hearthmere", parent: "log" }, slab: { type: "stone", pack: "core" } };
+        const filter = new PaletteFilter({ types: [["wood", "Wood"], ["stone", "Stone"]], packs: [["core", "Core"], ["hearthmere", "Hearthmere"]], entries: family });
+        const ids = ["log", "planks", "bark", "slab"];
+        const seen = [filter.shown(ids), filter.membersOf("log", ids), filter.shown(ids, "log")];
+
+        filter.set("pack", "hearthmere");
+        seen.push(filter.shown(ids), filter.shown(ids, "log"));
+
+        assert.deepEqual(seen, [["log", "slab"], ["planks", "bark"], ["log", "planks", "bark"], ["bark"], ["bark"]]);
     });
 });

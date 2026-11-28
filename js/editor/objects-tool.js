@@ -77,7 +77,7 @@ export class ObjectsTool
 
     options()
     {
-        if(this.action === "place") { return [{ hint: this.adding ? "Click to place " + this.adding.id + " at the pointer." : "Pick a name in the list, then click to place it." }]; }
+        if(this.action === "place") { return [{ hint: this.adding ? "Click to place " + this.editor.pieceName(this.adding.id) + " at the pointer." : "Pick a name in the list, then click to place it." }]; }
 
         if(this.action === "capture")
         {
@@ -124,6 +124,15 @@ export class ObjectsTool
         this.editor.redraw();
     }
 
+    disarm()
+    {
+        if(this.action === null) { return false; }
+
+        this.setAction(null);
+
+        return true;
+    }
+
     cycle()
     {
         const index = ACTIONS.findIndex(([id]) => id === this.action);
@@ -144,8 +153,10 @@ export class ObjectsTool
         const isFiltered = this.tab !== "constructs";
         const ids = this.ids();
         const listed = this.action === "select" && this.entry ? this.listedOf(this.entry) : null;
-        const shown = ids.filter((id) => (!isFiltered || this.filter.matches(id)) && id.toLowerCase().includes(this.search.toLowerCase()));
-        const items = shown.map((id) => ({ id, label: id, swatch: null, isOn: this.adding ? this.adding.id === id : listed?.tab === this.tab && listed.id === id }));
+        const name = (id) => this.editor.pieceName(id);
+        const isFound = (id) => (id + " " + name(id)).toLowerCase().includes(this.search.toLowerCase());
+        const shown = ids.filter((id) => (!isFiltered || this.filter.matches(id)) && isFound(id)).sort((a, b) => name(a).localeCompare(name(b), undefined, { numeric: true }));
+        const items = shown.map((id) => ({ id, label: name(id), title: name(id) + " (" + id + ")", swatch: null, isOn: this.adding ? this.adding.id === id : listed?.tab === this.tab && listed.id === id }));
         const list = [{ key: "list", choices: TABS, value: this.tab, onChange: (tab) => this.setTab(tab) }];
         const filters = isFiltered ? [list, this.filter.fields(ids, () => this.editor.redraw())] : [list];
         const reveal = this.revealing;
@@ -180,7 +191,7 @@ export class ObjectsTool
         this.tab = listed.tab;
 
         if(listed.tab !== "constructs") { this.filter.reveal(listed.id); }
-        if(!listed.id.toLowerCase().includes(this.search.toLowerCase())) { this.search = ""; }
+        if(!(listed.id + " " + this.editor.pieceName(listed.id)).toLowerCase().includes(this.search.toLowerCase())) { this.search = ""; }
 
         this.revealing = listed.id;
     }
@@ -256,6 +267,8 @@ export class ObjectsTool
             this.clickCapture(hit);
             return;
         }
+
+        if(this.action === null) { return; }
 
         if(this.action === "place")
         {
@@ -436,12 +449,13 @@ export class ObjectsTool
         const building = zone.objects.find((other) => other.prop === entry.prop && other.part === undefined);
         const isPart = entry.part !== undefined;
         const isPrefab = !entry.object && !entry.construct && !entry.name.startsWith("run ");
-        const kind = (isPart ? building : entry).name;
+        const kind = this.editor.pieceName((isPart ? building : entry).name);
         const hasOverrides = zone.objects.some((other) => other.prop === entry.prop && other.isOverride);
         const [x0, y0, z0, x1, y1, z1] = entry.box;
         const cubes = [x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1];
         const rows =
         [
+            ["Id", entry.object ?? entry.construct ?? entry.name, false],
             ["Corner cell", x0 + ", " + y0 + ", " + z0, entry.isOverride],
             ["Turn", entry.turns * 90 + "°", false],
             ["Size", cubes.join(" × ") + " cubes (" + cubes.map((count) => (count / CUBES).toFixed(1)).join(" × ") + " m)", false],
@@ -464,7 +478,7 @@ export class ObjectsTool
         if(isPart && entry.trigger) { rows.push([entry.trigger.lever ? "Lever for" : "Plate for", entry.trigger.movers.join(", ") || "nothing", false]); }
 
         return {
-            title: entry.object ?? entry.name,
+            title: this.editor.pieceName(entry.object ?? entry.construct ?? entry.name),
             detail: isPart ? "Part of the " + kind + " (prop " + entry.prop + ") at " + building.x.toFixed(1) + ", " + building.z.toFixed(1) : "Prop " + entry.prop + (entry.id ? ", id " + entry.id : ""),
             rows,
             note: entry.isOverride ? "● Changed in this " + kind + " only" : "",
@@ -689,6 +703,8 @@ export class ObjectsTool
     keyCapture(code, event)
     {
         const box = this.capturing.box;
+
+        if(code === "Escape" && !this.capturing.start) { return false; }
 
         if(code === "Escape")
         {

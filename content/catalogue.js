@@ -1,3 +1,4 @@
+import * as Names from "../js/editor/names.js";
 import * as Woods from "./blocks/woods.js";
 
 // A piece is a prefab or an object; a prefab variant such as `pine.3` takes
@@ -51,4 +52,40 @@ export const PACKS =
         ],
         pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "broom", "bucket", "woodpile", "hayBale", "sunburst", "cornDoll", "noticeBoard", "waterPump", "mantelClock", "ropeWinch", "bellows", "oilLamp", "powderKeg", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
     },
+};
+
+// A family's first block stands for it. Every block of a family has the same
+// type.
+export const FAMILIES =
+{
+    grass: ["moss"],
+    stone: ["weatheredStone", "carvedStone"],
+    clearGlass: ["leadedGlass", "stainedGlass", "grimyGlass"],
+    petalRed: ["petalYellow", "petalWhite", "petalBlue"],
+    ...Object.fromEntries(Woods.SPECIES.map((wood) => [wood + "Log", [wood + "StrippedLog", wood + "Planks"]])),
+};
+
+// The editor names a block or piece from its id, such as Lamp Post for
+// `lampPost`, unless it is named here.
+export const BLOCK_NAMES =
+{
+    window: "Lit Window",
+    glassGreen: "Green Bottle Glass",
+    glassBrown: "Brown Bottle Glass",
+    petalRed: "Red Petals",
+    petalYellow: "Yellow Petals",
+    petalWhite: "White Petals",
+    petalBlue: "Blue Petals",
+    print: "Printed Parchment",
+    ...Object.fromEntries(Woods.SPECIES.map((wood) => [wood + "StrippedLog", "Stripped " + Names.friendly(wood) + " Log"])),
+};
+
+export const PIECE_NAMES =
+{
+    crateLarge: "Large Crate",
+    crateSmall: "Small Crate",
+    crate70: "Crate, 70 cm",
+    crate65: "Crate, 65 cm",
+    crate55: "Crate, 55 cm",
+    crate50: "Crate, 50 cm",
 };

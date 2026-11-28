@@ -273,7 +273,7 @@ export const tests =
         {
             await openEditor(page, baseUrl);
 
-            const shown = () => page.evaluate(() => [...document.querySelectorAll(".editor-palette [data-id]")].map((entry) => entry.title));
+            const shown = () => page.evaluate(() => [...document.querySelectorAll(".editor-palette [data-id]")].map((entry) => entry.dataset.code ?? entry.dataset.id));
             const choose = (key, value) => page.evaluate(([name, choice]) =>
             {
                 const select = document.querySelector(".editor-palette select[data-key=" + name + "]");
@@ -286,7 +286,7 @@ export const tests =
 
             const metal = await shown();
 
-            await page.click(".editor-palette [title=steel]");
+            await page.click(".editor-palette [data-code=steel]");
             await choose("type", "recent");
 
             const recent = await shown();
@@ -299,7 +299,7 @@ export const tests =
             await choose("type", "metal");
             await page.evaluate(() => window.foreverQuest.game.editMode.pick(640, 500));
 
-            const picked = await page.evaluate(() => ({ type: document.querySelector(".editor-palette select[data-key=type]").value, lit: [...document.querySelectorAll(".editor-palette .editor-swatch.is-on")].map((entry) => entry.title) }));
+            const picked = await page.evaluate(() => ({ type: document.querySelector(".editor-palette select[data-key=type]").value, lit: [...document.querySelectorAll(".editor-palette .editor-tile.is-on")].map((entry) => entry.dataset.code) }));
 
             await page.click("[data-action=mode-objects]");
             await choose("type", "lighting");
@@ -311,6 +311,107 @@ export const tests =
             assert.ok(kit.includes("brass") && kit.includes("glassGreen") && !kit.includes("cobble"), "The Hearthmere pack showed " + kit.join(", "));
             assert.deepEqual(picked, { type: "all", lit: [await page.evaluate(() => { const editMode = window.foreverQuest.game.editMode; return editMode.zone.blocks.block(editMode.zone.blockAt(...editMode.pickCell(640, 500).cell)).id; })] });
             assert.ok(lighting.includes("candlestick") && !lighting.includes("bed"), "Lighting showed " + lighting.join(", "));
+        },
+    },
+    {
+        name: "The Blocks palette shows a family as one tile with a count, opens it on a click with its members named and drawn as cubes, and goes back",
+        run: async ({ page, baseUrl }) =>
+        {
+            await openEditor(page, baseUrl);
+            await page.evaluate(() =>
+            {
+                const select = document.querySelector(".editor-palette select[data-key=type]");
+
+                select.value = "wood";
+                select.dispatchEvent(new Event("change"));
+            });
+
+            const tiles = () => page.evaluate(() => [...document.querySelectorAll(".editor-palette .editor-tile")].map((tile) => ({ code: tile.dataset.code, name: tile.querySelector(".editor-tile-name").textContent, count: tile.querySelector(".editor-tile-count")?.textContent ?? "" })));
+            const top = await tiles();
+
+            await page.click(".editor-palette [data-code=oakLog]");
+
+            const family = await tiles();
+            const icon = await page.evaluate(() =>
+            {
+                const tile = document.querySelector(".editor-palette [data-code=oakLog] .editor-tile-icon");
+
+                return { width: tile.getBoundingClientRect().width, selected: window.foreverQuest.game.editMode.blocks.block(window.foreverQuest.game.editMode.tools.cubes.block).id };
+            });
+
+            await page.click("[data-action=palette-back]");
+
+            const back = await tiles();
+
+            assert.deepEqual(top.find((tile) => tile.code === "oakLog"), { code: "oakLog", name: "Oak Log", count: "+2" });
+            assert.ok(!top.some((tile) => tile.code === "oakPlanks"), "Oak planks showed outside their family");
+            assert.deepEqual(family, [{ code: "oakLog", name: "Oak Log", count: "" }, { code: "oakStrippedLog", name: "Stripped Oak Log", count: "" }, { code: "oakPlanks", name: "Oak Planks", count: "" }]);
+            assert.ok(icon.width >= 48, "The block preview is " + icon.width + " pixels wide");
+            assert.equal(icon.selected, "oakLog");
+            assert.deepEqual(back, top);
+        },
+    },
+    {
+        name: "Escape leaves the mode with no tool on, so a click changes nothing, and the mode's key puts its first tool back",
+        run: async ({ page, baseUrl }) =>
+        {
+            await openEditor(page, baseUrl);
+
+            const lit = () => page.evaluate(() => [...document.querySelectorAll(".editor-bar .is-on")].map((button) => button.dataset.action).filter((action) => /^(mode|cube|objects)-/.test(action)));
+
+            try
+            {
+                await page.press("Escape");
+
+                const cleared = await lit();
+
+                await page.evaluate(() => window.foreverQuest.game.editMode.click(640, 500));
+
+                const isDirty = await page.evaluate(() => window.foreverQuest.game.editMode.state.isDirty);
+
+                await page.press("1");
+
+                const armed = await lit();
+
+                await page.press("2");
+                await page.press("Escape");
+
+                const objects = await lit();
+
+                assert.deepEqual(cleared, ["mode-cubes"]);
+                assert.equal(isDirty, false, "A click with no tool changed the zone");
+                assert.deepEqual(armed, ["mode-cubes", "cube-add"]);
+                assert.deepEqual(objects, ["mode-objects"]);
+            }
+            finally
+            {
+                await discard(page);
+            }
+        },
+    },
+    {
+        name: "The palette's drop-downs list their choices in light text on a dark background",
+        run: async ({ page, baseUrl }) =>
+        {
+            await openEditor(page, baseUrl);
+
+            const colours = await page.evaluate(() =>
+            {
+                const option = document.querySelector(".editor-palette select[data-key=type] option");
+                const style = getComputedStyle(option);
+
+                return { text: style.color, background: style.backgroundColor, scheme: getComputedStyle(option.parentElement).colorScheme };
+            });
+            const luminance = (colour) =>
+            {
+                const [r, g, b] = colour.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((channel) => channel / 255).map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
+
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const contrast = (luminance(colours.text) + 0.05) / (luminance(colours.background) + 0.05);
+
+            assert.equal(colours.scheme, "dark");
+            assert.ok(contrast >= 7, "The drop-down's choices have a contrast of " + contrast.toFixed(1) + ": " + colours.text + " on " + colours.background);
         },
     },
     {

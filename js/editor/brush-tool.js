@@ -103,6 +103,15 @@ export class BrushTool
         this.editor.redraw();
     }
 
+    disarm()
+    {
+        if(this.brush.kind === null) { return false; }
+
+        this.brush.kind = null;
+
+        return true;
+    }
+
     cycle()
     {
         const index = KINDS.findIndex(([id]) => id === this.brush.kind);
@@ -116,7 +125,7 @@ export class BrushTool
     {
         this.editor.marks.hideGhost();
 
-        if(hit) { this.editor.marks.showRing(this.ringAround(hit.cell), this.brush.kind); }
+        if(hit && this.brush.kind !== null) { this.editor.marks.showRing(this.ringAround(hit.cell), this.brush.kind); }
         else { this.editor.marks.hideRing(); }
     }
 

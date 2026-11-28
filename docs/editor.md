@@ -12,7 +12,7 @@ F8 again, or the Play button, leaves the editor and lands the character where th
 
 ## Modes and Keys
 
-The tool bar along the top shows each mode as a tab, with the mode's number key on a key cap. A locked zone has Cubes, Objects, Brush and Notes modes; a zone whose terrain is not locked in yet has Terrain mode in place of Cubes, on the same key, and no Brush mode. The Zone tab follows the modes. Undo, redo, save and play sit at the right of the tabs. The row under the open tab shows the mode's tools, then, after a divider, the options of the tool that is on. A tool acts in the world only while its mode is open, so the Zone tab, which holds settings, turns the tool off. The palette on the left changes with the mode, the inspector on the right shows the selection, and the status line along the bottom shows the cell under the pointer, its height above the ground, its region and age, and the number of changes not saved.
+The tool bar along the top shows each mode as a tab, with the mode's number key on a key cap. A locked zone has Cubes, Objects, Brush and Notes modes; a zone whose terrain is not locked in yet has Terrain mode in place of Cubes, on the same key, and no Brush mode. The Zone tab follows the modes. Undo, redo, save and play sit at the right of the tabs. The row under the open tab shows the mode's tools, then, after a divider, the options of the tool that is on. A tool acts in the world only while its mode is open, so the Zone tab, which holds settings, turns the tool off. Escape, once nothing is left for it to cancel, also turns the tool off, so a click in the world changes nothing until a tool is chosen again. The palette, the inspector and the bench show each block and piece by its name, such as Lamp Post, and give its id, such as `lampPost`, in the tooltip and the inspector. The palette on the left changes with the mode, the inspector on the right shows the selection, and the status line along the bottom shows the cell under the pointer, its height above the ground, its region and age, and the number of changes not saved.
 
 | Key | Action |
 |---|---|
@@ -23,6 +23,7 @@ The tool bar along the top shows each mode as a tab, with the mode's number key 
 | G | Outline every cube |
 | T | Switch between day and night |
 | L | Colour the faces by light level |
+| Escape | Cancel what the tool has started; with nothing to cancel, turn the tool off. The mode's number key or a tool button turns a tool on again |
 | B | Open the selected object in the bench, or go back to the world |
 | F8 | Leave the editor |
 
@@ -34,7 +35,7 @@ The Zone tab holds **Grid**, or G, which outlines every cube, and the two light 
 
 Cube mode adds, removes and replaces cubes, the terrain's included, so the same tool digs a pond or raises a bank. A see-through box shows where a click acts. Add places cubes against the face under the pointer; Remove and Replace act on the cube itself. The brush places one cube, a square of 3 by 3 or 5 by 5 across the face, or, with Box, every cube between two clicked corners, up to 40,000 at once. Escape cancels a box.
 
-The palette lists the block types, with a search and two choices under it: one shows a single type, such as Wood, or the blocks used most recently, and the other a single pack, such as Hearthmere. [Types and Packs](assets.md#types-and-packs) describes where each block's type and pack come from. The mouse wheel steps through the blocks shown, and a middle click picks the block of the cube under the pointer.
+The palette shows the block types as cubes, each drawn with one cube's worth of its top and sides, with a search and two choices above them: one shows a single type, such as Wood, or the blocks used most recently, and the other a single pack, such as Hearthmere. A family of blocks, such as the oak log, the stripped oak log and the oak planks, shows as one cube with a count of its other members. A click on that cube picks it and opens the family, and **Back** closes it. A search and the recent blocks list every block that matches, families or not. A block whose family's first block is in another pack shows on its own when the palette shows its pack. [Types and Packs](assets.md#types-and-packs) describes where each block's type, pack, family and name come from. The mouse wheel steps through the blocks shown, and a middle click picks the block of the cube under the pointer and opens its family.
 
 ### Objects
 
@@ -182,7 +183,8 @@ The development server listens on 127.0.0.1 alone. The editor's routes take a ch
 | [js/editor/edit-mode.js](../js/editor/edit-mode.js) | The mode: entering and leaving, picking, the request queue and reloading what the server baked |
 | [js/editor/cube-tool.js](../js/editor/cube-tool.js), [objects-tool.js](../js/editor/objects-tool.js), [note-tool.js](../js/editor/note-tool.js), [terrain-tool.js](../js/editor/terrain-tool.js), [brush-tool.js](../js/editor/brush-tool.js) | The modes |
 | [js/editor/settings-tab.js](../js/editor/settings-tab.js) | The Zone tab, which holds settings and acts on nothing in the world |
-| [js/editor/palette-filter.js](../js/editor/palette-filter.js) | A palette's choice of type and pack |
+| [js/editor/palette-filter.js](../js/editor/palette-filter.js) | A palette's choice of type and pack, and which blocks of a family show |
+| [js/editor/names.js](../js/editor/names.js) | The names the editor gives blocks and pieces |
 | [js/editor/brush-stroke.js](../js/editor/brush-stroke.js) | A brush stroke: the cells and ages its dabs change |
 | [js/editor/bench.js](../js/editor/bench.js) | The bench: its scene, picking fine cubes, its tools and its own history |
 | [js/editor/rehearsal.js](../js/editor/rehearsal.js) | Movers played in the editor while the game is paused |

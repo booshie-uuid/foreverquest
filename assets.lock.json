@@ -1,7 +1,7 @@
 {
     "files": {
         "blocks.json": "95962b080accb269fa8f8fcb7d21a6246e6be474bb9f1d9effcb0454bf99e540",
-        "catalogue.json": "b5265d774fb07463afbd94302e84a441a07fdd20176470b62b79d66c9d649a67",
+        "catalogue.json": "7a5cac45bde0280e8ed2de3662e4c96121fcb5cfa3386e224837d958a72b41cf",
         "migrations.json": "8a8dba56512543711aa88b97d811b100f5656b13553205f7f9e654423ce0f3c4",
         "models/appearance.json": "8cf415eb281d3f71d9b89fc40f092eff9f6c23a35b7b23de38916110d483dfd4",
         "models/archetypes.json": "2be2c9e982bea9d46e186a6ea92b6fe9947342c48002d34b68eea53d51ec8604",

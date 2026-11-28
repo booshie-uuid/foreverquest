@@ -177,7 +177,7 @@ export class Bench
             { label: "Back to the world", key: "B", action: "bench-back", onClick: () => this.editor.closeBench() },
         ];
 
-        return { modes: [{ label: "Bench: " + this.id, isOn: true, action: "bench" }], globals: [history, files], tools: actions, options: [{ label: "Size", items: sizes }, { items: [mirror] }] };
+        return { modes: [{ label: "Bench: " + this.editor.pieceName(this.id), isOn: true, action: "bench" }], globals: [history, files], tools: actions, options: [{ label: "Size", items: sizes }, { items: [mirror] }] };
     }
 
     palette()
@@ -200,7 +200,7 @@ export class Bench
         field.append(Controls.element("span", "", "Slice: " + this.slice + " of " + height), slice);
 
         return {
-            title: "Object: " + this.id,
+            title: "Object: " + this.editor.pieceName(this.id),
             detail: "The bench edits every copy of the object at once, once it is saved.",
             rows:
             [
@@ -293,7 +293,7 @@ export class Bench
 
     hover(hit)
     {
-        this.target = hit ? this.cellsOf(hit) : null;
+        this.target = hit && this.action !== null ? this.cellsOf(hit) : null;
 
         if(!this.target || this.target.length === 0)
         {
@@ -348,7 +348,7 @@ export class Bench
 
     click()
     {
-        if(!this.target || this.target.length === 0) { return; }
+        if(this.action === null || !this.target || this.target.length === 0) { return; }
 
         if(this.action === "light")
         {
@@ -396,6 +396,16 @@ export class Bench
     wheel(factor)
     {
         this.editor.tools.cubes.wheel(factor);
+    }
+
+    disarm()
+    {
+        if(this.action === null) { return false; }
+
+        this.action = null;
+        this.ghost.visible = false;
+
+        return true;
     }
 
     key(code)

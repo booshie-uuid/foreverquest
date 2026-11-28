@@ -41,6 +41,8 @@ export function bakeCatalogue(source, blockIds, pieceIds, problems)
         addPack(pieces, packPieces, pack, "piece", problems);
     }
 
+    addFamilies(blocks, source.FAMILIES ?? {}, problems);
+
     const listed = pieceIds.filter((id) => pieces[baseOf(id)]).sort();
 
     return {
@@ -49,6 +51,11 @@ export function bakeCatalogue(source, blockIds, pieceIds, problems)
         packs: labelsOf(source.PACKS),
         blocks,
         pieces: Object.fromEntries(listed.map((id) => [id, pieces[baseOf(id)]])),
+        names:
+        {
+            blocks: namesOf(source.BLOCK_NAMES ?? {}, new Set(blockIds), "block", problems),
+            pieces: namesOf(source.PIECE_NAMES ?? {}, new Set(pieceIds.map(baseOf)), "piece", problems),
+        },
     };
 }
 
@@ -83,6 +90,32 @@ function addPack(entries, ids, pack, noun, problems)
         else if(entries[id].pack !== CORE) { problems.push("The catalogue lists the " + noun + " " + id + " in both the " + entries[id].pack + " and " + pack + " packs"); }
         else { entries[id].pack = pack; }
     }
+}
+
+// Each member of a family takes `parent`, the id of the block that stands for
+// the family.
+function addFamilies(blocks, families, problems)
+{
+    for(const [parent, members] of Object.entries(families))
+    {
+        if(!blocks[parent]) { problems.push("The catalogue's " + parent + " family is not a block with a type"); continue; }
+
+        for(const id of members)
+        {
+            if(!blocks[id]) { problems.push("The catalogue's " + parent + " family names a block with no type: " + id); }
+            else if(families[id]) { problems.push("The catalogue's " + parent + " family names " + id + ", which has a family of its own"); }
+            else if(blocks[id].parent) { problems.push("The catalogue puts the block " + id + " in both the " + blocks[id].parent + " and " + parent + " families"); }
+            else if(blocks[id].type !== blocks[parent].type) { problems.push("The catalogue's " + parent + " family names " + id + ", which is of another type"); }
+            else { blocks[id].parent = parent; }
+        }
+    }
+}
+
+function namesOf(names, known, noun, problems)
+{
+    for(const id of Object.keys(names).filter((each) => !known.has(each))) { problems.push("The catalogue names an unknown " + noun + ": " + id); }
+
+    return names;
 }
 
 function labelsOf(groups)

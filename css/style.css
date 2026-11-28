@@ -708,7 +708,7 @@ button
     display: flex;
     flex-direction: column;
     gap: 6px;
-    width: 220px;
+    width: 300px;
     padding: 8px 10px;
     overflow: hidden;
 }
@@ -770,6 +770,77 @@ button
 {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
+}
+
+.editor-tiles
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-content: start;
+    gap: 4px;
+    overflow-y: auto;
+}
+
+.editor-tile
+{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.editor-tile:hover
+{
+    border-color: var(--panel-edge-soft);
+}
+
+.editor-tile.is-on
+{
+    border-color: var(--accent);
+    background: rgba(224, 176, 74, 0.15);
+}
+
+.editor-tile-icon
+{
+    width: 56px;
+    height: 56px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.editor-tile-name
+{
+    font-size: 10.5px;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.editor-tile-count
+{
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.editor-back
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .editor-list
@@ -902,6 +973,12 @@ button
     background: rgba(0, 0, 0, 0.3);
     color: var(--ink);
     font: 12px var(--font-body);
+    color-scheme: dark;
+}
+.editor-choice option
+{
+    background: #221c15;
+    color: var(--ink);
 }
 .editor-card .editor-field .editor-search
 {

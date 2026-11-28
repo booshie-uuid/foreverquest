@@ -119,16 +119,19 @@ export class EditorPanel
 
     /* PALETTE ****************************************************************/
 
-    // `items` holds { id, label, swatch, isOn } with `swatch` an image URL or
-    // null; `tabs` holds { label, isOn, onClick }; `filters` holds rows of
+    // `items` holds { id, code, label, title, swatch, count, isOn } with
+    // `swatch` an image URL or null, `code` the id the content knows it by,
+    // `title` its tooltip and `count` the members of the family it stands
+    // for; `tabs` holds { label, isOn, onClick }; `filters` holds rows of
     // { key, choices, value, onChange } with `choices` as [value, text]
-    // pairs. `reveal` is the id of an item to scroll into view. `content`
-    // holds nodes a tool built itself, shown in place of the items.
-    setPalette({ title, tabs = [], items = [], onPick, hint = "", footer = "", search = null, filters = [], reveal = null, content = null })
+    // pairs. `back` holds { label, title, onClick } for a row that leaves an
+    // open family. `reveal` is the id of an item to scroll into view.
+    // `content` holds nodes a tool built itself, shown in place of the items.
+    setPalette({ title, tabs = [], items = [], onPick, hint = "", footer = "", search = null, filters = [], back = null, reveal = null, content = null })
     {
         const heading = Controls.element("h3", "", title);
         const tabRow = Controls.element("div", "editor-tabs");
-        const list = Controls.element("div", items.some((item) => item.swatch) ? "editor-swatches" : "editor-list");
+        const list = Controls.element("div", items.some((item) => item.swatch) ? "editor-tiles" : "editor-list");
         const parts = [heading];
 
         if(content)
@@ -156,21 +159,9 @@ export class EditorPanel
 
         for(const row of filters) { parts.push(EditorPanel.filterRow(row)); }
         if(tabs.length > 0) { parts.push(tabRow); }
+        if(back) { parts.push(EditorPanel.backRow(back)); }
 
-        for(const item of items)
-        {
-            const entry = Controls.element("button", item.swatch ? "editor-swatch" : "editor-item", item.swatch ? "" : item.label);
-
-            entry.type = "button";
-            entry.title = item.label;
-            entry.dataset.id = item.id;
-            entry.classList.toggle("is-on", item.isOn);
-            entry.addEventListener("click", () => onPick(item.id));
-
-            if(item.swatch) { entry.style.backgroundImage = "url(" + item.swatch + ")"; }
-
-            list.append(entry);
-        }
+        for(const item of items) { list.append(EditorPanel.entry(item, onPick)); }
 
         parts.push(list);
 
@@ -178,7 +169,7 @@ export class EditorPanel
         if(footer) { parts.push(Controls.element("div", "editor-hint editor-footer", footer)); }
 
         const focused = document.activeElement?.classList.contains("editor-search");
-        const scrolled = this.palette.querySelector(".editor-list, .editor-swatches")?.scrollTop ?? 0;
+        const scrolled = this.palette.querySelector(".editor-list, .editor-tiles")?.scrollTop ?? 0;
 
         this.palette.replaceChildren(...parts);
         list.scrollTop = scrolled;
@@ -192,6 +183,40 @@ export class EditorPanel
             input.focus();
             input.setSelectionRange(input.value.length, input.value.length);
         }
+    }
+
+    static entry(item, onPick)
+    {
+        const entry = Controls.element("button", item.swatch ? "editor-tile" : "editor-item", item.swatch ? "" : item.label);
+
+        entry.type = "button";
+        entry.title = item.title ?? item.label;
+        entry.dataset.id = item.id;
+        entry.classList.toggle("is-on", item.isOn);
+        entry.addEventListener("click", () => onPick(item.id));
+
+        if(item.code) { entry.dataset.code = item.code; }
+
+        if(item.swatch)
+        {
+            const icon = Controls.element("span", "editor-tile-icon");
+
+            icon.style.backgroundImage = "url(" + item.swatch + ")";
+            entry.append(icon, Controls.element("span", "editor-tile-name", item.label));
+        }
+
+        if(item.count) { entry.append(Controls.element("span", "editor-tile-count", "+" + item.count)); }
+
+        return entry;
+    }
+
+    static backRow({ label, title, onClick })
+    {
+        const row = Controls.element("div", "editor-back");
+
+        row.append(EditorPanel.button({ label: "‹ " + label, action: "palette-back", onClick }), Controls.element("b", "", title));
+
+        return row;
     }
 
     static filterRow(filters)

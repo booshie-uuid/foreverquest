@@ -127,7 +127,9 @@ Each block type also needs a type in the catalogue; see [Types and Packs](#types
 
 [content/catalogue.js](../content/catalogue.js) gives each block type, prefab and object a type and a pack, so the editor's palettes can show one type, such as Wood or Lighting, or one pack. `BLOCK_TYPES` and `PIECE_TYPES` list the types in the order the palettes show them, each with its label and its ids. A prefab variant, such as `pine.3`, takes the type of `pine`. `PACKS` lists the packs: a block or piece that no other pack names is in the `core` pack. A pack such as `hearthmere` names its `blocks` and its `pieces` by id. A zone's [showcase](world.md#showcases) lays a pack out for viewing.
 
-The bake fails on an id that no block, prefab or object has, an id listed under two types or two packs, a pack that names an id with no type, and a block type, other than a hidden `object` block, with no type. A prefab or object with no type, such as one just saved from the editor, shows under Other in the editor's palettes, and a unit test fails until the catalogue gives it a type.
+`FAMILIES` groups blocks of one type, such as each wood's log, stripped log and planks, or the four glasses. The first block of a family stands for it in the editor's Blocks palette, which shows the others when the first is clicked. The editor names each block and piece from its id, such as Lamp Post for `lampPost` and Pine 3 for the prefab variant `pine.3`; `BLOCK_NAMES` and `PIECE_NAMES` give a name where that reads badly, such as Stripped Oak Log for `oakStrippedLog`.
+
+The bake fails on an id that no block, prefab or object has, an id listed under two types or two packs, a pack that names an id with no type, and a block type, other than a hidden `object` block, with no type. It also fails on a family of a block with no type, a family member of another type, one in two families, one with a family of its own, and a name for an unknown id. A prefab or object with no type, such as one just saved from the editor, shows under Other in the editor's palettes, and a unit test fails until the catalogue gives it a type.
 
 ## Adding an Object
 

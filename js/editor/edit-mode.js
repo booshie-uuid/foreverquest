@@ -1,4 +1,5 @@
 import * as Controls from "../ui/controls.js";
+import * as Names from "./names.js";
 import * as RegionCodec from "../sim/region-codec.js";
 import * as THREE from "three";
 import { Bench } from "./bench.js";
@@ -19,6 +20,9 @@ import { ZoneData } from "../sim/zone-data.js";
 const CUBES = ZoneData.CUBES_PER_METRE;
 const RANGE = 90;
 const SWATCH_SIZE = 16;
+const CUBE_TEXELS = 16;
+const ICON_SIZE = 64;
+const ICON_EDGE = 32;
 const NEW_ZONE = { sizes: [128, 256, 512, 1024], size: 1024, height: 60, pitch: 0.5 };
 const LOCKED_MODES = [["cubes", "Cubes", "1"], ["objects", "Objects", "2"], ["brush", "Brush", "3"], ["notes", "Notes", "4"]];
 const TERRAIN_MODES = [["terrain", "Terrain", "1"], ["objects", "Objects", "2"], ["notes", "Notes", "4"]];
@@ -40,6 +44,7 @@ export class EditMode
         this.blocks = screen.content.blocks;
         this.blockNumbers = [];
         this.swatches = new Map();
+        this.icons = new Map();
         this.client = null;
         this.marks = null;
         this.tools = null;
@@ -88,7 +93,7 @@ export class EditMode
 
     get wantsStrokes()
     {
-        return this.isActive && this.tool === this.tools.brush;
+        return this.isActive && this.tool === this.tools.brush && this.tools.brush.brush.kind !== null;
     }
 
     /* ENTER AND LEAVE ********************************************************/
@@ -236,6 +241,14 @@ export class EditMode
         this.drawStatus();
     }
 
+    disarmed()
+    {
+        this.marks.hideGhost();
+        this.marks.hideRing();
+        this.panel.say("No tool: clicks leave the world as it is. Pick a tool, or press the mode's number key.");
+        this.redraw();
+    }
+
     zoneOptions()
     {
         const view =
@@ -294,6 +307,75 @@ export class EditMode
         this.swatches.set(number, scaled.toDataURL());
 
         return this.swatches.get(number);
+    }
+
+    // One cube's worth of texture on the top and two sides, seen from above.
+    icon(number)
+    {
+        if(this.icons.has(number)) { return this.icons.get(number); }
+
+        const { top, side } = this.blocks.block(number).faces;
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        const across = ICON_EDGE * Math.cos(Math.PI / 6);
+        const down = ICON_EDGE / 2;
+        const scale = 1 / CUBE_TEXELS;
+        const faces =
+        [
+            [top, [across, down, -across, down, ICON_SIZE / 2, 0], 0],
+            [side, [across, down, 0, ICON_EDGE, ICON_SIZE / 2 - across, down], 0.22],
+            [side, [across, -down, 0, ICON_EDGE, ICON_SIZE / 2, ICON_EDGE], 0.42],
+        ];
+
+        canvas.width = ICON_SIZE;
+        canvas.height = ICON_SIZE;
+        context.imageSmoothingEnabled = false;
+
+        for(const [name, [a, b, c, d, e, f], shade] of faces)
+        {
+            context.setTransform(a * scale, b * scale, c * scale, d * scale, e, f);
+            context.drawImage(this.faceCell(name), 0, 0);
+            context.fillStyle = "rgba(0, 0, 0, " + shade + ")";
+            context.fillRect(0, 0, CUBE_TEXELS, CUBE_TEXELS);
+        }
+
+        this.icons.set(number, canvas.toDataURL());
+
+        return this.icons.get(number);
+    }
+
+    // The atlas holds each layer bottom row first.
+    faceCell(name)
+    {
+        const atlas = this.screen.materials.atlas;
+        const size = atlas.size;
+        const bytes = size * size * 4;
+        const layer = atlas.layer(name);
+        const cell = document.createElement("canvas");
+        const pixels = new ImageData(CUBE_TEXELS, CUBE_TEXELS);
+
+        for(let row = 0; row < CUBE_TEXELS; row++)
+        {
+            const from = layer * bytes + (size - 1 - row) * size * 4;
+
+            pixels.data.set(atlas.upload.subarray(from, from + CUBE_TEXELS * 4), row * CUBE_TEXELS * 4);
+        }
+
+        cell.width = CUBE_TEXELS;
+        cell.height = CUBE_TEXELS;
+        cell.getContext("2d").putImageData(pixels, 0, 0);
+
+        return cell;
+    }
+
+    blockName(id)
+    {
+        return Names.of(id, this.content.catalogue.names?.blocks);
+    }
+
+    pieceName(id)
+    {
+        return Names.of(id, this.content.catalogue.names?.pieces);
     }
 
     toggleGrid()
@@ -439,6 +521,7 @@ export class EditMode
         else if(isControl && code === "KeyY") { this.redo(); }
         else if(isControl && code === "KeyS") { this.save(); }
         else if(this.tool.key(code, event)) { this.redraw(); }
+        else if(code === "Escape" && this.tool.disarm?.()) { this.disarmed(); }
         else if(modes[code] && !isControl && this.tool.name === modes[code] && this.tool.cycle) { this.tool.cycle(); }
         else if(modes[code] && !isControl) { this.setTool(modes[code]); }
         else if(code === "KeyG" && !isControl) { this.toggleGrid(); }
@@ -596,7 +679,7 @@ export class EditMode
         this.tool = this.bench;
         this.marks.hideGhost();
         this.marks.hideRing();
-        this.panel.say("The bench: " + id + ". B goes back to the world.");
+        this.panel.say("The bench: " + this.pieceName(id) + ". B goes back to the world.");
         this.redraw();
     }
 
