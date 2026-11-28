@@ -11,6 +11,10 @@ export const IDS =
         oldPlanks: "ironbarkPlanks",
         bark: "oakBark",
         leaves: "oakLeaves",
+        stone: "stoneBricks",
+        rubble: "cobblestone",
+        grave: "stoneSlab",
+        crag: "rock",
     },
     "block":
     {
@@ -20,6 +24,9 @@ export const IDS =
         oldPlanks: "ironbarkPlanks",
         bark: "oakLog",
         leaves: "oakLeaves",
+        stone: "stoneBricks",
+        rubble: "cobblestone",
+        slab: "stoneSlab",
     },
     "rig": {},
     "body": {},

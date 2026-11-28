@@ -1,4 +1,5 @@
 import * as Names from "../js/editor/names.js";
+import * as Stones from "./blocks/stones.js";
 import * as Woods from "./blocks/woods.js";
 
 // A piece is a prefab or an object; a prefab variant such as `pine.3` takes
@@ -6,8 +7,8 @@ import * as Woods from "./blocks/woods.js";
 // never lists it.
 export const BLOCK_TYPES =
 {
-    ground: { label: "Ground", ids: ["grass", "moss", "earth", "mud", "sand", "cobble", "rock", "water"] },
-    stone: { label: "Stone", ids: ["stone", "rubble", "slab", "slate", "plaster", "pottery", "glaze", "weatheredStone", "carvedStone"] },
+    ground: { label: "Ground", ids: ["grass", "moss", "earth", "mud", "sand", "cobble", "water"] },
+    stone: { label: "Stone", ids: ["rock", "cobblestone", "mossyCobblestone", "stoneSlab", "stoneBricks", "weatheredStone", "carvedStone", ...Object.values(Stones.VARIANTS).flat(), "slate", "plaster", "pottery", "glaze"] },
     wood: { label: "Wood", ids: ["thatch", "polishedWood", "wicker", ...Woods.SPECIES.flatMap((wood) => [wood + "Log", wood + "StrippedLog", wood + "Planks"])] },
     metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass", "plateSteel", "clockwork"] },
     glass: { label: "Glass", ids: ["window", "clearGlass", "leadedGlass", "stainedGlass", "grimyGlass", "glassGreen", "glassBrown"] },
@@ -59,7 +60,8 @@ export const PACKS =
 export const FAMILIES =
 {
     grass: ["moss"],
-    stone: ["weatheredStone", "carvedStone"],
+    rock: ["cobblestone", "mossyCobblestone", "stoneSlab", "stoneBricks", "weatheredStone", "carvedStone"],
+    ...Object.fromEntries(Object.values(Stones.VARIANTS).map(([stone, ...variants]) => [stone, variants])),
     clearGlass: ["leadedGlass", "stainedGlass", "grimyGlass"],
     petalRed: ["petalYellow", "petalWhite", "petalBlue"],
     ...Object.fromEntries(Woods.SPECIES.map((wood) => [wood + "Log", [wood + "StrippedLog", wood + "Planks"]])),
@@ -77,6 +79,8 @@ export const BLOCK_NAMES =
     petalWhite: "White Petals",
     petalBlue: "Blue Petals",
     print: "Printed Parchment",
+    rock: "Stone",
+    ...Object.fromEntries(Stones.STONES.map((stone) => [Stones.VARIANTS[stone][2], Stones.WEATHERING[stone] + " " + Names.friendly(stone) + " Cobblestone"])),
     ...Object.fromEntries(Woods.SPECIES.map((wood) => [wood + "StrippedLog", "Stripped " + Names.friendly(wood) + " Log"])),
 };
 

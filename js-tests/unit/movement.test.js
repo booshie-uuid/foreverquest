@@ -9,7 +9,7 @@ import { ZoneData } from "../../js/sim/zone-data.js";
 
 const blocks = await TestAssets.blocks();
 const library = await TestAssets.library();
-const STONE = blocks.number("stone");
+const STONE = blocks.number("stoneBricks");
 const WATER = blocks.number("water");
 const BASE = 4;
 const RADIUS = 0.35;

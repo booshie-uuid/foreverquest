@@ -1,7 +1,8 @@
+import * as Stones from "../blocks/stones.js";
 import * as Woods from "../blocks/woods.js";
 
 // The block of the steps the bake adds below a door.
-export const STEP = "stone";
+export const STEP = "stoneBricks";
 
 export const BLOCK_FOR_TEXTURE =
 {
@@ -11,9 +12,12 @@ export const BLOCK_FOR_TEXTURE =
     cobble: "cobble",
     earth: "earth",
     sand: "sand",
-    stone: "stone",
+    rock: "rock",
     darkStone: "rock",
-    grave: "slab",
+    cobblestone: "cobblestone",
+    mossyCobblestone: "mossyCobblestone",
+    stoneSlab: "stoneSlab",
+    stoneBricks: "stoneBricks",
     plaster: "plaster",
     slate: "slate",
     thatch: "thatch",
@@ -34,6 +38,7 @@ export const BLOCK_FOR_TEXTURE =
     leadedGlass: "leadedGlass",
     stainedGlass: "stainedGlass",
     grimyGlass: "grimyGlass",
+    ...Object.fromEntries(Object.values(Stones.VARIANTS).flat().map((id) => [id, id])),
     ...Object.fromEntries(Woods.SPECIES.flatMap((wood) =>
     [
         [wood + "Bark", wood + "Log"],

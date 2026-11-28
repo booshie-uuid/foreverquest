@@ -1,8 +1,9 @@
 export const BLOCKS =
 {
-    stone: { faces: { all: "stone" }, weathers: ["moss", "grime", "cracks", "chips"] },
-    rubble: { faces: { all: "rubble" }, weathers: ["moss", "grime", "cracks", "chips"] },
-    slab: { faces: { all: "grave" }, weathers: ["moss", "grime", "cracks", "chips"] },
+    stoneBricks: { faces: { all: "stoneBricks" }, weathers: ["moss", "grime", "cracks", "chips"] },
+    cobblestone: { faces: { all: "cobblestone" }, weathers: ["moss", "grime", "cracks", "chips"] },
+    mossyCobblestone: { faces: { all: "mossyCobblestone" }, weathers: ["moss", "grime", "cracks", "chips"] },
+    stoneSlab: { faces: { all: "stoneSlab" }, weathers: ["moss", "grime", "cracks", "chips"] },
     plaster: { faces: { all: "plaster" }, weathers: ["grime", "cracks", "chips"], worn: "plasterWorn" },
     slate: { faces: { all: "slate" }, weathers: ["moss", "chips"] },
     thatch: { faces: { all: "thatch" }, weathers: ["moss"], worn: "thatchWorn" },

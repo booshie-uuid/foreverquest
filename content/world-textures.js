@@ -1,8 +1,189 @@
+import * as Stones from "./blocks/stones.js";
 import * as Surfaces from "./art/surfaces.js";
 import * as Weathering from "./art/weathering.js";
 
 export const SIZE = 64;
 export const TEXELS_PER_METRE = 48;
+
+// Each stone has the shape the comment on Surfaces.rawStone gives.
+const STONES =
+{
+    bluestone:
+    {
+        colour: "#3d4044",
+        cut: "#474d53",
+        chip: 2,
+        marks:
+        [
+            { kind: "pits", colour: "#1c1e21", density: 0.05, on: "raw" },
+            { kind: "pits", colour: "#2a2d31", density: 0.02, on: "cut" },
+            { kind: "flecks", colours: ["#52575c", "#2c2f32"], density: 0.03 },
+        ],
+        weather:
+        {
+            details:
+            [
+                { kind: "mortar", colours: ["#2e3320", "#383e26", "#24261c"], amount: 0.9 },
+                { kind: "creep", colours: ["#3a4126", "#434a2c"], amount: 0.3 },
+                { kind: "streaks", colour: "#1a1a1a", count: 12, shortest: 4, longest: 12, amount: 0.4 },
+                { kind: "lichen", colours: ["#555a38", "#4a5032"], count: 10, smallest: 0.8, largest: 2 },
+            ],
+        },
+    },
+    ironstone:
+    {
+        colour: "#4e3a30",
+        cut: "#64483a",
+        chip: 1,
+        marks:
+        [
+            { kind: "nodules", colours: ["#62402a", "#6e5032", "#4a3a3e"], count: 14, smallest: 1.5, largest: 3.5, on: "raw" },
+            { kind: "patches", colours: ["#6e4a2e", "#4a3c40", "#5a3026"], count: 10, smallest: 2, largest: 5, amount: 0.4 },
+            { kind: "flecks", colours: ["#2a2624", "#36302e"], density: 0.035 },
+            { kind: "flecks", colours: ["#8a8682"], density: 0.004 },
+            { kind: "veins", colour: "#a29480", count: 5, shortest: 4, longest: 10, wander: 0.5, amount: 0.55, on: "cut" },
+        ],
+        weather:
+        {
+            details:
+            [
+                { kind: "mortar", colours: ["#7e6650", "#8a7058", "#6e5844"], amount: 0.8 },
+                { kind: "flakes", colours: ["#2a1c16", "#3a2218", "#6a3a22"], count: 40 },
+                { kind: "patches", colours: ["#2e2018"], count: 8, smallest: 1.5, largest: 3, amount: 0.5 },
+            ],
+        },
+    },
+    limestone:
+    {
+        colour: "#948e80",
+        cut: "#9e9888",
+        chip: 1,
+        marks:
+        [
+            { kind: "pits", colour: "#7e786c", density: 0.03 },
+            { kind: "flecks", colours: ["#aaa494", "#8c8678"], density: 0.05 },
+            { kind: "patches", colours: ["#a8a292"], count: 8, smallest: 2, largest: 5, amount: 0.4, on: "raw" },
+        ],
+        weather:
+        {
+            details:
+            [
+                { kind: "patches", colours: ["#727a68", "#68705e", "#828676"], count: 16, smallest: 3, largest: 7, amount: 0.55 },
+                { kind: "mortar", colours: ["#4a5240", "#545c48"], amount: 0.7 },
+                { kind: "creep", colours: ["#5c6650", "#646c56"], amount: 0.2 },
+                { kind: "streaks", colour: "#6a685e", count: 10, shortest: 5, longest: 14, amount: 0.35 },
+            ],
+        },
+    },
+    sandstone:
+    {
+        colour: "#7e6e54",
+        cut: "#847458",
+        chip: 1,
+        marks:
+        [
+            { kind: "bands", colours: ["#86704e", "#6a6660", "#908468", "#74624a"], thinnest: 2, thickest: 5, wave: 1.5, amount: 0.4 },
+            { kind: "flecks", colours: ["#6a5034", "#9a8e72"], density: 0.04 },
+            { kind: "bands", colours: ["#7a5a38", "#8e7858"], thinnest: 3, thickest: 6, wave: 3, amount: 0.25, on: "cut" },
+        ],
+        weather:
+        {
+            details:
+            [
+                { kind: "pits", colour: "#4a3e2e", density: 0.05 },
+                { kind: "streaks", colour: "#3a3026", count: 16, shortest: 6, longest: 16, amount: 0.45 },
+                { kind: "lichen", colours: ["#a8a48a", "#b2ae98"], count: 12, smallest: 0.8, largest: 2 },
+            ],
+        },
+    },
+    serpentine:
+    {
+        colour: "#2c3227",
+        cut: "#27342a",
+        chip: 2,
+        marks:
+        [
+            { kind: "veins", colour: "#4e6448", count: 10, shortest: 6, longest: 16, wander: 0.6, amount: 0.7 },
+            { kind: "veins", colour: "#7e8476", count: 4, shortest: 3, longest: 8, wander: 0.4, amount: 0.5 },
+            { kind: "flecks", colours: ["#384031", "#22281f"], density: 0.04 },
+            { kind: "flecks", colours: ["#56685a"], density: 0.01, on: "cut" },
+        ],
+        weather:
+        {
+            heights: [5, 8],
+            widths: [5, 12],
+            details:
+            [
+                { kind: "mortar", colours: ["#161a14", "#1c2019"], amount: 1 },
+                { kind: "mortar", colours: ["#4e6448", "#56685a"], amount: 0.25 },
+                { kind: "dust", colour: "#8e9284", amount: 0.3 },
+            ],
+        },
+    },
+    kimberlite:
+    {
+        colour: "#43453f",
+        cut: "#43453f",
+        chip: 1,
+        marks:
+        [
+            { kind: "fragments", colours: ["#5c5e56", "#33372f", "#545a49", "#666254"], count: 16, smallest: 1.2, largest: 3 },
+            { kind: "flecks", colours: ["#9a9a86", "#8a8c7e"], density: 0.012 },
+            { kind: "flecks", colours: ["#2c2e2a"], density: 0.03 },
+        ],
+        weather:
+        {
+            details:
+            [
+                { kind: "mortar", colours: ["#262622", "#34342e", "#20201c"], amount: 1 },
+                { kind: "creep", colours: ["#2a2a26", "#383832"], amount: 0.35 },
+                { kind: "lichen", colours: ["#6a4026", "#7a4a2a"], count: 9, smallest: 0.8, largest: 1.8 },
+            ],
+        },
+    },
+    ignimbrite:
+    {
+        colour: "#68635d",
+        cut: "#68635d",
+        chip: 1,
+        marks:
+        [
+            { kind: "lenses", colour: "#2a2624", count: 14, shortest: 3, longest: 7 },
+            { kind: "patches", colours: ["#9a948a"], count: 9, smallest: 1, largest: 2.2, amount: 0.6 },
+            { kind: "flecks", colours: ["#5e574e", "#847c72"], density: 0.04 },
+        ],
+        weather:
+        {
+            chip: 2,
+            details:
+            [
+                { kind: "streaks", colour: "#2a2624", count: 12, shortest: 4, longest: 10, amount: 0.4 },
+                { kind: "mortar", colours: ["#3a3632", "#2e2a28"], amount: 0.8 },
+                { kind: "dust", colour: "#9e9a92", amount: 0.35 },
+            ],
+        },
+    },
+};
+
+// Matches the `cobblestone` texture, which the `rubble` painter paints.
+const MOSSY_COBBLESTONE =
+{
+    colour: "#5e5a52",
+    chip: 0,
+    marks: [],
+    weather:
+    {
+        details:
+        [
+            { kind: "mortar", colours: ["#3e4a2a", "#46522e", "#34402a"], amount: 0.9 },
+            { kind: "creep", colours: ["#4a562e", "#3e4a2a"], amount: 0.35 },
+            { kind: "lichen", colours: ["#9a9a62", "#62704a"], count: 8, smallest: 0.8, largest: 1.8 },
+        ],
+    },
+};
+
+// In the order of each stone's variants in Stones.VARIANTS.
+const STONE_PAINTERS = [Surfaces.rawStone, Surfaces.cobblestone, Surfaces.weatheredCobblestone, Surfaces.stoneSlab, Surfaces.stoneBricks];
 
 // The layer order is the order in the baked atlas. An overlay's alpha is the
 // weathering level at which each texel appears, and a glass texel's how much
@@ -15,9 +196,9 @@ export const TEXTURES =
     { name: "cobble", seed: 439, paint: (r, a, random) => Surfaces.cobble(r, a, random) },
     { name: "earth", seed: 452, paint: (r, a, random) => Surfaces.earth(r, a, random) },
     { name: "sand", seed: 465, paint: (r, a, random) => Surfaces.sand(r, a, random) },
-    { name: "stone", seed: 478, paint: (r, a, random) => Surfaces.stone(r, a, random, "#6a655c") },
+    { name: "stoneBricks", seed: 478, paint: (r, a, random) => Surfaces.stone(r, a, random, "#6a655c") },
     { name: "darkStone", seed: 491, paint: (r, a, random) => Surfaces.rubble(r, a, random, "#4e4a44") },
-    { name: "grave", seed: 504, paint: (r, a, random) => Surfaces.slab(r, a, random, "#7a776e") },
+    { name: "stoneSlab", seed: 504, paint: (r, a, random) => Surfaces.slab(r, a, random, "#7a776e") },
     { name: "plaster", seed: 517, paint: (r, a, random) => Surfaces.plaster(r, a, random) },
     { name: "oakStripped", seed: 530, paint: (r, a, random) => Surfaces.strippedLog(r, a, random, "#3a2a1d") },
     { name: "oakPlanks", seed: 543, paint: (r, a, random) => Surfaces.speciesPlanks(r, a, random, "#4a3826", "even") },
@@ -34,7 +215,7 @@ export const TEXTURES =
     { name: "embers", seed: 959, glow: true, paint: (r, a, random) => Surfaces.embers(r, a, random) },
     { name: "grassSide", seed: 686, paint: (r, a, random) => Surfaces.edged(r, a, random, Surfaces.earth, "#3f4428") },
     { name: "mossSide", seed: 699, paint: (r, a, random) => Surfaces.edged(r, a, random, Surfaces.earth, "#33381f") },
-    { name: "rubble", seed: 712, paint: (r, a, random) => Surfaces.rubble(r, a, random, "#5e5a52") },
+    { name: "cobblestone", seed: 712, paint: (r, a, random) => Surfaces.rubble(r, a, random, "#5e5a52") },
     { name: "water", seed: 725, paint: (r, a, random) => Surfaces.water(r, a, random) },
     { name: "plasterWorn", seed: 738, paint: (r, a, random) => Weathering.plasterWorn(r, a, random) },
     { name: "oakStrippedWorn", seed: 751, paint: (r, a, random) => Surfaces.strippedLog(r, a, random, "#4a4238") },
@@ -57,7 +238,7 @@ export const TEXTURES =
     { name: "mossFoot", seed: 803, overlay: true, paint: (r, a, random) => Weathering.mossEdge(r, a, random, false) },
     { name: "grime", seed: 816, overlay: true, paint: (r, a, random) => Weathering.grime(r, a, random) },
     { name: "cracks", seed: 829, overlay: true, paint: (r, a, random) => Weathering.cracks(r, a, random) },
-    { name: "crag", seed: 1050, paint: (r, a, random) => Surfaces.crag(r, a, random) },
+    { name: "rock", seed: 1050, paint: (r, a, random) => Surfaces.crag(r, a, random) },
     { name: "steel", seed: 1063, paint: (r, a, random) => Surfaces.steel(r, a, random) },
     { name: "glaze", seed: 1076, paint: (r, a, random) => Surfaces.glaze(r, a, random, "#5a2e18") },
     { name: "pewter", seed: 1089, paint: (r, a, random) => Surfaces.polishedMetal(r, a, random, "#62666c", "#3e4246") },
@@ -132,4 +313,6 @@ export const TEXTURES =
     { name: "ironbarkEnd", seed: 1999, paint: (r, a, random) => Surfaces.endGrain(r, a, random, "#5a534a", "#252321") },
     { name: "ironbarkStrippedEnd", seed: 2012, paint: (r, a, random) => Surfaces.endGrain(r, a, random, "#5a534a", "#413c35") },
     { name: "ironbarkLeaves", seed: 2025, paint: (r, a, random) => Surfaces.sprays(r, a, random, "#3e4a44", { density: 0.07, length: 3, droop: 0.6, light: 0.03, bloom: { colours: ["#8a7070", "#9a9080"], shape: "cluster", density: 0.004 } }) },
+    { name: "mossyCobblestone", seed: 2038, paint: (r, a, random) => Surfaces.weatheredCobblestone(r, a, random, MOSSY_COBBLESTONE) },
+    ...Stones.STONES.flatMap((stone, i) => Stones.VARIANTS[stone].map((name, k) => ({ name, seed: 2051 + (i * 5 + k) * 13, paint: (r, a, random) => STONE_PAINTERS[k](r, a, random, STONES[stone]) }))),
 ];

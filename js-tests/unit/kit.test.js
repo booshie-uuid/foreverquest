@@ -8,7 +8,7 @@ import { Appearance } from "../../js/character/appearance.js";
 import { Entity } from "../../js/sim/entity.js";
 import { ZoneData } from "../../js/sim/zone-data.js";
 
-const BASE = { width: 16, depth: 20, storeys: 3, walls: { ground: "stone", upper: "plaster" }, roof: { texture: "slate" }, doors: [{ at: 0 }] };
+const BASE = { width: 16, depth: 20, storeys: 3, walls: { ground: "stoneBricks", upper: "plaster" }, roof: { texture: "slate" }, doors: [{ at: 0 }] };
 
 function problemsOf(changes)
 {

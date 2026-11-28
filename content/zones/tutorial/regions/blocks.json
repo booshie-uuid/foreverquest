@@ -1,7 +1,7 @@
 [
-    "stone",
-    "rubble",
-    "slab",
+    "stoneBricks",
+    "cobblestone",
+    "stoneSlab",
     "plaster",
     "oakStrippedLog",
     "oakPlanks",

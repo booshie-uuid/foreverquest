@@ -42,7 +42,7 @@ export function house(builder, x, y, z, angle, style)
     const upperDepth = depth + jetty * 2;
     const lights = [];
 
-    put([width + 0.3, 0.8, depth + 0.3], [0, 0.1, 0], "stone");
+    put([width + 0.3, 0.8, depth + 0.3], [0, 0.1, 0], "stoneBricks");
     put([width, ground, depth], [0, 0.5 + ground / 2, 0], "plaster");
     put([upperWidth, upper, upperDepth], [0, 0.5 + ground + upper / 2 + 0.1, 0], "plaster");
     put([upperWidth + 0.1, 0.2, upperDepth + 0.1], [0, 0.5 + ground + 0.1, 0], "oakStripped");
@@ -51,7 +51,7 @@ export function house(builder, x, y, z, angle, style)
     frame(put, upperWidth, upperDepth, 0.6 + ground, upper, false);
 
     put([0.9, 1.7, 0.12], [width * 0.18, 0.5 + 0.85, depth / 2 + 0.02], { front: "oakPlanks", all: "oakStripped" });
-    put([1.3, 0.2, 0.6], [width * 0.18, 0.4, depth / 2 + 0.3], "stone");
+    put([1.3, 0.2, 0.6], [width * 0.18, 0.4, depth / 2 + 0.3], "stoneBricks");
 
     for(const [wx, level, isLit] of [[-width * 0.25, 0, true], [-width * 0.25, 1, style.isLit], [width * 0.25, 1, false]])
     {
@@ -66,7 +66,7 @@ export function house(builder, x, y, z, angle, style)
     }
 
     stepRoof(put, upperWidth + 0.6, upperDepth + 1.0, 0.5 + ground + upper + 0.1, style.roof, "plaster", 0.33);
-    put([0.6, 3.2, 0.6], [width * 0.3, 0.5 + ground + upper + 1.2, -depth * 0.15], "stone");
+    put([0.6, 3.2, 0.6], [width * 0.3, 0.5 + ground + upper + 1.2, -depth * 0.15], "stoneBricks");
 
     if(style.sign)
     {
@@ -139,10 +139,10 @@ export function cottage(builder, x, y, z, angle)
     const put = placed(builder, x, y, z, angle);
 
     put([4.4, 0.6, 3.6], [0, 0.0, 0], "darkStone");
-    put([4.2, 2.2, 3.4], [0, 1.4, 0], "stone");
+    put([4.2, 2.2, 3.4], [0, 1.4, 0], "stoneBricks");
     put([0.9, 1.6, 0.1], [0.8, 1.1, 1.72], { front: "ironbarkPlanks", all: "oakStripped" });
     put([0.6, 0.6, 0.06], [-1.1, 1.5, 1.6], "glow");
-    stepRoof(put, 5.0, 4.6, 2.5, "thatch", "stone", 0.38);
+    stepRoof(put, 5.0, 4.6, 2.5, "thatch", "stoneBricks", 0.38);
 
     return {
         collider: { x, z, halfWidth: 2.5, halfDepth: 2.1, angle },
@@ -162,17 +162,17 @@ export function chapel(builder, x, y, z, angle)
 
     for(const side of [1, -1])
     {
-        put([0.3, 5, 0.6], [side * 3.1, 2.6, -6.5], "stone");
+        put([0.3, 5, 0.6], [side * 3.1, 2.6, -6.5], "stoneBricks");
 
         for(const wz of [-5, -2.5, 0, 2.5])
         {
             put([0.08, 1.8, 0.6], [side * 2.9, 2.8, wz], "stainedGlass");
-            put([0.3, 5, 0.6], [side * 3.1, 2.6, wz + 1.25], "stone");
+            put([0.3, 5, 0.6], [side * 3.1, 2.6, wz + 1.25], "stoneBricks");
         }
     }
 
     put([1.4, 2.6, 0.12], [0, 1.8, 4.52], { front: "ironbarkPlanks", all: "oakStripped" });
-    put([2.0, 0.4, 0.4], [0, 3.3, 4.55], "stone");
+    put([2.0, 0.4, 0.4], [0, 3.3, 4.55], "stoneBricks");
     stepRoof(put, 7.0, 13.4, 5.1, "slate", "darkStone", 0.26, -1.8);
     put([2.4, 4.2, 2.4], [0, 7.4, 3.0], "darkStone");
     put([0.6, 0.9, 0.06], [0, 8.2, 4.22], "iron");
@@ -207,7 +207,7 @@ export function well(builder, x, y, z)
     {
         const angle = (i / 8) * Math.PI * 2;
 
-        put([0.7, 0.8, 0.35], [Math.cos(angle) * 0.85, 0.4, Math.sin(angle) * 0.85], "stone", [0, -angle + Math.PI / 2, 0]);
+        put([0.7, 0.8, 0.35], [Math.cos(angle) * 0.85, 0.4, Math.sin(angle) * 0.85], "stoneBricks", [0, -angle + Math.PI / 2, 0]);
     }
 
     put([1.5, 0.1, 1.5], [0, 0.3, 0], "mud");
@@ -304,9 +304,9 @@ export function archway(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    cubes(put, [-5, 0, -1], [-2, 14, 1], "stone");
-    cubes(put, [2, 0, -1], [5, 14, 1], "stone");
-    cubes(put, [-2, 7, -1], [2, 14, 1], "stone");
+    cubes(put, [-5, 0, -1], [-2, 14, 1], "stoneBricks");
+    cubes(put, [2, 0, -1], [5, 14, 1], "stoneBricks");
+    cubes(put, [-2, 7, -1], [2, 14, 1], "stoneBricks");
     cubes(put, [-6, 14, -2], [6, 15, 2], "darkStone");
 
     return { collider: { x, z, halfWidth: 1.7, halfDepth: 0.4, angle } };
@@ -317,9 +317,9 @@ export function landing(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    cubes(put, [-3, 0, -3], [3, 10, 3], "stone");
+    cubes(put, [-3, 0, -3], [3, 10, 3], "stoneBricks");
 
-    for(let step = 0; step < 9; step++) { cubes(put, [1, 0, 3 + step], [3, 9 - step, 4 + step], "stone"); }
+    for(let step = 0; step < 9; step++) { cubes(put, [1, 0, 3 + step], [3, 9 - step, 4 + step], "stoneBricks"); }
 
     return { collider: { x, z, halfWidth: 1, halfDepth: 2.5, angle } };
 }
@@ -330,10 +330,10 @@ export function bridge(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    cubes(put, [-9, -1, -21], [9, 0, 21], "stone");
+    cubes(put, [-9, -1, -21], [9, 0, 21], "stoneBricks");
 
-    for(const side of [-9, 8]) { cubes(put, [side, 0, -21], [side + 1, 2, 21], "stone"); }
-    for(const pier of [-11, 0, 11]) { cubes(put, [-8, -9, pier - 1], [8, -1, pier + 1], "stone"); }
+    for(const side of [-9, 8]) { cubes(put, [side, 0, -21], [side + 1, 2, 21], "stoneBricks"); }
+    for(const pier of [-11, 0, 11]) { cubes(put, [-8, -9, pier - 1], [8, -1, pier + 1], "stoneBricks"); }
 
     return { collider: { x, z, halfWidth: 3, halfDepth: 7, angle } };
 }
@@ -359,7 +359,7 @@ export function wall(builder, points, heightAt)
             const height = step % 4 < 2 ? 13 : 12;
             const size = isAlongX ? [CUBE, height * CUBE, 2 * CUBE] : [2 * CUBE, height * CUBE, CUBE];
 
-            block(builder, size, [(x + 0.5) * CUBE, (ground + height / 2 - 1) * CUBE, (z + 0.5) * CUBE], "stone");
+            block(builder, size, [(x + 0.5) * CUBE, (ground + height / 2 - 1) * CUBE, (z + 0.5) * CUBE], "stoneBricks");
         }
 
         colliders.push({ x: (ax + bx) / 2 * CUBE, z: (az + bz) / 2 * CUBE, radius: 0.5 });
@@ -459,13 +459,13 @@ export function grave(builder, x, y, z, angle, random)
 
     if(random.chance(0.25))
     {
-        put([0.14, 1.2, 0.14], [0, 0.6, 0], "grave", [lean, 0, lean]);
-        put([0.6, 0.14, 0.14], [0, 0.85, 0], "grave", [lean, 0, lean]);
+        put([0.14, 1.2, 0.14], [0, 0.6, 0], "stoneSlab", [lean, 0, lean]);
+        put([0.6, 0.14, 0.14], [0, 0.85, 0], "stoneSlab", [lean, 0, lean]);
     }
     else
     {
-        put([0.55, 0.7, 0.14], [0, 0.35, 0], "grave", [lean, 0, lean * 0.6]);
-        put([0.37, 0.12, 0.14], [0, 0.76, 0], "grave", [lean, 0, lean * 0.6]);
+        put([0.55, 0.7, 0.14], [0, 0.35, 0], "stoneSlab", [lean, 0, lean * 0.6]);
+        put([0.37, 0.12, 0.14], [0, 0.76, 0], "stoneSlab", [lean, 0, lean * 0.6]);
     }
 
     return { x, z, radius: 0.35 };
@@ -530,7 +530,7 @@ export function oak(builder, x, y, z, scale, random, foliage = "oakLeaves", bark
 
 export function rock(builder, x, y, z, scale, random)
 {
-    block(builder, [scale * random.range(0.8, 1.3), scale * random.range(0.4, 0.8), scale * random.range(0.8, 1.2)], [x, y + scale * 0.2, z], random.chance(0.5) ? "stone" : "darkStone", [random.range(-0.15, 0.15), random.range(0, 3), random.range(-0.15, 0.15)]);
+    block(builder, [scale * random.range(0.8, 1.3), scale * random.range(0.4, 0.8), scale * random.range(0.8, 1.2)], [x, y + scale * 0.2, z], random.chance(0.5) ? "stoneBricks" : "darkStone", [random.range(-0.15, 0.15), random.range(0, 3), random.range(-0.15, 0.15)]);
 
     return { x, z, radius: scale * 0.65 };
 }

@@ -72,6 +72,30 @@ describe("Surfaces", () =>
             for(let i = 3; i < raster.data.length; i += 4) { assert.equal(raster.data[i], 255, name + " left texel " + (i - 3) / 4 + " clear"); }
         }
     });
+
+    it("paints a stone's mark only on the faces it names, and never over a joint", () =>
+    {
+        const stone = { colour: "#808080", cut: "#808080", chip: 0, marks: [{ kind: "flecks", colours: ["#ff0000"], density: 1, on: "cut" }] };
+        const redOf = (painter) =>
+        {
+            const raster = new Raster(64, 64);
+            const red = [];
+
+            Surfaces[painter](raster, Pixels.area(0, 0, 64, 64), new Random(5), stone);
+
+            for(let y = 0; y < 64; y++)
+            {
+                for(let x = 0; x < 64; x++) { if(raster.get(x, y)[0] === 255) { red.push([x, y]); } }
+            }
+
+            return red;
+        };
+        const slab = redOf("stoneSlab");
+
+        assert.deepEqual(redOf("rawStone"), []);
+        assert.ok(slab.length > 1000, "The slab shows " + slab.length + " flecks");
+        assert.deepEqual(slab.filter(([x, y]) => x % 16 === 15 || y % 16 === 15), [], "A fleck lies on a joint between slabs");
+    });
 });
 
 describe("Face", () =>

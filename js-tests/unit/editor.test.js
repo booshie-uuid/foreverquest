@@ -303,7 +303,7 @@ describe("Capture", () =>
         {
             for(let dz = 0; dz < 2; dz++)
             {
-                for(let dx = 0; dx < 3; dx++) { if(!(dx === 1 && dy === 0)) { cells.push([x + dx, y + dy, z + dz, dy === 1 ? session.numbers.oakPlanks : session.numbers.stone]); } }
+                for(let dx = 0; dx < 3; dx++) { if(!(dx === 1 && dy === 0)) { cells.push([x + dx, y + dy, z + dz, dy === 1 ? session.numbers.oakPlanks : session.numbers.stoneBricks]); } }
             }
         }
 

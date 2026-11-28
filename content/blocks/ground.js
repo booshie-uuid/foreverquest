@@ -5,7 +5,7 @@ export const BLOCKS =
     earth: { faces: { all: "earth" } },
     mud: { faces: { top: "mud", side: "earth", bottom: "earth" } },
     sand: { faces: { all: "sand" } },
-    cobble: { faces: { top: "cobble", side: "rubble", bottom: "earth" } },
-    rock: { faces: { all: "crag" }, weathers: ["moss", "grime", "cracks", "chips"] },
+    cobble: { faces: { top: "cobble", side: "cobblestone", bottom: "earth" } },
+    rock: { faces: { all: "rock" }, weathers: ["moss", "grime", "cracks", "chips"] },
     water: { faces: { all: "water" }, kind: "liquid" },
 };

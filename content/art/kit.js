@@ -125,8 +125,8 @@ function shell(layout, spec)
     const { width, depth, storeys, walls } = spec;
     const [x0, z0, x1, z1] = [-width / 2, -depth / 2, width / 2, depth / 2];
 
-    layout.box([x0, -1 - FOUNDATION, z0], [x1, -1, z1], "stone");
-    layout.box([x0, -1, z0], [x1, 0, z1], spec.groundFloor ?? "stone");
+    layout.box([x0, -1 - FOUNDATION, z0], [x1, -1, z1], "stoneBricks");
+    layout.box([x0, -1, z0], [x1, 0, z1], spec.groundFloor ?? "stoneBricks");
 
     for(let storey = 0; storey < storeys; storey++)
     {

@@ -52,7 +52,7 @@ export const tests =
                 const zone = game.zone;
                 const [column, row] = zone.columnOf(8, 8);
                 const floor = zone.surface(column, row);
-                const stone = zone.blocks.number("stone");
+                const stone = zone.blocks.number("stoneBricks");
                 const cells = [];
 
                 for(let y = floor; y <= floor + 10; y++)

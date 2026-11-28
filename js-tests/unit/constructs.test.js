@@ -19,7 +19,7 @@ const known = { blocks: new Map(context.blocks.map((block) => [block.id, block])
 const library = await TestAssets.library();
 
 // A piece of `size` fine cubes, all of one block.
-function solid(size, block = "stone")
+function solid(size, block = "stoneBricks")
 {
     return { size, palette: [null, block], runs: [1, size[0] * size[1] * size[2]] };
 }
@@ -58,14 +58,14 @@ describe("Construct bake", () =>
 {
     it("sizes the rig's boxes from the pieces, mirrors a twin's piece across x, and finds the cubes it stands in", () =>
     {
-        const arm = { size: [2, 3, 1], palette: [null, "stone", "rock"], runs: [1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1] };
+        const arm = { size: [2, 3, 1], palette: [null, "stoneBricks", "rock"], runs: [1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1] };
         const problems = [];
         const baked = Constructs.bakeConstruct("tester", humanoid({ head: solid([8, 8, 8]), torso: solid([12, 16, 6]), armL: arm, legL: solid([6, 20, 6]) }), known, "Test", problems);
         const grid = FineMesher.decode(baked.pieces.armR);
 
         assert.deepEqual(problems, []);
         assert.deepEqual(baked.body.boxes, { head: [16, 16, 16], torso: [24, 32, 12], arm: [4, 6, 2], leg: [12, 40, 12] });
-        assert.deepEqual([...grid.data.slice(0, 2)].map((index) => grid.palette[index]), ["rock", "stone"], "armR is not armL mirrored");
+        assert.deepEqual([...grid.data.slice(0, 2)].map((index) => grid.palette[index]), ["rock", "stoneBricks"], "armR is not armL mirrored");
         assert.deepEqual(baked.footprint, [2, 6, 1]);
     });
 

@@ -314,6 +314,410 @@ export function plaster(raster, target, random, colour = "#8c836f")
 
 
 /******************************************************************************/
+/* STONES                                                                     */
+/******************************************************************************/
+
+// `stone` is { colour, cut, chip, marks, weather }: `colour` for the raw stone
+// and its cobbles, `cut` for its slabs and bricks, and `chip` the most texels
+// broken off a cobble's corner. Each mark is a detail, and a mark with `on`
+// paints only the "raw" or the "cut" faces. `weather` is { chip, heights,
+// widths, details } for the weathered cobbles, shaped as `cobbles` takes.
+// A detail is { kind, ... }, with `kind` a key of DETAILS.
+export function rawStone(raster, target, random, stone)
+{
+    const joints = new Uint8Array(target.w * target.h);
+
+    Pixels.grit(raster, target, stone.colour, random, 0.16);
+    blots(raster, target, random, Colour.shade(stone.colour, 1.12), 8, 3, 9);
+    blots(raster, target, random, Colour.shade(stone.colour, 0.86), 8, 3, 7);
+    details(raster, target, random, stone.marks, "raw", joints);
+    fractures(raster, target, random, stone.colour, 0.2);
+}
+
+export function cobblestone(raster, target, random, stone)
+{
+    cobbles(raster, target, random, stone, { chip: stone.chip });
+}
+
+export function weatheredCobblestone(raster, target, random, stone)
+{
+    const weather = stone.weather;
+    const joints = cobbles(raster, target, random, stone, { chip: weather.chip ?? stone.chip, heights: weather.heights, widths: weather.widths });
+
+    details(raster, target, random, weather.details, "raw", joints);
+}
+
+export function stoneSlab(raster, target, random, stone)
+{
+    const layout = { heights: new Array(target.h / CUBE).fill(CUBE), widths: () => new Array(target.w / CUBE).fill(CUBE), isAligned: true };
+    const joints = masonry(raster, target, random, stone.cut, layout, 0.14, 0);
+
+    details(raster, target, random, stone.marks, "cut", joints);
+    strokes(raster, target, random, [Colour.shade(stone.cut, 0.92)], target.w * 0.4, 2, 4, 1, 0);
+}
+
+export function stoneBricks(raster, target, random, stone)
+{
+    const layout = { heights: new Array(target.h / HALF).fill(HALF), widths: (rng) => lengths(target.w / HALF, 1, 3, rng).map((halves) => halves * HALF) };
+    const joints = masonry(raster, target, random, stone.cut, layout, 0.22, 0);
+
+    details(raster, target, random, stone.marks, "cut", joints);
+}
+
+// `shape` is { chip, heights, widths }, with the heights and widths as
+// [shortest, longest] in texels.
+function cobbles(raster, target, random, stone, { chip, heights = [4, 7], widths = [4, 11] })
+{
+    const layout = { heights: lengths(target.h, ...heights, random), widths: (rng) => lengths(target.w, ...widths, rng) };
+
+    Pixels.fill(raster, target, Colour.shade(stone.colour, 0.36));
+
+    const joints = masonry(raster, target, random, stone.colour, layout, 0.36, chip);
+
+    details(raster, target, random, stone.marks, "raw", joints);
+
+    return joints;
+}
+
+function details(raster, target, random, list, face, joints)
+{
+    for(const detail of list)
+    {
+        if(detail.on === undefined || detail.on === face) { DETAILS[detail.kind](raster, target, random, detail, joints); }
+    }
+}
+
+/* MASONRY ********************************************************************/
+
+// The mask it returns holds 1 at each texel of a joint or a broken corner.
+function masonry(raster, target, random, colour, layout, spread, chip)
+{
+    const joints = new Uint8Array(target.w * target.h).fill(1);
+    let y = 0;
+
+    for(const height of layout.heights)
+    {
+        let x = layout.isAligned ? 0 : Math.floor(random.next() * target.w);
+
+        for(const width of layout.widths(random))
+        {
+            stoneBlock(raster, target, { x, y, w: width, h: height }, tone(colour, random, spread), random, chip, joints);
+            x += width;
+        }
+
+        y += height;
+    }
+
+    return joints;
+}
+
+function stoneBlock(raster, target, box, colour, random, chip, joints)
+{
+    const cuts = [0, 1, 2, 3].map(() => Math.floor(random.next() * (chip + 1)));
+    const right = box.w - 2;
+    const bottom = box.h - 2;
+
+    for(let row = 0; row < box.h; row++)
+    {
+        for(let column = 0; column < box.w; column++)
+        {
+            const corners = [row + column, row + right - column, bottom - row + column, bottom - row + right - column];
+            const isJoint = row > bottom || column > right || corners.some((distance, corner) => distance < cuts[corner]);
+            const x = box.x + column;
+            const y = box.y + row;
+            let factor = 1;
+
+            if(isJoint)
+            {
+                Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.42));
+                continue;
+            }
+
+            joints[cell(target, x, y)] = 0;
+
+            if(row === 0 || column === 0) { factor = 1.16; }
+            if(row === bottom || column === right) { factor = 0.8; }
+
+            Pixels.dot(raster, target, x, y, tone(Colour.shade(colour, factor), random, 0.1));
+        }
+    }
+}
+
+function cell(target, x, y)
+{
+    const px = ((Math.floor(x) % target.w) + target.w) % target.w;
+    const py = ((Math.floor(y) % target.h) + target.h) % target.h;
+
+    return py * target.w + px;
+}
+
+function tint(raster, target, x, y, colour, amount)
+{
+    const at = cell(target, x, y);
+    const old = raster.get(target.x + (at % target.w), target.y + Math.floor(at / target.w));
+
+    Pixels.dot(raster, target, x, y, Colour.mix(old, colour, amount));
+}
+
+/* DETAILS ********************************************************************/
+
+function bands(raster, target, random, detail, joints)
+{
+    const rows = [];
+
+    for(const height of lengths(target.h, detail.thinnest, detail.thickest, random))
+    {
+        const colour = pick(detail.colours, random);
+
+        for(let i = 0; i < height; i++) { rows.push(colour); }
+    }
+
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            const wave = Math.round(Math.sin((x / target.w) * Math.PI * 4) * detail.wave);
+
+            if(joints[cell(target, x, y)] === 0) { tint(raster, target, x, y, rows[(((y + wave) % target.h) + target.h) % target.h], detail.amount); }
+        }
+    }
+}
+
+function pits(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < target.w * target.h * detail.density; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        if(joints[cell(target, x, y)] === 1 || joints[cell(target, x, y + 1)] === 1) { continue; }
+
+        Pixels.dot(raster, target, x, y, detail.colour);
+        tint(raster, target, x, y + 1, "#ffffff", 0.14);
+    }
+}
+
+function flecks(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < target.w * target.h * detail.density; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        if(joints[cell(target, x, y)] === 0) { Pixels.dot(raster, target, x, y, pick(detail.colours, random)); }
+    }
+}
+
+// `wander` is the chance of a sideways step.
+function veins(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const length = detail.shortest + Math.floor(random.next() * (detail.longest - detail.shortest + 1));
+        const lean = random.next() < 0.5 ? -1 : 1;
+        let x = Math.floor(random.next() * target.w);
+        let y = Math.floor(random.next() * target.h);
+
+        for(let step = 0; step < length; step++)
+        {
+            if(joints[cell(target, x, y)] === 0) { tint(raster, target, x, y, detail.colour, detail.amount); }
+
+            y += 1;
+            if(random.next() < detail.wander) { x += random.next() < 0.8 ? lean : -lean; }
+        }
+    }
+}
+
+function patches(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const colour = pick(detail.colours, random);
+
+        ellipse(target, random, detail.smallest, detail.largest, (x, y) =>
+        {
+            if(joints[cell(target, x, y)] === 0) { tint(raster, target, x, y, colour, detail.amount * (0.8 + random.next() * 0.4)); }
+        });
+    }
+}
+
+function nodules(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const colour = pick(detail.colours, random);
+
+        ellipse(target, random, detail.smallest, detail.largest, (x, y, dx, dy) =>
+        {
+            if(joints[cell(target, x, y)] === 1) { return; }
+
+            tint(raster, target, x, y, colour, 0.7);
+            if(dx + dy < -0.5) { tint(raster, target, x, y, "#ffffff", 0.12); }
+            if(dx + dy > 0.6) { tint(raster, target, x, y, "#000000", 0.25); }
+        });
+    }
+}
+
+function fragments(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const colour = tone(pick(detail.colours, random), random, 0.12);
+        const size = detail.smallest + random.next() * (detail.largest - detail.smallest);
+        const skew = random.next() * 2 - 1;
+        const cx = random.next() * target.w;
+        const cy = random.next() * target.h;
+        const inside = (dx, dy) => Math.abs(dx + dy * skew) + Math.abs(dy) * (1.2 - skew * 0.4) <= size;
+
+        for(let dy = Math.floor(-size); dy <= size; dy++)
+        {
+            for(let dx = Math.floor(-size * 2); dx <= size * 2; dx++)
+            {
+                if(!inside(dx, dy) || joints[cell(target, cx + dx, cy + dy)] === 1) { continue; }
+
+                const isRim = !inside(dx + 1, dy) || !inside(dx, dy + 1);
+
+                Pixels.dot(raster, target, cx + dx, cy + dy, isRim ? Colour.shade(colour, 0.6) : colour);
+            }
+        }
+    }
+}
+
+function lenses(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const length = detail.shortest + Math.floor(random.next() * (detail.longest - detail.shortest + 1));
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const core = Math.floor(length / 4);
+
+        for(let step = 0; step < length; step++)
+        {
+            if(joints[cell(target, x + step, y)] === 0) { Pixels.dot(raster, target, x + step, y, detail.colour); }
+            if(step >= core && step < length - core && length >= 4 && joints[cell(target, x + step, y + 1)] === 0) { Pixels.dot(raster, target, x + step, y + 1, Colour.shade(detail.colour, 1.25)); }
+        }
+    }
+}
+
+// `amount` is the chance that each joint texel fills.
+function mortar(raster, target, random, detail, joints)
+{
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            if(joints[cell(target, x, y)] === 1 && random.next() < detail.amount) { Pixels.dot(raster, target, x, y, tone(pick(detail.colours, random), random, 0.16)); }
+        }
+    }
+}
+
+function creep(raster, target, random, detail, joints)
+{
+    const isEdge = (x, y) => joints[cell(target, x, y)] === 0 && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => joints[cell(target, x + dx, y + dy)] === 1);
+
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            if(isEdge(x, y) && random.next() < detail.amount) { Pixels.dot(raster, target, x, y, tone(pick(detail.colours, random), random, 0.16)); }
+        }
+    }
+}
+
+function streaks(raster, target, random, detail)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const length = detail.shortest + Math.floor(random.next() * (detail.longest - detail.shortest + 1));
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        for(let step = 0; step < length; step++) { tint(raster, target, x, y + step, detail.colour, detail.amount * (1 - step / length)); }
+    }
+}
+
+function lichen(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const colour = pick(detail.colours, random);
+
+        ellipse(target, random, detail.smallest, detail.largest, (x, y) =>
+        {
+            if(joints[cell(target, x, y)] === 0) { Pixels.dot(raster, target, x, y, tone(colour, random, 0.12)); }
+        });
+    }
+}
+
+function dust(raster, target, random, detail, joints)
+{
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            if(joints[cell(target, x, y)] === 1) { continue; }
+
+            const isTop = joints[cell(target, x, y - 1)] === 1 || joints[cell(target, x, y - 2)] === 1;
+            const amount = isTop ? detail.amount : detail.amount * 0.3;
+
+            if(random.next() < 0.75) { tint(raster, target, x, y, detail.colour, amount * random.next()); }
+        }
+    }
+}
+
+function fade(raster, target, random, detail, joints)
+{
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            if(joints[cell(target, x, y)] === 0) { tint(raster, target, x, y, detail.colour, detail.amount * (0.8 + random.next() * 0.4)); }
+        }
+    }
+}
+
+function flakes(raster, target, random, detail, joints)
+{
+    for(let i = 0; i < detail.count; i++)
+    {
+        const length = 2 + Math.floor(random.next() * 4);
+        const colour = pick(detail.colours, random);
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+
+        for(let step = 0; step < length; step++)
+        {
+            if(joints[cell(target, x + step, y)] === 1) { continue; }
+
+            Pixels.dot(raster, target, x + step, y, colour);
+            tint(raster, target, x + step, y + 1, "#ffffff", 0.12);
+        }
+    }
+}
+
+// Calls `paint(x, y, dx, dy)` for each texel of a random ellipse, with dx and
+// dy from -1 to 1 across it.
+function ellipse(target, random, smallest, largest, paint)
+{
+    const cx = random.next() * target.w;
+    const cy = random.next() * target.h;
+    const rx = smallest + random.next() * (largest - smallest);
+    const ry = rx * (0.5 + random.next() * 0.5);
+
+    for(let y = Math.floor(-ry); y <= ry; y++)
+    {
+        for(let x = Math.floor(-rx); x <= rx; x++)
+        {
+            if((x / rx) ** 2 + (y / ry) ** 2 <= 1) { paint(cx + x, cy + y, x / rx, y / ry); }
+        }
+    }
+}
+
+const DETAILS = { bands, pits, flecks, veins, patches, nodules, fragments, lenses, mortar, creep, streaks, lichen, dust, fade, flakes };
+
+
+/******************************************************************************/
 /* WOOD                                                                       */
 /******************************************************************************/
 
