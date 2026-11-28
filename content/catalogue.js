@@ -1,3 +1,5 @@
+import * as Woods from "./blocks/woods.js";
+
 // A piece is a prefab or an object; a prefab variant such as `pine.3` takes
 // the entry of `pine`. A block of kind "object" needs no type, as the palette
 // never lists it.
@@ -5,11 +7,11 @@ export const BLOCK_TYPES =
 {
     ground: { label: "Ground", ids: ["grass", "moss", "earth", "mud", "sand", "cobble", "rock", "water"] },
     stone: { label: "Stone", ids: ["stone", "rubble", "slab", "slate", "plaster", "pottery", "glaze", "weatheredStone", "carvedStone"] },
-    wood: { label: "Wood", ids: ["timber", "planks", "oldPlanks", "bark", "thatch", "polishedWood", "wicker", "oak"] },
+    wood: { label: "Wood", ids: ["thatch", "polishedWood", "wicker", ...Woods.SPECIES.flatMap((wood) => [wood + "Log", wood + "StrippedLog", wood + "Planks"])] },
     metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass", "plateSteel", "clockwork"] },
     glass: { label: "Glass", ids: ["window", "clearGlass", "leadedGlass", "stainedGlass", "grimyGlass", "glassGreen", "glassBrown"] },
     cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print"] },
-    plants: { label: "Plants", ids: ["needles", "leaves", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay"] },
+    plants: { label: "Plants", ids: ["needles", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", ...Woods.SPECIES.map((wood) => wood + "Leaves")] },
     light: { label: "Light", ids: ["embers", "wax"] },
     food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs"] },
 };
@@ -22,7 +24,7 @@ export const PIECE_TYPES =
     lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce", "candleBottle", "oilLamp"] },
     faith: { label: "Faith", ids: ["altar", "cross", "sunburst", "cornDoll"] },
     mechanisms: { label: "Mechanisms", ids: ["leverBase", "leverHandle", "liftPlatform", "lockedDoor", "millWheel", "portcullis", "waterPump", "mantelClock", "ropeWinch", "bellows", "powderKeg"] },
-    plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "oak", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"] },
+    plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack", ...Woods.SPECIES.map((wood) => wood + "Tree")] },
     structures:
     {
         label: "Structures",
@@ -44,7 +46,7 @@ export const PACKS =
         blocks:
         [
             "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
-            "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone", "oak",
+            "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone",
             "bread", "cheese", "onion", "herbs", "clockwork",
         ],
         pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "broom", "bucket", "woodpile", "hayBale", "sunburst", "cornDoll", "noticeBoard", "waterPump", "mantelClock", "ropeWinch", "bellows", "oilLamp", "powderKeg", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],

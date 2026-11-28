@@ -303,7 +303,7 @@ describe("Capture", () =>
         {
             for(let dz = 0; dz < 2; dz++)
             {
-                for(let dx = 0; dx < 3; dx++) { if(!(dx === 1 && dy === 0)) { cells.push([x + dx, y + dy, z + dz, dy === 1 ? session.numbers.planks : session.numbers.stone]); } }
+                for(let dx = 0; dx < 3; dx++) { if(!(dx === 1 && dy === 0)) { cells.push([x + dx, y + dy, z + dz, dy === 1 ? session.numbers.oakPlanks : session.numbers.stone]); } }
             }
         }
 
@@ -393,13 +393,13 @@ describe("Bench saves", () =>
         {
             const session = await EditSession.open("testfield", root);
             const jug = JSON.parse(fs.readFileSync(path.join(CONTENT, "objects", "jug.json"), "utf8"));
-            const changed = { ...jug, palette: [...jug.palette, "planks"], runs: [jug.palette.length, 1, jug.runs[0], jug.runs[1] - 1, ...jug.runs.slice(2)] };
+            const changed = { ...jug, palette: [...jug.palette, "oakPlanks"], runs: [jug.palette.length, 1, jug.runs[0], jug.runs[1] - 1, ...jug.runs.slice(2)] };
             const answer = await session.saveObject({ id: "jug", object: changed });
             const saved = JSON.parse(fs.readFileSync(path.join(root, "objects", "jug.json"), "utf8"));
 
             assert.deepEqual(answer.written, ["objects/jug.json"]);
             assert.deepEqual(saved, session.context.objects.jug);
-            assert.ok(saved.palette.includes("planks"));
+            assert.ok(saved.palette.includes("oakPlanks"));
             await assert.rejects(session.saveObject({ id: "jug", object: { ...jug, palette: [...jug.palette, "lava"], runs: [jug.palette.length, 1, jug.runs[0], jug.runs[1] - 1, ...jug.runs.slice(2)] } }), /unknown block: lava/);
         }
         finally

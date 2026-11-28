@@ -34,7 +34,7 @@ export const BUILDINGS =
         width: 22,
         depth: 18,
         storeys: 2,
-        walls: { ground: "stone", upper: "plaster", frame: "timber" },
+        walls: { ground: "stone", upper: "plaster", frame: "oakStripped" },
         roof: { texture: "slate", ridge: "x" },
         doors: [{ at: -4 }],
         windows: [{ at: 4 }, { at: -6, storey: 1 }, { at: 5, storey: 1, isBoarded: true }, { side: "right", at: 0 }, { side: "right", at: 0, storey: 1 }],
@@ -53,7 +53,7 @@ export const BUILDINGS =
         width: 16,
         depth: 22,
         storeys: 3,
-        walls: { ground: "stone", upper: "plaster", frame: "timber" },
+        walls: { ground: "stone", upper: "plaster", frame: "oakStripped" },
         roof: { texture: "slate", ridge: "z" },
         doors: [{ at: -3 }],
         windows: [{ at: 4 }, { at: -4, storey: 1 }, { at: 4, storey: 1, isBoarded: true }, { at: -4, storey: 2, isBoarded: true }, { at: 4, storey: 2 }],
@@ -72,7 +72,7 @@ export const BUILDINGS =
         width: 36,
         depth: 24,
         storeys: 2,
-        walls: { ground: "stone", upper: "plaster", frame: "timber" },
+        walls: { ground: "stone", upper: "plaster", frame: "oakStripped" },
         roof: { texture: "slate", ridge: "x" },
         doors: [{ at: 0 }],
         windows:
@@ -85,8 +85,8 @@ export const BUILDINGS =
         lockedStairs: [{ side: "back", storey: 1, at: 12, length: 8 }],
         details(inn)
         {
-            inn.box([4, 0, -7], [14, 3, -5], "planks");
-            inn.box([4, 3, -7], [14, 4, -5], "oldPlanks");
+            inn.box([4, 0, -7], [14, 3, -5], "oakPlanks");
+            inn.box([4, 3, -7], [14, 4, -5], "ironbarkPlanks");
             furnish(inn,
             [
                 ["bottles", 4.5, 4, -6.5], ["mugs", 7.5, 4, -6.5], ["jug", 10.5, 4, -6.5], ["candlestick", 12.5, 4, -6.5],
@@ -112,14 +112,14 @@ export const BUILDINGS =
         width: 24,
         depth: 18,
         storeys: 2,
-        walls: { ground: "stone", upper: "plaster", frame: "timber" },
+        walls: { ground: "stone", upper: "plaster", frame: "oakStripped" },
         roof: { texture: "slate", ridge: "x" },
         doors: [{ at: -2 }, { side: "right", storey: 1, at: 3 }],
         windows: [{ at: 5, glass: "clearGlass" }, { at: -6, storey: 1 }, { at: 5, storey: 1, isBoarded: true }],
         outsideStairs: [{ side: "right", storey: 0, from: -8 }],
         details(store)
         {
-            store.box([-6, 0, -4], [6, 3, -2], "planks");
+            store.box([-6, 0, -4], [6, 3, -2], "oakPlanks");
             furnish(store,
             [
                 ["shelf", -10.5, 0, -5, Math.PI / 2], ["shelf", -10.5, 0, -1, Math.PI / 2], ["shelf", -10.5, 0, 3, Math.PI / 2], ["shelf", 0, 0, -7.5],
@@ -150,7 +150,7 @@ export const BUILDINGS =
         width: 30,
         depth: 22,
         storeys: 2,
-        walls: { ground: "stone", upper: "oldPlanks", frame: "timber" },
+        walls: { ground: "stone", upper: "ironbarkPlanks", frame: "oakStripped" },
         roof: { texture: "slate", ridge: "x" },
         doors: [{ at: -2, width: 5 }],
         windows: [{ at: -10, isBoarded: true }, { at: 9, storey: 1, isBoarded: true }, { side: "back", at: 0, storey: 1, glass: "grimyGlass" }],
@@ -171,14 +171,14 @@ export const BUILDINGS =
         width: 30,
         depth: 22,
         storeys: 2,
-        walls: { ground: "stone", upper: "oldPlanks", frame: "timber" },
+        walls: { ground: "stone", upper: "ironbarkPlanks", frame: "oakStripped" },
         roof: { texture: "thatch", ridge: "x" },
         doors: [{ at: 0, width: 5 }],
         windows: [{ at: -10, isBoarded: true }, { at: 10, isBoarded: true }],
         lockedStairs: [{ side: "left", storey: 0, at: -2 }],
         details(stable)
         {
-            for(const x of [-6, 0, 6, 12]) { stable.box([x, 0, -10], [x + 1, 4, -4], "planks"); }
+            for(const x of [-6, 0, 6, 12]) { stable.box([x, 0, -10], [x + 1, 4, -4], "oakPlanks"); }
         },
     },
     gatehouse:
@@ -226,7 +226,7 @@ export const BUILDINGS =
         width: 24,
         depth: 22,
         storeys: 2,
-        walls: { ground: "stone", upper: "plaster", frame: "timber" },
+        walls: { ground: "stone", upper: "plaster", frame: "oakStripped" },
         roof: { texture: "thatch", ridge: "x" },
         doors: [{ at: 0 }],
         windows: [{ at: -7, glass: "grimyGlass" }, { at: 7, storey: 1, glass: "grimyGlass" }, { side: "back", at: 0, storey: 1, isBoarded: true }],
@@ -242,7 +242,7 @@ export const BUILDINGS =
         width: 30,
         depth: 22,
         storeys: 1,
-        walls: { ground: "oldPlanks", frame: "timber" },
+        walls: { ground: "ironbarkPlanks", frame: "oakStripped" },
         roof: { texture: "thatch", ridge: "x" },
         doors: [{ at: 0, width: 7 }],
         windows: [{ side: "left", at: 0, isBoarded: true }],

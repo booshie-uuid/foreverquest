@@ -12,7 +12,6 @@ export const BLOCKS =
     plateSteel: { faces: { all: "plateSteel" } },
     weatheredStone: { faces: { all: "weatheredStone" }, weathers: ["moss", "grime"] },
     carvedStone: { faces: { all: "carvedStone" }, weathers: ["moss", "cracks"] },
-    oak: { faces: { all: "oak" } },
     bread: { faces: { all: "bread" } },
     cheese: { faces: { all: "cheese" } },
     onion: { faces: { all: "onion" } },

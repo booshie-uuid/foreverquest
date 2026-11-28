@@ -7,7 +7,7 @@ import { Random } from "../../js/util/random.js";
 import { Raster } from "../../js/engine/raster.js";
 
 const PAINTERS = ["cloth", "leather", "chain", "plate", "planks", "iron", "glow"];
-const SURFACES = ["grass", "mud", "sand", "earth", "cobble", "stone", "rubble", "slab", "plaster", "timber", "planks", "bark", "slate", "thatch", "needles", "leaves", "iron", "weave", "banner", "glow"];
+const SURFACES = ["grass", "mud", "sand", "earth", "cobble", "stone", "rubble", "slab", "plaster", "knobbyBark", "strippedLog", "speciesPlanks", "slate", "thatch", "needles", "leaves", "weeping", "whipcord", "iron", "weave", "banner", "glow"];
 
 function paintsOnlyInside(paint, label)
 {

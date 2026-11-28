@@ -317,56 +317,307 @@ export function plaster(raster, target, random, colour = "#8c836f")
 /* WOOD                                                                       */
 /******************************************************************************/
 
-export function timber(raster, target, random, colour = "#3a2a1d")
+// Long strips curl away from smooth bark to show the paler bark beneath.
+export function peelingBark(raster, target, random, colour, under)
 {
-    Pixels.grit(raster, target, colour, random, 0.12);
-    strokes(raster, target, random, [Colour.shade(colour, 0.72), Colour.shade(colour, 0.82)], target.w * 3, 6, 18, 0, 1);
-    strokes(raster, target, random, [Colour.shade(colour, 1.18)], target.w, 4, 10, 0, 1);
+    smooth(raster, target, random, colour, 0.08, 0.06);
 
-    for(let i = 0; i < 3; i++)
+    for(let i = 0; i < target.w * 0.5; i++)
     {
         const x = Math.floor(random.next() * target.w);
         const y = Math.floor(random.next() * target.h);
+        const width = 1 + Math.floor(random.next() * 3);
+        const length = 6 + Math.floor(random.next() * 16);
+        const strip = tone(under, random, 0.16);
 
-        Pixels.rect(raster, target, x, y, 2, 3, Colour.shade(colour, 0.5));
-        Pixels.dot(raster, target, x, y - 1, Colour.shade(colour, 0.7));
-        Pixels.dot(raster, target, x + 1, y + 3, Colour.shade(colour, 0.7));
+        for(let row = 0; row < length; row++)
+        {
+            for(let column = 0; column < width; column++) { Pixels.dot(raster, target, x + column, y + row, tone(strip, random, 0.06)); }
+
+            Pixels.dot(raster, target, x - 1, y + row, Colour.shade(colour, 0.62));
+            Pixels.dot(raster, target, x + width, y + row, Colour.shade(colour, 1.14));
+        }
+
+        Pixels.dot(raster, target, x, y + length, Colour.shade(colour, 0.7));
     }
 }
 
-export function planks(raster, target, random, colour)
+// Irregular patches of several barks where the old bark has shed, pitted
+// with shallow dimples. Distances wrap, so the patches tile.
+export function mottledBark(raster, target, random, colours)
 {
+    const patches = Array.from({ length: Math.round(target.w * target.h / 120) }, () => ({ x: random.next() * target.w, y: random.next() * target.h, colour: tone(pick(colours, random), random, 0.1) }));
+
+    for(let y = 0; y < target.h; y++)
+    {
+        for(let x = 0; x < target.w; x++)
+        {
+            const distances = patches.map((patch) =>
+            {
+                const dx = Math.abs(patch.x - x);
+                const dy = Math.abs(patch.y - y);
+
+                return { patch, distance: Math.hypot(Math.min(dx, target.w - dx), Math.min(dy, target.h - dy)) + random.next() * 1.5 };
+            }).sort((a, b) => a.distance - b.distance);
+            const isEdge = distances[1].distance - distances[0].distance < 0.9;
+
+            Pixels.dot(raster, target, x, y, tone(Colour.shade(distances[0].patch.colour, isEdge ? 0.9 : 1), random, 0.06));
+        }
+    }
+
+    for(let i = 0; i < target.w * 0.35; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const colour = pick(colours, random);
+
+        Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.62));
+        Pixels.dot(raster, target, x, y + 1, Colour.shade(colour, 1.18));
+    }
+}
+
+// `style` is { furrows, depth, plates, fibres, bends }: the furrows down the
+// area, how dark they are, the cracks that run partway across the ridges,
+// the density of fine fibres, and the fewest times each furrow sways. Sways
+// repeat a whole number of times down the area, so the furrows tile.
+export function furrowedBark(raster, target, random, colour, style)
+{
+    const { furrows, depth, plates, fibres, bends = 1 } = style;
+    const paths = [];
+
+    Pixels.grit(raster, target, colour, random, 0.2);
+    strokes(raster, target, random, [Colour.shade(colour, 1.15), Colour.shade(colour, 0.84)], target.w * target.h * fibres, 3, 9, 0, 1);
+
+    for(let i = 0; i < furrows; i++)
+    {
+        const base = (i + random.next() * 0.4) * target.w / furrows;
+        const sways = bends + Math.floor(random.next() * 2);
+        const phase = random.next() * Math.PI * 2;
+        const widening = random.next() * Math.PI * 2;
+
+        paths.push(
+        {
+            at: (y) => Math.round(base + Math.sin(2 * Math.PI * sways * y / target.h + phase) * 1.5),
+            width: (y) => (Math.sin(2 * Math.PI * 3 * y / target.h + widening) > 0.2 ? 2 : 1),
+        });
+    }
+
+    for(const path of paths)
+    {
+        for(let y = 0; y < target.h; y++)
+        {
+            const x = path.at(y);
+            const width = path.width(y);
+
+            Pixels.dot(raster, target, x - 1, y, Colour.shade(colour, 1.08));
+
+            for(let column = 0; column < width; column++) { Pixels.dot(raster, target, x + column, y, tone(Colour.shade(colour, 1 - depth), random, 0.1)); }
+
+            Pixels.dot(raster, target, x + width, y, Colour.shade(colour, 1 - depth * 0.5));
+        }
+    }
+
+    for(let i = 0; i < plates; i++)
+    {
+        const path = pick(paths, random);
+        const y = Math.floor(random.next() * target.h);
+        const from = path.at(y) + path.width(y);
+        const length = 2 + Math.floor(random.next() * 5);
+
+        for(let step = 0; step < length; step++) { Pixels.dot(raster, target, from + step, y + Math.floor(step / 3), Colour.shade(colour, 1 - depth * 0.75)); }
+    }
+}
+
+// Furrowed bark that sways and twists around raised knobs, each lit at the
+// top left.
+export function knobbyBark(raster, target, random, colour)
+{
+    furrowedBark(raster, target, random, colour, { furrows: 6, depth: 0.45, plates: 6, fibres: 0.05, bends: 2 });
+
+    for(let i = 0; i < target.w * 0.12; i++)
+    {
+        const cx = Math.floor(random.next() * target.w);
+        const cy = Math.floor(random.next() * target.h);
+        const radius = 2 + random.next() * 1.2;
+
+        for(let y = -4; y <= 4; y++)
+        {
+            for(let x = -4; x <= 4; x++)
+            {
+                const distance = Math.hypot(x, y);
+
+                if(distance > radius) { continue; }
+
+                const lit = distance > radius - 1 ? (x + y < 0 ? 1.3 : 0.55) : 1.1;
+
+                Pixels.dot(raster, target, cx + x, cy + y, tone(Colour.shade(colour, lit), random, 0.08));
+            }
+        }
+
+        if(random.next() < 0.4) { Pixels.dot(raster, target, cx, cy, Colour.shade(colour, 0.4)); }
+    }
+}
+
+// Bands left by the drawknife, long grain and the odd knot.
+export function strippedLog(raster, target, random, colour)
+{
+    let x = 0;
+
+    for(const width of lengths(target.w, 3, 6, random))
+    {
+        const band = Colour.shade(colour, 0.93 + random.next() * 0.14);
+
+        for(let column = x; column < x + width; column++)
+        {
+            for(let y = 0; y < target.h; y++) { Pixels.dot(raster, target, column, y, tone(band, random, 0.06)); }
+        }
+
+        x += width;
+    }
+
+    strokes(raster, target, random, [Colour.shade(colour, 0.84), Colour.shade(colour, 0.9)], target.w * 2, 10, 30, 0, 1);
+    strokes(raster, target, random, [Colour.shade(colour, 1.1)], target.w * 0.6, 6, 16, 0, 1);
+
+    for(let i = 0; i < 3; i++)
+    {
+        const kx = Math.floor(random.next() * target.w);
+        const ky = Math.floor(random.next() * target.h);
+
+        Pixels.dot(raster, target, kx, ky - 2, Colour.shade(colour, 0.78));
+        Pixels.rect(raster, target, kx - 1, ky - 1, 3, 3, Colour.shade(colour, 0.7));
+        Pixels.dot(raster, target, kx, ky, Colour.shade(colour, 0.45));
+        Pixels.dot(raster, target, kx, ky + 2, Colour.shade(colour, 0.78));
+    }
+}
+
+// `grain` is "even", "wavy", "flecked", "rugged" or "silky".
+export function speciesPlanks(raster, target, random, colour, grain)
+{
+    const joints = [];
+    let left = 0;
+
     Pixels.grit(raster, target, colour, random, 0.14);
     strokes(raster, target, random, [Colour.shade(colour, 0.78), Colour.shade(colour, 1.12)], target.w * 2, 5, 14, 0, 1);
 
-    for(let x = 0; x < target.w; x += HALF)
+    for(const width of lengths(target.w, 10, 14, random))
     {
         const board = Colour.shade(colour, 0.88 + random.next() * 0.24);
-
-        for(let y = 0; y < target.h; y++)
-        {
-            Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.45));
-            Pixels.dot(raster, target, x + 1, y, Colour.mix(board, Colour.shade(colour, 1.15), 0.5));
-        }
-
         let y = Math.floor(random.next() * target.h);
 
-        for(const length of lengths(target.h, 20, 40, random))
+        joints.push(left);
+
+        for(let row = 0; row < target.h; row++)
         {
-            Pixels.rect(raster, target, x + 1, y, HALF - 1, 1, Colour.shade(colour, 0.5));
-            Pixels.dot(raster, target, x + 3, y + 2, "#1e1c1a");
-            Pixels.dot(raster, target, x + HALF - 3, y + 2, "#1e1c1a");
+            Pixels.dot(raster, target, left, row, Colour.shade(colour, 0.45));
+            Pixels.dot(raster, target, left + 1, row, Colour.mix(board, Colour.shade(colour, 1.15), 0.5));
+        }
+
+        for(const length of lengths(target.h, Math.round(width * 2.5), width * 5, random))
+        {
+            Pixels.rect(raster, target, left + 1, y, width - 1, 1, Colour.shade(colour, 0.5));
+            Pixels.dot(raster, target, left + 3, y + 2, "#1e1c1a");
+            Pixels.dot(raster, target, left + width - 3, y + 2, "#1e1c1a");
             y = (y + length) % target.h;
+        }
+
+        left += width;
+    }
+
+    const isJoint = (x) => joints.some((joint) => (((x - joint) % target.w) + target.w) % target.w < 2);
+
+    if(grain === "wavy")
+    {
+        for(let i = 0; i < target.w * 0.4; i++)
+        {
+            const base = Math.floor(random.next() * target.w);
+            const phase = random.next() * Math.PI * 2;
+            const from = Math.floor(random.next() * target.h);
+
+            for(let y = from; y < from + 12 + random.next() * 20; y++)
+            {
+                const x = base + Math.round(Math.sin(2 * Math.PI * y / CUBE + phase));
+
+                if(!isJoint(x)) { Pixels.dot(raster, target, x, y, Colour.shade(colour, 0.76)); }
+            }
+        }
+    }
+
+    if(grain === "flecked")
+    {
+        for(let i = 0; i < target.w * target.h * 0.03; i++)
+        {
+            const x = Math.floor(random.next() * target.w);
+            const y = Math.floor(random.next() * target.h);
+
+            if(!isJoint(x) && !isJoint(x + 1)) { Pixels.rect(raster, target, x, y, 2, 1, Colour.shade(colour, random.next() < 0.5 ? 0.72 : 1.2)); }
+        }
+    }
+
+    if(grain === "rugged")
+    {
+        Pixels.speckle(raster, target, [Colour.shade(colour, 0.6), Colour.shade(colour, 1.25)], 0.06, random);
+
+        for(let i = 0; i < target.w * 0.15; i++)
+        {
+            const x = Math.floor(random.next() * target.w);
+            const y = Math.floor(random.next() * target.h);
+
+            if(isJoint(x)) { continue; }
+
+            for(let row = 0; row < 3 + random.next() * 5; row++) { Pixels.dot(raster, target, x, y + row, Colour.shade(colour, 0.5)); }
+        }
+    }
+
+    if(grain === "silky")
+    {
+        for(let i = 0; i < target.w * 0.5; i++)
+        {
+            const x = Math.floor(random.next() * target.w);
+            const y = Math.floor(random.next() * target.h);
+
+            if(isJoint(x)) { continue; }
+
+            for(let row = 0; row < 8 + random.next() * 12; row++) { Pixels.dot(raster, target, x, y + row, Colour.shade(colour, 1.1)); }
         }
     }
 }
 
-export function bark(raster, target, random, colour = "#2c2621")
+// Each cube face shows one log end: squared growth rings around the pith, a
+// paler rim of sapwood, a check that splits in from the rim, and `rim` along
+// every edge.
+export function endGrain(raster, target, random, colour, rim)
 {
-    Pixels.grit(raster, target, colour, random, 0.18);
-    strokes(raster, target, random, [Colour.shade(colour, 1.3), Colour.shade(colour, 1.18)], target.w * 2, 4, 12, 0, 1);
-    strokes(raster, target, random, [Colour.shade(colour, 0.5)], target.w * 2.5, 6, 20, 0, 1);
-    Pixels.speckle(raster, target, ["#3a4228", "#444a2c"], 0.01, random);
+    for(let top = 0; top < target.h; top += CUBE)
+    {
+        for(let left = 0; left < target.w; left += CUBE)
+        {
+            const cx = left + HALF - 0.5 + random.range(-0.5, 0.5);
+            const cy = top + HALF - 0.5 + random.range(-0.5, 0.5);
+            const phase = random.next() * Math.PI * 2;
+            const spacing = 1.2 + random.next() * 0.5;
+            const split = random.next() < 0.6 ? random.next() * Math.PI * 2 : null;
+
+            for(let y = top; y < top + CUBE; y++)
+            {
+                for(let x = left; x < left + CUBE; x++)
+                {
+                    const angle = Math.atan2(y - cy, x - cx);
+                    const reach = (Math.abs(x - cx) ** 4 + Math.abs(y - cy) ** 4) ** 0.25;
+                    const distance = reach * (1 + Math.sin(angle * 3 + phase) * 0.05);
+                    const isSplit = split !== null && Math.abs(Math.atan2(Math.sin(angle - split), Math.cos(angle - split))) < 0.14 && distance > 3.5 && distance < 6.8;
+                    let shade = distance % spacing < 0.5 ? 0.8 : 1;
+
+                    if(distance < 0.8) { shade = 0.55; }
+                    if(distance > 5.8) { shade = 1.14; }
+                    if(isSplit) { shade = 0.6; }
+
+                    const texel = distance > 6.8 ? tone(rim, random, 0.2) : tone(Colour.shade(colour, shade), random, 0.06);
+
+                    Pixels.dot(raster, target, x, y, texel);
+                }
+            }
+        }
+    }
 }
 
 
@@ -523,6 +774,98 @@ export function hay(raster, target, random, colour = "#a08a48")
     strokes(raster, target, random, tones, target.w * target.h * 0.07, 3, 9, 1, 0);
     strokes(raster, target, random, tones, target.w * target.h * 0.01, 2, 4, 1, 1);
     strokes(raster, target, random, tones, target.w * target.h * 0.01, 2, 4, -1, 1);
+}
+
+/* TREE SPECIES ***************************************************************/
+
+const BLOOMS =
+{
+    cluster: [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [0, 2]],
+    puff: [[0, -1], [-1, 0], [0, 0], [1, 0], [0, 1]],
+    spike: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2], [0, 3], [1, 3]],
+};
+
+// Light that gets through the canopy, between the leaves.
+function dapple(raster, target, random, colour, density)
+{
+    Pixels.speckle(raster, target, [Colour.mix(colour, "#b8b48c", 0.5), Colour.mix(colour, "#b8b48c", 0.3)], density, random);
+}
+
+// `bloom` is { colours, shape, density }, with shape a key of BLOOMS.
+function blooms(raster, target, random, bloom)
+{
+    for(let i = 0; i < target.w * target.h * bloom.density; i++)
+    {
+        const x = Math.floor(random.next() * target.w);
+        const y = Math.floor(random.next() * target.h);
+        const colour = tone(pick(bloom.colours, random), random, 0.16);
+        const shape = BLOOMS[bloom.shape];
+        const count = bloom.shape === "cluster" ? 3 + Math.floor(random.next() * 4) : shape.length;
+
+        for(const [dx, dy] of shape.slice(0, count)) { Pixels.dot(raster, target, x + dx, y + dy, Colour.shade(colour, (dx + dy) % 2 === 0 ? 1.15 : 0.85)); }
+    }
+}
+
+// `style` is { density, length, droop, light, bloom }: leaves per texel, their
+// length in texels, from 0 (any way) to 1 (hanging straight down), the
+// density of dappled light, and the optional bloom.
+export function sprays(raster, target, random, colour, style)
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.5), random, 0.3);
+    dapple(raster, target, random, colour, style.light);
+
+    for(let i = 0; i < target.w * target.h * style.density; i++)
+    {
+        const x = random.next() * target.w;
+        const y = random.next() * target.h;
+        const across = random.range(-1, 1);
+        const down = style.droop + (1 - style.droop) * random.range(-1, 1);
+        const step = Math.max(Math.abs(across), Math.abs(down), 0.01);
+        const length = style.length - 1 + Math.floor(random.next() * 3);
+        const leaf = Colour.shade(colour, 0.8 + random.next() * 0.55);
+
+        for(let j = 0; j < length; j++)
+        {
+            const isTip = j === length - 1;
+
+            Pixels.dot(raster, target, x + j * across / step, y + j * down / step, isTip ? Colour.shade(leaf, 1.2) : leaf);
+        }
+    }
+
+    if(style.bloom) { blooms(raster, target, random, style.bloom); }
+}
+
+// Long, jointed strands that hang straight down.
+export function weeping(raster, target, random, colour)
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.5), random, 0.3);
+    dapple(raster, target, random, colour, 0.02);
+
+    for(let i = 0; i < target.w * target.h * 0.07; i++)
+    {
+        const x = random.next() * target.w;
+        const y = Math.floor(random.next() * target.h);
+        const drift = random.range(-0.2, 0.2);
+        const strand = Colour.shade(colour, 0.85 + random.next() * 0.5);
+
+        for(let j = 0; j < 5 + random.next() * 6; j++) { Pixels.dot(raster, target, x + j * drift, y + j, j % 3 === 2 ? Colour.shade(strand, 0.75) : strand); }
+    }
+}
+
+// Dense cords of tiny overlapping scales, lit on every other scale.
+export function whipcord(raster, target, random, colour)
+{
+    Pixels.grit(raster, target, Colour.shade(colour, 0.55), random, 0.3);
+
+    for(let i = 0; i < target.w * target.h * 0.12; i++)
+    {
+        const x = random.next() * target.w;
+        const y = Math.floor(random.next() * target.h);
+        const lean = random.next() < 0.5 ? -0.5 : 0.5;
+        const cord = Colour.shade(colour, 0.85 + random.next() * 0.35);
+
+        for(let j = 0; j < 3 + random.next() * 4; j++) { Pixels.dot(raster, target, x + j * lean, y + j, Colour.shade(cord, j % 2 === 0 ? 1.25 : 0.92)); }
+    }
 }
 
 

@@ -18,7 +18,7 @@ const CRATES = { crate70: 0.7, crate65: 0.65, crate55: 0.55, crate50: 0.5 };
 const SPECIES =
 {
     pine: (b, random) => Props.pine(b, 0, 0, 0, 1, random),
-    oak: (b, random) => Props.oak(b, 0, 0, 0, 1, random),
+    oakTree: (b, random) => Props.oak(b, 0, 0, 0, 1, random),
     deadTree: (b, random) => Props.deadTree(b, 0, 0, 0, 1, random),
     rock: (b, random) => Props.rock(b, 0, 0, 0, 1, random),
     bush: (b, random) => Props.bush(b, 0, 0, 0, 1, random),
@@ -28,6 +28,14 @@ const SPECIES =
     autumnOak: (b, random) => Props.oak(b, 0, 0, 0, 1, random, "autumnLeaves"),
     berryBush: (b, random) => Props.bush(b, 0, 0, 0, 1, random, "berryLeaves"),
     bramble: (b, random) => Props.bramble(b, 0, 0, 0, random),
+    gumTree: (b, random) => Props.oak(b, 0, 0, 0, 1.15, random, "gumLeaves", "gumBark"),
+    jarrahTree: (b, random) => Props.oak(b, 0, 0, 0, 1, random, "jarrahLeaves", "jarrahBark"),
+    blackwoodTree: (b, random) => Props.oak(b, 0, 0, 0, 0.85, random, "blackwoodLeaves", "blackwoodBark"),
+    spottedGumTree: (b, random) => Props.oak(b, 0, 0, 0, 1.2, random, "spottedGumLeaves", "spottedGumBark"),
+    desertOakTree: (b, random) => Props.oak(b, 0, 0, 0, 0.95, random, "desertOakLeaves", "desertOakBark"),
+    banksiaTree: (b, random) => Props.oak(b, 0, 0, 0, 0.7, random, "banksiaLeaves", "banksiaBark"),
+    huonPineTree: (b, random) => Props.pine(b, 0, 0, 0, 1, random, "huonPineLeaves", "huonPineBark"),
+    ironbarkTree: (b, random) => Props.oak(b, 0, 0, 0, 1.1, random, "ironbarkLeaves", "ironbarkBark"),
 };
 
 function pedestal(b)
@@ -42,8 +50,8 @@ function pedestal(b)
         }
     }
 
-    Props.block(b, [0.6, 0.85, 0.6], [-2.4, 0.425, -1.5], { top: "oldPlanks", all: "planks" });
-    Props.block(b, [0.55, 0.55, 0.55], [2.5, 0.275, -1.6], "oldPlanks", [0, 0.4, 0]);
+    Props.block(b, [0.6, 0.85, 0.6], [-2.4, 0.425, -1.5], { top: "ironbarkPlanks", all: "oakPlanks" });
+    Props.block(b, [0.55, 0.55, 0.55], [2.5, 0.275, -1.6], "ironbarkPlanks", [0, 0.4, 0]);
 }
 
 export const PREFABS =

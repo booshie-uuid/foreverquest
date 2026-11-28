@@ -136,7 +136,7 @@ function shell(layout, spec)
 
         layout.box([x0, bottom, z0], [x1, top, z1], texture);
         layout.clear([x0 + 1, bottom, z0 + 1], [x1 - 1, top, z1 - 1]);
-        layout.box([x0, top, z0], [x1, top + 1, z1], spec.floor ?? "planks");
+        layout.box([x0, top, z0], [x1, top + 1, z1], spec.floor ?? "oakPlanks");
 
         if(walls.frame && storey > 0)
         {
@@ -253,7 +253,7 @@ function door(layout, spec, entry, result)
     const [from, to] = spanBox(spec, side, start, width, [bottom, bottom + DOOR_HEIGHT]);
     const [lintelFrom, lintelTo] = spanBox(spec, side, start - 1, width + 2, [bottom + DOOR_HEIGHT, bottom + DOOR_HEIGHT + 1]);
 
-    layout.box(lintelFrom, lintelTo, spec.walls.frame ?? "timber");
+    layout.box(lintelFrom, lintelTo, spec.walls.frame ?? "oakStripped");
     layout.clear(from, to);
 
     if(side !== "front" || bottom > 0 || result.doors.length > 0) { return; }
@@ -268,7 +268,7 @@ function window(layout, spec, entry)
     const bottom = (entry.storey ?? 0) * STOREY + WINDOW.bottom;
     const [from, to] = spanBox(spec, entry.side ?? "front", entry.at ?? 0, WINDOW.width, [bottom, bottom + WINDOW.height]);
 
-    layout.box(from, to, entry.isBoarded ? "oldPlanks" : entry.glass ?? "leadedGlass");
+    layout.box(from, to, entry.isBoarded ? "ironbarkPlanks" : entry.glass ?? "leadedGlass");
 }
 
 
@@ -292,7 +292,7 @@ function stairs(layout, spec, flight)
         const [low, high] = spanBox(spec, side, from + step + 1, 1, [bottom, bottom + step + 1], STAIR_WIDTH + 1);
         const inner = stepInside(spec, side, low, high);
 
-        layout.box(inner[0], inner[1], spec.stair ?? "oldPlanks");
+        layout.box(inner[0], inner[1], spec.stair ?? "ironbarkPlanks");
 
         if(step < STEPS - 1) { layout.clear([inner[0][0], ceiling, inner[0][2]], [inner[1][0], ceiling + 1, inner[1][2]]); }
     }

@@ -607,7 +607,7 @@
             "scale": 0.98
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": -78.05,
             "z": -88.39,
             "angle": 0.75,
@@ -635,7 +635,7 @@
             "scale": 1.12
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": -67.26,
             "z": -81.6,
             "angle": 1.68,
@@ -691,7 +691,7 @@
             "scale": 1.01
         },
         {
-            "prefab": "oak.3",
+            "prefab": "oakTree.3",
             "x": -90.21,
             "z": -76.56,
             "angle": 2.93,
@@ -726,7 +726,7 @@
             "scale": 1.01
         },
         {
-            "prefab": "oak.2",
+            "prefab": "oakTree.2",
             "x": -65.43,
             "z": -87.3,
             "angle": 0.87,
@@ -740,7 +740,7 @@
             "scale": 1.16
         },
         {
-            "prefab": "oak.2",
+            "prefab": "oakTree.2",
             "x": -84.71,
             "z": -86.8,
             "angle": 1.2,
@@ -754,7 +754,7 @@
             "scale": 0.93
         },
         {
-            "prefab": "oak.6",
+            "prefab": "oakTree.6",
             "x": -85.82,
             "z": -62.31,
             "angle": 4.42,
@@ -768,7 +768,7 @@
             "scale": 1.13
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": -85.41,
             "z": -89.33,
             "angle": 0.26,
@@ -810,14 +810,14 @@
             "scale": 0.94
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": -64.19,
             "z": -82.29,
             "angle": 0.14,
             "scale": 1.02
         },
         {
-            "prefab": "oak.4",
+            "prefab": "oakTree.4",
             "x": -71.29,
             "z": -61.89,
             "angle": 3.32,
@@ -908,73 +908,73 @@
             "angle": 2.85
         },
         {
-            "prefab": "oak.1",
+            "prefab": "oakTree.1",
             "x": 46.95,
             "z": 35.28,
             "angle": 6.25
         },
         {
-            "prefab": "oak.4",
+            "prefab": "oakTree.4",
             "x": -17.15,
             "z": 78.56,
             "angle": 6.11
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": -73.56,
             "z": -68.38,
             "angle": 5.11
         },
         {
-            "prefab": "oak.4",
+            "prefab": "oakTree.4",
             "x": 18.41,
             "z": -75.46,
             "angle": 0.19
         },
         {
-            "prefab": "oak.4",
+            "prefab": "oakTree.4",
             "x": 87.13,
             "z": -42.86,
             "angle": 2.29
         },
         {
-            "prefab": "oak.7",
+            "prefab": "oakTree.7",
             "x": 3.45,
             "z": 60.3,
             "angle": 4.94
         },
         {
-            "prefab": "oak.0",
+            "prefab": "oakTree.0",
             "x": 46.54,
             "z": -75.16,
             "angle": 2.48
         },
         {
-            "prefab": "oak.0",
+            "prefab": "oakTree.0",
             "x": 47.12,
             "z": -81.3,
             "angle": 1.03
         },
         {
-            "prefab": "oak.5",
+            "prefab": "oakTree.5",
             "x": -16.79,
             "z": 73.61,
             "angle": 4.34
         },
         {
-            "prefab": "oak.6",
+            "prefab": "oakTree.6",
             "x": -79.29,
             "z": -3.56,
             "angle": 0.36
         },
         {
-            "prefab": "oak.5",
+            "prefab": "oakTree.5",
             "x": 37.69,
             "z": -66.1,
             "angle": 2.18
         },
         {
-            "prefab": "oak.5",
+            "prefab": "oakTree.5",
             "x": -71.92,
             "z": -26.35,
             "angle": 5.88
@@ -1280,25 +1280,25 @@
             "angle": 3.77
         },
         {
-            "prefab": "oak.2",
+            "prefab": "oakTree.2",
             "x": -34,
             "z": -42,
             "angle": 0.7
         },
         {
-            "prefab": "oak.4",
+            "prefab": "oakTree.4",
             "x": 20,
             "z": 34,
             "angle": 0.7
         },
         {
-            "prefab": "oak.0",
+            "prefab": "oakTree.0",
             "x": -48,
             "z": 36,
             "angle": 0.7
         },
         {
-            "prefab": "oak.2",
+            "prefab": "oakTree.2",
             "x": -50,
             "z": -48,
             "angle": 0.7

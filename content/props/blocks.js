@@ -1,3 +1,5 @@
+import * as Woods from "../blocks/woods.js";
+
 // The block of the steps the bake adds below a door.
 export const STEP = "stone";
 
@@ -13,14 +15,9 @@ export const BLOCK_FOR_TEXTURE =
     darkStone: "rock",
     grave: "slab",
     plaster: "plaster",
-    timber: "timber",
-    planks: "planks",
-    oldPlanks: "oldPlanks",
     slate: "slate",
     thatch: "thatch",
-    bark: "bark",
     needles: "needles",
-    leaves: "leaves",
     berryLeaves: "berryLeaves",
     fruitLeaves: "fruitLeaves",
     autumnLeaves: "autumnLeaves",
@@ -37,4 +34,11 @@ export const BLOCK_FOR_TEXTURE =
     leadedGlass: "leadedGlass",
     stainedGlass: "stainedGlass",
     grimyGlass: "grimyGlass",
+    ...Object.fromEntries(Woods.SPECIES.flatMap((wood) =>
+    [
+        [wood + "Bark", wood + "Log"],
+        [wood + "Stripped", wood + "StrippedLog"],
+        [wood + "Planks", wood + "Planks"],
+        [wood + "Leaves", wood + "Leaves"],
+    ])),
 };

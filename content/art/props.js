@@ -45,12 +45,12 @@ export function house(builder, x, y, z, angle, style)
     put([width + 0.3, 0.8, depth + 0.3], [0, 0.1, 0], "stone");
     put([width, ground, depth], [0, 0.5 + ground / 2, 0], "plaster");
     put([upperWidth, upper, upperDepth], [0, 0.5 + ground + upper / 2 + 0.1, 0], "plaster");
-    put([upperWidth + 0.1, 0.2, upperDepth + 0.1], [0, 0.5 + ground + 0.1, 0], "timber");
+    put([upperWidth + 0.1, 0.2, upperDepth + 0.1], [0, 0.5 + ground + 0.1, 0], "oakStripped");
 
     frame(put, width, depth, 0.5, ground, true);
     frame(put, upperWidth, upperDepth, 0.6 + ground, upper, false);
 
-    put([0.9, 1.7, 0.12], [width * 0.18, 0.5 + 0.85, depth / 2 + 0.02], { front: "planks", all: "timber" });
+    put([0.9, 1.7, 0.12], [width * 0.18, 0.5 + 0.85, depth / 2 + 0.02], { front: "oakPlanks", all: "oakStripped" });
     put([1.3, 0.2, 0.6], [width * 0.18, 0.4, depth / 2 + 0.3], "stone");
 
     for(const [wx, level, isLit] of [[-width * 0.25, 0, true], [-width * 0.25, 1, style.isLit], [width * 0.25, 1, false]])
@@ -59,8 +59,8 @@ export function house(builder, x, y, z, angle, style)
         const wz = (level === 0 ? depth : upperDepth) / 2 - 0.12;
 
         put([0.7, 0.7, 0.06], [wx, wy, wz], isLit ? "glow" : "iron");
-        put([0.36, 0.76, 0.08], [wx - 0.58, wy, wz + 0.21], "planks", [0, 0.5, 0]);
-        put([0.36, 0.76, 0.08], [wx + 0.58, wy, wz + 0.21], "planks", [0, -0.5, 0]);
+        put([0.36, 0.76, 0.08], [wx - 0.58, wy, wz + 0.21], "oakPlanks", [0, 0.5, 0]);
+        put([0.36, 0.76, 0.08], [wx + 0.58, wy, wz + 0.21], "oakPlanks", [0, -0.5, 0]);
 
         if(isLit && level === 0) { lights.push(local(x, y, z, angle, [wx, wy, wz + 0.8])); }
     }
@@ -71,7 +71,7 @@ export function house(builder, x, y, z, angle, style)
     if(style.sign)
     {
         put([1.0, 0.08, 0.08], [width / 2 - 0.2, 0.5 + 2.0, depth / 2 + 0.55], "iron");
-        put([0.7, 0.5, 0.06], [width / 2 - 0.1, 0.5 + 1.65, depth / 2 + 0.9], { front: "banner", all: "planks" });
+        put([0.7, 0.5, 0.06], [width / 2 - 0.1, 0.5 + 1.65, depth / 2 + 0.9], { front: "banner", all: "oakPlanks" });
     }
 
     return {
@@ -90,20 +90,20 @@ function frame(put, width, depth, base, height, hasBraces)
     {
         const px = -width / 2 + (i / postCount) * width;
 
-        put([0.18, height, 0.18], [px, base + height / 2, depth / 2 + 0.02], "timber");
-        put([0.18, height, 0.18], [px, base + height / 2, -depth / 2 - 0.02], "timber");
+        put([0.18, height, 0.18], [px, base + height / 2, depth / 2 + 0.02], "oakStripped");
+        put([0.18, height, 0.18], [px, base + height / 2, -depth / 2 - 0.02], "oakStripped");
     }
 
     for(const side of [1, -1])
     {
-        put([0.18, height, 0.18], [side * (width / 2 + 0.02), base + height / 2, 0], "timber");
-        put([width + 0.1, 0.16, 0.2], [0, base + height - 0.08, side * (depth / 2 + 0.03)], "timber");
+        put([0.18, height, 0.18], [side * (width / 2 + 0.02), base + height / 2, 0], "oakStripped");
+        put([width + 0.1, 0.16, 0.2], [0, base + height - 0.08, side * (depth / 2 + 0.03)], "oakStripped");
     }
 
     if(!hasBraces) { return; }
 
-    put([0.14, height * 0.95, 0.12], [-width / 2 + 0.55, base + height / 2, depth / 2 + 0.05], "timber", [0, 0, 0.55]);
-    put([0.14, height * 0.95, 0.12], [width / 2 - 0.55, base + height / 2, depth / 2 + 0.05], "timber", [0, 0, -0.55]);
+    put([0.14, height * 0.95, 0.12], [-width / 2 + 0.55, base + height / 2, depth / 2 + 0.05], "oakStripped", [0, 0, 0.55]);
+    put([0.14, height * 0.95, 0.12], [width / 2 - 0.55, base + height / 2, depth / 2 + 0.05], "oakStripped", [0, 0, -0.55]);
 }
 
 function stepRoof(put, width, depth, base, roof, gable, inset, centre = 0)
@@ -140,7 +140,7 @@ export function cottage(builder, x, y, z, angle)
 
     put([4.4, 0.6, 3.6], [0, 0.0, 0], "darkStone");
     put([4.2, 2.2, 3.4], [0, 1.4, 0], "stone");
-    put([0.9, 1.6, 0.1], [0.8, 1.1, 1.72], { front: "oldPlanks", all: "timber" });
+    put([0.9, 1.6, 0.1], [0.8, 1.1, 1.72], { front: "ironbarkPlanks", all: "oakStripped" });
     put([0.6, 0.6, 0.06], [-1.1, 1.5, 1.6], "glow");
     stepRoof(put, 5.0, 4.6, 2.5, "thatch", "stone", 0.38);
 
@@ -171,7 +171,7 @@ export function chapel(builder, x, y, z, angle)
         }
     }
 
-    put([1.4, 2.6, 0.12], [0, 1.8, 4.52], { front: "oldPlanks", all: "timber" });
+    put([1.4, 2.6, 0.12], [0, 1.8, 4.52], { front: "ironbarkPlanks", all: "oakStripped" });
     put([2.0, 0.4, 0.4], [0, 3.3, 4.55], "stone");
     stepRoof(put, 7.0, 13.4, 5.1, "slate", "darkStone", 0.26, -1.8);
     put([2.4, 4.2, 2.4], [0, 7.4, 3.0], "darkStone");
@@ -212,10 +212,10 @@ export function well(builder, x, y, z)
 
     put([1.5, 0.1, 1.5], [0, 0.3, 0], "mud");
 
-    for(const side of [1, -1]) { put([0.16, 2.0, 0.16], [side * 0.95, 1.0, 0], "timber"); }
+    for(const side of [1, -1]) { put([0.16, 2.0, 0.16], [side * 0.95, 1.0, 0], "oakStripped"); }
 
-    put([2.1, 0.12, 0.14], [0, 1.9, 0], "timber");
-    put([0.3, 0.3, 0.3], [0, 1.4, 0], "planks");
+    put([2.1, 0.12, 0.14], [0, 1.9, 0], "oakStripped");
+    put([0.3, 0.3, 0.3], [0, 1.4, 0], "oakPlanks");
     stepRoof(put, 2.4, 1.8, 2.0, "slate", null, 0.3);
 
     return { x, z, radius: 1.2 };
@@ -225,8 +225,8 @@ export function lampPost(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([0.18, 2.8, 0.18], [0, 1.4, 0], "timber");
-    put([0.7, 0.12, 0.12], [0.3, 2.7, 0], "timber");
+    put([0.18, 2.8, 0.18], [0, 1.4, 0], "oakStripped");
+    put([0.7, 0.12, 0.12], [0.3, 2.7, 0], "oakStripped");
     put([0.28, 0.36, 0.28], [0.55, 2.45, 0], "glow");
     put([0.36, 0.08, 0.36], [0.55, 2.66, 0], "iron");
 
@@ -237,7 +237,7 @@ export function barrel(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([0.6, 0.85, 0.6], [0, 0.425, 0], { top: "oldPlanks", all: "planks" });
+    put([0.6, 0.85, 0.6], [0, 0.425, 0], { top: "ironbarkPlanks", all: "oakPlanks" });
 
     for(const band of [0.15, 0.7]) { put([0.64, 0.06, 0.64], [0, band, 0], "iron"); }
 
@@ -248,8 +248,8 @@ export function crate(builder, x, y, z, size, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([size, size, size], [0, size / 2, 0], "oldPlanks");
-    put([size + 0.04, 0.08, size + 0.04], [0, size - 0.04, 0], "timber");
+    put([size, size, size], [0, size / 2, 0], "ironbarkPlanks");
+    put([size + 0.04, 0.08, size + 0.04], [0, size - 0.04, 0], "oakStripped");
 
     return { x, z, radius: size * 0.7 };
 }
@@ -271,25 +271,25 @@ export function cart(builder, x, y, z, angle)
     const put = placed(builder, x, y, z, angle);
     const fill = (from, to, faces) => cubes(put, from, to, faces);
 
-    fill([-3, 2, -2], [3, 3, 2], "planks");
-    fill([-3, 3, -2], [3, 4, -1], "planks");
-    fill([-3, 3, 1], [3, 4, 2], "planks");
-    fill([-3, 3, -1], [-2, 4, 1], "planks");
+    fill([-3, 2, -2], [3, 3, 2], "oakPlanks");
+    fill([-3, 3, -2], [3, 4, -1], "oakPlanks");
+    fill([-3, 3, 1], [3, 4, 2], "oakPlanks");
+    fill([-3, 3, -1], [-2, 4, 1], "oakPlanks");
 
     for(const [near, far] of [[-3, -2], [2, 3]])
     {
         for(const middle of [-2, 1])
         {
-            fill([middle, 0, near], [middle + 1, 3, far], "timber");
-            fill([middle - 1, 1, near], [middle + 2, 2, far], "timber");
+            fill([middle, 0, near], [middle + 1, 3, far], "oakStripped");
+            fill([middle - 1, 1, near], [middle + 2, 2, far], "oakStripped");
             fill([middle, 1, near], [middle + 1, 2, far], "iron");
         }
     }
 
     for(const [near, far] of [[-2, -1], [1, 2]])
     {
-        fill([3, 2, near], [6, 3, far], "timber");
-        fill([6, 1, near], [8, 2, far], "timber");
+        fill([3, 2, near], [6, 3, far], "oakStripped");
+        fill([6, 1, near], [8, 2, far], "oakStripped");
     }
 
     fill([-2, 3, -1], [-1, 4, 0], "sacking");
@@ -385,7 +385,7 @@ export function fence(builder, points, heightAt)
             const px = ax + (bx - ax) * (j / posts);
             const pz = az + (bz - az) * (j / posts);
 
-            block(builder, [0.14, 1.0, 0.14], [px, heightAt(px, pz) + 0.45, pz], "timber", [0, 0, (j % 3 - 1) * 0.06]);
+            block(builder, [0.14, 1.0, 0.14], [px, heightAt(px, pz) + 0.45, pz], "oakStripped", [0, 0, (j % 3 - 1) * 0.06]);
             colliders.push({ x: px, z: pz, radius: 0.3 });
         }
 
@@ -396,8 +396,8 @@ export function fence(builder, points, heightAt)
             const my = heightAt(mx, mz);
             const isBroken = (i + j) % 5 === 3;
 
-            block(builder, [0.08, 0.08, length / posts], [mx, my + 0.72, mz], "timber", [0, angle, 0]);
-            block(builder, [0.08, 0.08, length / posts], [mx, my + (isBroken ? 0.1 : 0.35), mz], "timber", [isBroken ? 0.4 : 0, angle, 0]);
+            block(builder, [0.08, 0.08, length / posts], [mx, my + 0.72, mz], "oakStripped", [0, angle, 0]);
+            block(builder, [0.08, 0.08, length / posts], [mx, my + (isBroken ? 0.1 : 0.35), mz], "oakStripped", [isBroken ? 0.4 : 0, angle, 0]);
         }
     }
 
@@ -408,11 +408,11 @@ export function stocks(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([1.8, 0.25, 0.8], [0, 0.12, 0], "oldPlanks");
+    put([1.8, 0.25, 0.8], [0, 0.12, 0], "ironbarkPlanks");
 
-    for(const side of [1, -1]) { put([0.16, 1.3, 0.16], [side * 0.7, 0.85, 0], "timber"); }
+    for(const side of [1, -1]) { put([0.16, 1.3, 0.16], [side * 0.7, 0.85, 0], "oakStripped"); }
 
-    put([1.6, 0.3, 0.16], [0, 1.1, 0], { front: "oldPlanks", all: "timber" });
+    put([1.6, 0.3, 0.16], [0, 1.1, 0], { front: "ironbarkPlanks", all: "oakStripped" });
 
     return { collider: { x, z, halfWidth: 0.95, halfDepth: 0.5, angle } };
 }
@@ -421,9 +421,9 @@ export function signpost(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([0.14, 2.2, 0.14], [0, 1.1, 0], "timber");
-    put([0.9, 0.2, 0.05], [0.35, 1.9, 0], "oldPlanks", [0, 0, 0.05]);
-    put([0.8, 0.2, 0.05], [-0.3, 1.6, 0.05], "oldPlanks", [0, 1.4, -0.05]);
+    put([0.14, 2.2, 0.14], [0, 1.1, 0], "oakStripped");
+    put([0.9, 0.2, 0.05], [0.35, 1.9, 0], "ironbarkPlanks", [0, 0, 0.05]);
+    put([0.8, 0.2, 0.05], [-0.3, 1.6, 0.05], "ironbarkPlanks", [0, 1.4, -0.05]);
 
     return { x, z, radius: 0.2 };
 }
@@ -432,9 +432,9 @@ export function gibbet(builder, x, y, z, angle)
 {
     const put = placed(builder, x, y, z, angle);
 
-    put([0.24, 3.4, 0.24], [0, 1.7, 0], "timber");
-    put([1.5, 0.2, 0.2], [0.65, 3.3, 0], "timber");
-    put([0.12, 0.9, 0.12], [0.3, 2.9, 0], "timber", [0, 0, 0.8]);
+    put([0.24, 3.4, 0.24], [0, 1.7, 0], "oakStripped");
+    put([1.5, 0.2, 0.2], [0.65, 3.3, 0], "oakStripped");
+    put([0.12, 0.9, 0.12], [0.3, 2.9, 0], "oakStripped", [0, 0, 0.8]);
     put([0.03, 0.5, 0.03], [1.2, 3.0, 0], "iron");
 
     for(const [dx, dz] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) { put([0.04, 0.9, 0.04], [1.2 + dx, 2.3, dz], "iron"); }
@@ -476,7 +476,7 @@ export function deadTree(builder, x, y, z, scale, random)
     const put = placed(builder, x, y, z, random.range(0, Math.PI));
     const height = 2.8 * scale;
 
-    put([0.4 * scale, height, 0.4 * scale], [0, height / 2, 0], "bark");
+    put([0.4 * scale, height, 0.4 * scale], [0, height / 2, 0], "oakBark");
 
     for(let i = 0; i < 4; i++)
     {
@@ -485,37 +485,37 @@ export function deadTree(builder, x, y, z, scale, random)
         const tilt = random.range(0.5, 1.0);
         const base = height * random.range(0.5, 0.95);
 
-        put([0.16 * scale, length, 0.16 * scale], [Math.sin(turn) * Math.sin(tilt) * length / 2, base + Math.cos(tilt) * length / 2, Math.cos(turn) * Math.sin(tilt) * length / 2], "bark", [tilt, turn, 0]);
+        put([0.16 * scale, length, 0.16 * scale], [Math.sin(turn) * Math.sin(tilt) * length / 2, base + Math.cos(tilt) * length / 2, Math.cos(turn) * Math.sin(tilt) * length / 2], "oakBark", [tilt, turn, 0]);
     }
 
     return { x, z, radius: 0.35 * scale };
 }
 
-export function pine(builder, x, y, z, scale, random)
+export function pine(builder, x, y, z, scale, random, foliage = "needles", bark = "oakBark")
 {
     const put = placed(builder, x, y, z, random.range(0, Math.PI / 2));
     const trunk = 1.0 * scale;
 
-    put([0.35 * scale, trunk + 0.4, 0.35 * scale], [0, (trunk + 0.4) / 2 - 0.2, 0], "bark");
+    put([0.35 * scale, trunk + 0.4, 0.35 * scale], [0, (trunk + 0.4) / 2 - 0.2, 0], bark);
 
     for(let tier = 0; tier < 5; tier++)
     {
         const width = (2.4 - tier * 0.42) * scale;
 
-        put([width, 0.7 * scale, width], [0, trunk + tier * 0.62 * scale + 0.35 * scale, 0], "needles");
+        put([width, 0.7 * scale, width], [0, trunk + tier * 0.62 * scale + 0.35 * scale, 0], foliage);
     }
 
-    put([0.3 * scale, 0.6 * scale, 0.3 * scale], [0, trunk + 3.35 * scale, 0], "needles");
+    put([0.3 * scale, 0.6 * scale, 0.3 * scale], [0, trunk + 3.35 * scale, 0], foliage);
 
     return { x, z, radius: 0.35 * scale };
 }
 
-export function oak(builder, x, y, z, scale, random, foliage = "leaves")
+export function oak(builder, x, y, z, scale, random, foliage = "oakLeaves", bark = "oakBark")
 {
     const put = placed(builder, x, y, z, random.range(0, Math.PI / 2));
     const trunk = 2.0 * scale;
 
-    put([0.5 * scale, trunk, 0.5 * scale], [0, trunk / 2, 0], "bark");
+    put([0.5 * scale, trunk, 0.5 * scale], [0, trunk / 2, 0], bark);
     put([2.6 * scale, 1.6 * scale, 2.6 * scale], [0, trunk + 0.6 * scale, 0], foliage);
 
     for(let i = 0; i < 4; i++)
@@ -535,7 +535,7 @@ export function rock(builder, x, y, z, scale, random)
     return { x, z, radius: scale * 0.65 };
 }
 
-export function bush(builder, x, y, z, scale, random, foliage = "leaves")
+export function bush(builder, x, y, z, scale, random, foliage = "oakLeaves")
 {
     block(builder, [0.9 * scale, 0.6 * scale, 0.8 * scale], [x, y + 0.3 * scale, z], foliage, [0, random.range(0, 3), 0]);
     block(builder, [0.6 * scale, 0.5 * scale, 0.6 * scale], [x + 0.35 * scale, y + 0.45 * scale, z + 0.2 * scale], foliage, [0, random.range(0, 3), 0]);

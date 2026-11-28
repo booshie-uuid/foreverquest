@@ -2,8 +2,25 @@
 // longer has, unless this maps it to a replacement.
 export const IDS =
 {
-    "world-texture": {},
-    "block": {},
+    "world-texture":
+    {
+        timber: "oakStripped",
+        timberWorn: "oakStrippedWorn",
+        planks: "oakPlanks",
+        oak: "oakPlanks",
+        oldPlanks: "ironbarkPlanks",
+        bark: "oakBark",
+        leaves: "oakLeaves",
+    },
+    "block":
+    {
+        timber: "oakStrippedLog",
+        planks: "oakPlanks",
+        oak: "oakPlanks",
+        oldPlanks: "ironbarkPlanks",
+        bark: "oakLog",
+        leaves: "oakLeaves",
+    },
     "rig": {},
     "body": {},
     "body-variant": {},
@@ -11,7 +28,7 @@ export const IDS =
     "stamp": {},
     "clip": {},
     "action": {},
-    "prefab": {},
+    "prefab": Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].map((variant) => ["oak." + variant, "oakTree." + variant])),
     "object": {},
     "zone": {},
     "npc": {},
