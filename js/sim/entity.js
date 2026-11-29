@@ -2,10 +2,34 @@ const ARRIVE_DISTANCE = 0.15;
 const PASS_DISTANCE = 0.3;
 const TURN_RATE = 10;
 const GRAVITY = 20;
+const JUMP_HEIGHT = 2 / 3;
+const HEADROOM = 7 / 3;
 const MOVING_SPEED = 0.05;
 const SHOVE_SPEED = 6;
 const SHOVE_DECAY = 0.75;
 const STILL = 0.01;
+
+function hasHeadroom(zone, x, z, feet, radius)
+{
+    if(!zone.isSolid || !zone.touches || !zone.cellY) { return true; }
+
+    const [left, back] = zone.columnOf(x - radius, z - radius);
+    const [right, front] = zone.columnOf(x + radius, z + radius);
+    const bottom = Math.floor(zone.cellY(feet) + 1e-6);
+    const top = Math.ceil(zone.cellY(feet + HEADROOM) - 1e-6);
+
+    for(let row = back; row <= front; row++)
+    {
+        for(let column = left; column <= right; column++)
+        {
+            if(!zone.touches(column, row, x, z, radius)) { continue; }
+
+            for(let y = bottom; y < top; y++) { if(zone.isSolid(column, y, row)) { return false; } }
+        }
+    }
+
+    return true;
+}
 
 export class Entity
 {
@@ -139,6 +163,16 @@ export class Entity
         this.isRunning = isRunning;
     }
 
+    jump()
+    {
+        if(this.fallSpeed !== 0) { return false; }
+
+        this.riding?.release(this);
+        this.fallSpeed = -Math.sqrt(2 * GRAVITY * JUMP_HEIGHT);
+
+        return true;
+    }
+
     distanceTo(other)
     {
         return Math.hypot(other.position.x - this.position.x, other.position.z - this.position.z);
@@ -171,7 +205,7 @@ export class Entity
         if(isMoving && moved < length * delta * 0.1) { this.clearTarget(); }
 
         this.speed = delta > 0 ? moved / delta : 0;
-        this.position = { x: resolved.x, y: this.settle(resolved.floor, delta), z: resolved.z };
+        this.position = { x: resolved.x, y: this.settle(resolved.floor, delta, zone, resolved.x, resolved.z), z: resolved.z };
 
         if(own.x !== 0 || own.z !== 0) { this.desiredHeading = Math.atan2(own.x, own.z); }
 
@@ -205,22 +239,33 @@ export class Entity
         return { x: (offset.x / distance) * speed, z: (offset.z / distance) * speed };
     }
 
-    settle(floor, delta)
+    settle(floor, delta, zone, x = this.position.x, z = this.position.z)
     {
         const y = this.position.y;
 
-        if(floor >= y)
+        if(floor > y || (floor === y && this.fallSpeed >= 0))
         {
             this.fallSpeed = 0;
 
             return floor;
         }
 
-        this.fallSpeed += GRAVITY * delta;
+        const fallen = y - this.fallSpeed * delta - 0.5 * GRAVITY * delta * delta;
+        const fallSpeed = this.fallSpeed + GRAVITY * delta;
 
-        const fallen = y - this.fallSpeed * delta;
+        if(fallen > y && !hasHeadroom(zone, x, z, fallen, this.radius))
+        {
+            this.fallSpeed = 0;
 
-        if(fallen > floor) { return fallen; }
+            return y;
+        }
+
+        if(fallen > floor)
+        {
+            this.fallSpeed = fallSpeed;
+
+            return fallen;
+        }
 
         this.fallSpeed = 0;
 
