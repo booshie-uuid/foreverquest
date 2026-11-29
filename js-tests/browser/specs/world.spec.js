@@ -70,6 +70,34 @@ export const tests =
         },
     },
     {
+        name: "Space makes the player jump in first and third person",
+        run: async ({ page, baseUrl }) =>
+        {
+            await enterWorld(page, baseUrl);
+            await page.evaluate(() => window.foreverQuest.game.pause());
+
+            for(const thirdPerson of [false, true])
+            {
+                if(thirdPerson)
+                {
+                    await page.evaluate(() => window.foreverQuest.game.rig.setDistance(9));
+                    await page.waitFor(() => !window.foreverQuest.game.rig.isFirstPerson, { timeout: 20000 });
+                }
+
+                const before = await page.evaluate(() => window.foreverQuest.game.player.position.y);
+
+                await page.keyDown("Space");
+                await page.evaluate(() => window.foreverQuest.game.stepTicks(5));
+                await page.keyUp("Space");
+
+                const after = await page.evaluate(() => window.foreverQuest.game.player.position.y);
+
+                assert.ok(after - before > 0.6, "The player rose only " + (after - before) + " metres in " + (thirdPerson ? "third" : "first") + " person");
+                await page.evaluate(() => window.foreverQuest.game.stepTicks(20));
+            }
+        },
+    },
+    {
         name: "holding W walks the player away from the camera",
         run: async ({ page, baseUrl }) =>
         {

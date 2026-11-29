@@ -81,6 +81,43 @@ describe("Movement on cells", () =>
         assert.ok(actor.position.x < 22 / 3 - 16 / 3 && actor.position.x > 21 / 3 - 16 / 3 - RADIUS, "x is " + actor.position.x);
     });
 
+    it("jumps two cubes high and lands on a two-cube ledge", () =>
+    {
+        const zone = cellZone((set) =>
+        {
+            for(let z = 0; z < 32; z++) { for(let x = 20; x < 32; x++) { set(x, BASE, z); set(x, BASE + 1, z); } }
+        });
+        const actor = walker(zone, metres(15), 0);
+
+        assert.equal(actor.jump(), true);
+        run(actor, zone, 0.25);
+
+        assert.ok(Math.abs(actor.position.y - 2 / 3) < 0.001, "The jump peaked at " + actor.position.y);
+        assert.equal(actor.jump(), false, "The entity jumped again while airborne");
+
+        actor.setRunning(true);
+        actor.steer(1, 0);
+        run(actor, zone, 0.8);
+
+        assert.equal(actor.position.y, 2 / 3);
+        assert.ok(actor.position.x > 20 / 3 - 16 / 3, "The player did not clear the ledge at x " + actor.position.x);
+    });
+
+    it("does not jump through a low ceiling", () =>
+    {
+        const zone = cellZone((set) =>
+        {
+            for(let x = 0; x < 32; x++) { for(let z = 0; z < 32; z++) { set(x, BASE + 7, z); } }
+        });
+        const actor = walker(zone, 0, 0);
+
+        actor.jump();
+        actor.tick(0.05, zone);
+
+        assert.equal(actor.position.y, 0);
+        assert.equal(actor.fallSpeed, 0);
+    });
+
     it("walks under a ceiling seven cubes up, but not under one six cubes up", () =>
     {
         const zone = cellZone((set) =>

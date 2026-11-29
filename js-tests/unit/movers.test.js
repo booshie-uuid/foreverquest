@@ -4,6 +4,7 @@ import * as Voxelise from "../../tools/bake/voxelise.js";
 import * as assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { Appearance } from "../../js/character/appearance.js";
+import { Entity } from "../../js/sim/entity.js";
 import { Movers } from "../../js/sim/movers.js";
 import { Simulation } from "../../js/sim/simulation.js";
 import { ZoneView } from "../../js/render/zone-view.js";
@@ -78,6 +79,35 @@ describe("Movers", () =>
 
         assert.equal(rider.riding, null);
         assert.ok(Math.abs(rider.position.y - zone.metresY(lift.entry.cellsMoved[4][1] + 1)) < 1e-6, "The rider is not on the raised lift");
+        movers.dispose();
+    });
+
+    it("carries an entity that lands on a lift while it is moving", async () =>
+    {
+        const library = await TestAssets.library();
+        const zone = await TestAssets.zone("testfield");
+        const movers = new Movers(zone);
+        const lift = movers.mover("lift");
+
+        lift.setTarget(1);
+        const [x, y, z] = lift.entry.cells[4];
+        const rider = new Entity(1, new Appearance(library));
+
+        rider.position = body(zone, [x, y + 4, z]).position;
+
+        for(let i = 0; i < 40 && !rider.riding; i++)
+        {
+            movers.tick(TICK, [rider]);
+            rider.tick(TICK, zone);
+        }
+
+        assert.equal(rider.riding, lift);
+        const landed = rider.position.y;
+
+        movers.tick(TICK, [rider]);
+        rider.tick(TICK, zone);
+
+        assert.ok(rider.position.y > landed, "The lift did not carry its new rider");
         movers.dispose();
     });
 

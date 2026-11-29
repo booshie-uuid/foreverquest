@@ -65,10 +65,30 @@ export class Mover
 
         const towards = this.target > this.progress ? 1 : -1;
 
+        this.claimRiders(zone, entities);
         this.progress = Math.max(0, Math.min(1, this.progress + (towards * delta) / this.track.seconds));
         this.carry();
 
         if(this.progress === this.target) { this.arrive(zone); }
+    }
+
+    claimRiders(zone, entities)
+    {
+        const [from, to] = this.ends();
+
+        for(const entity of entities)
+        {
+            if(this.riders.includes(entity) || (!isOnTop(zone, entity, from) && !isOnTop(zone, entity, to))) { continue; }
+
+            this.riders.push(entity);
+            entity.riding = this;
+        }
+    }
+
+    release(entity)
+    {
+        this.riders = this.riders.filter((rider) => rider !== entity);
+        entity.riding = null;
     }
 
     // Claims the cells at the end it moves to, unless an entity that does not

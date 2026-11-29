@@ -313,6 +313,7 @@ export class GameScreen
 
         if(code === "KeyR") { this.toggleRun(); }
         if(code === "KeyE") { this.sim.command({ type: "wave" }); }
+        if(code === "Space") { this.player.jump(); }
     }
 
     toggleRun()
