@@ -109,7 +109,7 @@
         "models/stamps.png": "7b25eec578d4cb6aa538ccf2e6b6194a10aa90bc46f908de41f3a40363fcc8ec",
         "models/stamps.preview.png": "a9c183027d00e58e2d2e97b933cb6be62d147363aa4a62bbf94426b6fc60ffef",
         "npcs.json": "9b06f5c5aacaa28191302bb956ccf05b4d2beafab2ac9917b407f3bdc2cb0491",
-        "objects.json": "fd8bea6e8eddde5eadbdb99f16c89e24c210b4cfe47fec980a66b1c6e3dddc29",
+        "objects.json": "35b44dd48c489521544e17567ceedac65dd8968f07bc3d83ac604080f214af0e",
         "props/prefabs.json": "a1334e972a114a876a3d85237d4f6cd0f08e2b9cb880a2dc1c19f03736d0c5ae",
         "textures/world.json": "17d90e35a3b012762382387509239da40bb8b9dffc1d560b0d4efe4500ff53df",
         "textures/world.png": "98c706d7459699c208eeebaa1f547b076a16b2a2be8ce25befea0607b058c295",
@@ -291,7 +291,7 @@
         "zones/tutorial/2-0.bin": "a0b2e2a7c685623a460db8d9712c6ee43c909bb14d3175fcdb6a759f4717936d",
         "zones/tutorial/2-1.bin": "1ac64ab6c5a72f20c7adbfaf37d1d24b5407d02e27ee28838d2a63e8d5842622",
         "zones/tutorial/2-2.bin": "d5d387dc193c2e259aa4c59a9ba15e2c40cc47f7d28f48d2297419ad62cd77b9",
-        "zones/tutorial/2-3.bin": "d8248df72b1206057c4a7294d92d8e36275cdbe5cb7b71c43ba30b1e06d90289",
+        "zones/tutorial/2-3.bin": "ce431e6d248e0addedae994e84acdf5f0b441a02c3078203cf15c1d0d3ae8f83",
         "zones/tutorial/2-4.bin": "46e50a6165d4c20e437220aa1694480de3dab0b1fb66e39cd8277a0091bdbdfa",
         "zones/tutorial/2-5.bin": "4331306625110fa1553b66241e89632779fa166eb533f8bb483def0cc617c46b",
         "zones/tutorial/3-0.bin": "a96fed9763de5af9d596bd52825a09fda56d44f20531de1d73ef8255baca40f1",
@@ -312,7 +312,7 @@
         "zones/tutorial/5-3.bin": "c29fc1016c3d9a192f4fa0b62f6a7e7a5336103216588dd18f97fd86d025f506",
         "zones/tutorial/5-4.bin": "d719855a8f7e3f045b5e531767c03c7dfe96787940787c828093c79a4fdd6234",
         "zones/tutorial/5-5.bin": "83161eb8368dba05e63750c538c4d6e593716c695ecf0d12902e127e7885bc41",
-        "zones/tutorial/index.json": "fda0aaf33d0817a79e41307b56825338cd996341e5558d29ecf3ba254b3611b2"
+        "zones/tutorial/index.json": "3f32590e32646409c40125d2854049241a6926270c04c6a173bddf41d253c4a3"
     },
     "ids": {
         "action": [
@@ -614,6 +614,7 @@
             "stocks",
             "stool",
             "sunburst",
+            "symbolOfLight",
             "table",
             "turnipBunch",
             "turnipGrowing",
