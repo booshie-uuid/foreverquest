@@ -334,5 +334,9 @@ export const TEXTURES =
     { name: "volcanicAsh", seed: 3260, paint: (r, a, random) => Surfaces.ash(r, a, random) },
     { name: "pumpkin", seed: 3273, paint: (r, a, random) => Surfaces.onion(r, a, random, "#9a5420") },
     { name: "fur", seed: 3286, paint: (r, a, random) => Surfaces.onion(r, a, random, "#4a423a") },
+    { name: "cabbage", seed: 3299, paint: (r, a, random) => Surfaces.onion(r, a, random, "#62765a") },
+    { name: "turnip", seed: 3312, paint: (r, a, random) => Surfaces.onion(r, a, random, "#c4b89a") },
+    { name: "turnipTop", seed: 3325, paint: (r, a, random) => Surfaces.onion(r, a, random, "#6e3e5e") },
+    { name: "wheatEar", seed: 3338, paint: (r, a, random) => Surfaces.onion(r, a, random, "#a8843c") },
     ...Stones.STONES.flatMap((stone, i) => Stones.VARIANTS[stone].map((name, k) => ({ name, seed: 2051 + (i * 5 + k) * 13, paint: (r, a, random) => STONE_PAINTERS[k](r, a, random, STONES[stone]) }))),
 ];

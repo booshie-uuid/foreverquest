@@ -23,7 +23,7 @@ export const BLOCK_TYPES =
     cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print", "fur"] },
     plants: { label: "Plants", ids: ["needles", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", ...Woods.SPECIES.map((wood) => wood + "Leaves")] },
     light: { label: "Light", ids: ["embers", "wax"] },
-    food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs", "pumpkin"] },
+    food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs", "pumpkin", "cabbage", "turnip", "turnipTop", "wheatEar"] },
 };
 
 export const PIECE_TYPES =
@@ -35,6 +35,16 @@ export const PIECE_TYPES =
     lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce", "candleBottle", "oilLamp", "graveLantern"] },
     faith: { label: "Faith", ids: ["altar", "cross", "sunburst", "cornDoll", "votiveStand", "witchBottle", "rowanCharm"] },
     mechanisms: { label: "Mechanisms", ids: ["leverBase", "leverHandle", "liftPlatform", "lockedDoor", "millWheel", "portcullis", "waterPump", "mantelClock", "ropeWinch", "bellows", "powderKeg"] },
+    crops:
+    {
+        label: "Crops",
+        ids:
+        [
+            "pumpkinSprouting", "pumpkinGrowing", "pumpkinRipe", "pumpkinHarvested", "cabbageSprouting", "cabbageGrowing", "cabbageRipe", "cabbageHarvested",
+            "turnipSprouting", "turnipGrowing", "turnipRipe", "turnipHarvested", "wheatSprouting", "wheatGrowing", "wheatRipe", "wheatHarvested", "wheatStook",
+            "pumpkinWhole", "cabbageHead", "turnipBunch", "wheatSheaf",
+        ],
+    },
     plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack", ...Woods.SPECIES.map((wood) => wood + "Tree")] },
     structures:
     {
@@ -58,12 +68,15 @@ export const PACKS =
         [
             "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
             "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone",
-            "bread", "cheese", "onion", "herbs", "clockwork", "pumpkin", "fur",
+            "bread", "cheese", "onion", "herbs", "clockwork", "pumpkin", "fur", "cabbage", "turnip", "turnipTop", "wheatEar",
         ],
         pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "broom", "bucket", "woodpile", "hayBale", "sunburst", "cornDoll", "noticeBoard", "waterPump", "mantelClock", "ropeWinch", "bellows", "oilLamp", "powderKeg", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack",
             "kettle", "butterChurn", "pestleMortar", "diceCup", "pipeAndTin", "spinningWheel", "washTub", "ladder", "wheelbarrow", "chickenCoop", "beehiveSkep",
             "votiveStand", "witchBottle", "rowanCharm", "marketStall", "pumpkinCart", "graveLantern", "sleepingCat", "woodenToy", "graveHeadstone", "graveCross",
             "graveTomb", "graveSunken", "graveMarker", "graveMound", "graveMoundFresh",
+            "pumpkinSprouting", "pumpkinGrowing", "pumpkinRipe", "pumpkinHarvested", "cabbageSprouting", "cabbageGrowing", "cabbageRipe", "cabbageHarvested",
+            "turnipSprouting", "turnipGrowing", "turnipRipe", "turnipHarvested", "wheatSprouting", "wheatGrowing", "wheatRipe", "wheatHarvested", "wheatStook",
+            "pumpkinWhole", "cabbageHead", "turnipBunch", "wheatSheaf",
         ],
     },
 };
@@ -119,4 +132,23 @@ export const PIECE_NAMES =
     graveSunken: "Sunken Headstone",
     graveMarker: "Wooden Grave Marker",
     graveMoundFresh: "Fresh Grave Mound",
+    pumpkinWhole: "Pumpkin",
+    cabbageHead: "Cabbage",
+    turnipBunch: "Bunch of Turnips",
+    pumpkinSprouting: "Pumpkin, Sprouting",
+    pumpkinGrowing: "Pumpkin, Growing",
+    pumpkinRipe: "Pumpkin, Ripe",
+    pumpkinHarvested: "Pumpkin, Harvested",
+    cabbageSprouting: "Cabbage, Sprouting",
+    cabbageGrowing: "Cabbage, Growing",
+    cabbageRipe: "Cabbage, Ripe",
+    cabbageHarvested: "Cabbage, Harvested",
+    turnipSprouting: "Turnip, Sprouting",
+    turnipGrowing: "Turnip, Growing",
+    turnipRipe: "Turnip, Ripe",
+    turnipHarvested: "Turnip, Harvested",
+    wheatSprouting: "Wheat, Sprouting",
+    wheatGrowing: "Wheat, Growing",
+    wheatRipe: "Wheat, Ripe",
+    wheatHarvested: "Wheat, Harvested",
 };
