@@ -244,7 +244,7 @@ A villager file exports `NPCS`, each with a `name`, the `lines` they say, an opt
 
 ## Travelling
 
-`App.travel(id)` loads a zone and the game screen enters it: it frees the last zone's view and villagers, moves the player to the new spawn point and places the new villagers. The address `?zone=testfield` or `?zone=expanse` starts the game in another zone.
+`App.travel(id)` loads a zone and the game screen enters it: it frees the last zone's view and villagers, moves the player to the new spawn point and places the new villagers. The launch menu lists every zone, and Enter World loads the one chosen. The address `?zone=testfield` or `?zone=expanse` chooses that zone on the launch menu.
 
 ## Adding to the World
 

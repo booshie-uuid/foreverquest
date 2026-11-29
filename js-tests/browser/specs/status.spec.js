@@ -36,7 +36,7 @@ function assertAlongTheBottom(read, label)
 export const tests =
 [
     {
-        name: "the status bar runs along the bottom of the creator, the game and the editor, with the frame stats at its right, the zone's name at its left in the game and the editor, and the panels above it",
+        name: "the status bar runs along the bottom of the launch menu, the game and the editor, with the frame stats at its right, the zone's name at its left in the game and the editor, and the panels above it",
         timeout: 90000,
         run: async ({ page, baseUrl, screenshot }) =>
         {
@@ -44,10 +44,10 @@ export const tests =
             await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
             await page.waitFor(() => /fps/.test(document.querySelector(".frame-stats").textContent), { timeout: 20000 });
 
-            const creator = await readBar(page, [".creator-panel", ".preview-bar"]);
+            const launch = await readBar(page, [".launch-panel", ".preview-bar"]);
 
-            await screenshot("creator");
-            await page.click("[data-action=confirm]");
+            await screenshot("launch");
+            await page.click("[data-action=enter-world]");
             await page.waitFor(() => window.foreverQuest.screen === "game" && / regions$/.test(document.querySelector(".frame-stats").textContent), { timeout: 20000 });
 
             const zoneName = await page.evaluate(() => window.foreverQuest.game.zone.name);
@@ -65,10 +65,10 @@ export const tests =
 
             const back = await readBar(page, []);
 
-            assertAlongTheBottom(creator, "The creator");
+            assertAlongTheBottom(launch, "The launch menu");
             assertAlongTheBottom(game, "The game");
             assertAlongTheBottom(editor, "The editor");
-            assert.deepEqual(creator.context, []);
+            assert.deepEqual(launch.context, []);
             assert.deepEqual(game.context, [zoneName]);
             assert.equal(editor.context.at(-1), zoneName);
             assert.deepEqual(back.context, [zoneName], "Leaving the editor left its status in the bar");

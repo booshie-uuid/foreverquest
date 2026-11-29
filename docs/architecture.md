@@ -9,13 +9,14 @@ The code falls into five layers. Each layer uses only the layers below it.
 ```mermaid
 flowchart TB
     accTitle: Engine Layers
-    accDescr: The application layer owns two screens; the screens use the character, world and game modules; those use the art, geometry and engine modules; everything renders through Three.js
+    accDescr: The application layer owns three screens; the screens use the character, world and game modules; those use the art, geometry and engine modules; everything renders through Three.js
 
     subgraph app_layer ["Application"]
         app[App]
     end
 
     subgraph screen_layer ["Screens"]
+        launch[LaunchScreen]
         creator[CreatorScreen]
         game_screen[GameScreen]
     end
@@ -34,8 +35,10 @@ flowchart TB
 
     three[(Three.js)]
 
+    app --> launch
     app --> creator
     app --> game_screen
+    launch --> character
     creator --> character
     game_screen --> world
     game_screen --> game_logic
@@ -51,8 +54,8 @@ flowchart TB
 
 | Layer | Folder | Modules |
 |---|---|---|
-| Application | [js/](../js/) | `main.js` opens the asset source and boots the app. `App` loads the library of rigs and bodies and the world atlas, then owns the renderer, the material library, the graphics settings, the player's appearance and both screens. `CharacterStore` saves the appearance to `localStorage` |
-| Screens | [js/ui/](../js/ui/), [js/game/](../js/game/) | `CreatorScreen` is the character creator. `GameScreen` turns input into simulation commands and events into the HUD, and runs the ticks, the views and the camera. `StatusBar` runs along the bottom of every screen: the frame rate, triangles, draw calls and loaded regions sit at its right, and the zone's name, or the editor's status, at its left |
+| Application | [js/](../js/) | `main.js` opens the asset source and boots the app. `App` loads the library of rigs and bodies and the world atlas, then owns the renderer, the material library, the graphics settings, the player's appearance and the three screens. `CharacterStore` keeps up to 6 characters' appearances, the selected character and the zone chosen last in `localStorage` |
+| Screens | [js/ui/](../js/ui/), [js/game/](../js/game/) | `LaunchScreen` is the first screen, where the player chooses a character and a zone. `CreatorScreen` is the character creator. Both draw their character with a `CharacterPreview`. `GameScreen` turns input into simulation commands and events into the HUD, and runs the ticks, the views and the camera. `StatusBar` runs along the bottom of every screen: the frame rate, triangles, draw calls and loaded regions sit at its right, and the zone's name, or the editor's status, at its left |
 | Domain | [js/kit/](../js/kit/), [js/character/](../js/character/), [js/sim/](../js/sim/), [js/render/](../js/render/), [js/game/](../js/game/) | `Library` holds the baked rigs, bodies, parts, stamps, palettes and archetypes. The fitter sizes and places a body's bones, the dresser lists the worn parts' blocks and face layers, and the compositor paints stamps. The character kit turns an `Appearance` into a `CharacterModel`. `ZoneData` holds a zone's loaded regions of cubes and its light spots, with no Three.js or page. `RegionStreamer` loads and frees regions around the player. `ZoneView` draws a zone in tiles of chunks, meshed in web workers, with its water, sky and lights. `Simulation` advances the entities on a fixed tick, `NpcBrain` wanders and talks, `ConstructBrain` wakes, pursues and guards, and `EntityView` draws an entity, a `CharacterModel` or a `ConstructModel`, between ticks |
 | Support | [js/art/](../js/art/), [js/geometry/](../js/geometry/), [js/engine/](../js/engine/) | The colour maths, `BlockBuilder`, `Raster`, `AssetSource`, the PNG decoder, `WorldAtlas`, `Renderer`, `MaterialLibrary` and `GraphicsSettings` |
 | Utilities | [js/util/](../js/util/) | Seeded random numbers and value noise |
@@ -63,7 +66,7 @@ The modules below the screens use no DOM, so the unit suite in [js-tests/unit/](
 
 ## Screens and the Frame Loop
 
-`Renderer` owns the `WebGLRenderer` and one active screen. A screen is any object with `show()`, `hide()`, `resize(width, height)`, `update(delta)` and `render(webgl)`. `App` swaps between the creator and the game with `renderer.setScreen()`.
+`Renderer` owns the `WebGLRenderer` and one active screen. A screen is any object with `show()`, `hide()`, `resize(width, height)`, `update(delta)` and `render(webgl)`. `App` swaps between the launch menu, the creator and the game with `renderer.setScreen()`. Enter World on the launch menu loads the chosen zone with `App.travel()`, so the character always starts at the spawn point, and Leave World in the HUD returns to the launch menu. The creator returns to the screen that opened it: the launch menu, for a new or edited character, or the game, for the tailor.
 
 Each animation frame, `Renderer` measures the time since the last frame, caps it at 50 ms, then calls `update` and `render` on the screen.
 
@@ -108,13 +111,14 @@ Each class owns its state and changes it only through its own methods. A class t
 | Source | Emits when | Listeners |
 |---|---|---|
 | `Appearance` | A field, an item or a tint changes, or the record is replaced | `CharacterModel` rebuilds; `CreatorScreen` redraws its tab; `GameScreen` updates the HUD name card |
-| `CharacterModel` | It finishes a rebuild | `CreatorScreen` updates the triangle count |
+| `CharacterModel` | It finishes a rebuild | `CharacterPreview` updates the triangle count |
+| `CharacterStore` | A character is saved, removed or selected, or a zone is chosen | `LaunchScreen` redraws its lists and preview |
 | `GraphicsSettings` | Day is switched | The Day toggle buttons; `GameScreen` sets the zone view's daylight |
 | `Simulation` | An entity enters, says a line, waves, or starts or stops running | `GameScreen` updates the chat, bubbles, views and HUD |
 
-Every `onChange` and `onEvent` returns a function that unsubscribes the listener. The game screen and the creator keep these functions and call them in `dispose()`, which also frees their models, views and DOM.
+Every `onChange` and `onEvent` returns a function that unsubscribes the listener. The screens keep these functions and call them in `dispose()`, which also frees their models, views and DOM.
 
-The player's `Appearance` lives in `App`. The creator edits a separate draft copy, and `App` copies the draft back with `appearance.replace()` when the player saves. Every view of the player rebuilds from that one change event.
+The player's `Appearance` lives in `App`, which copies the selected character into it on Enter World. The creator edits a separate draft copy. When the player saves, `App` stores the draft in the character's slot and, from the tailor, copies it back with `appearance.replace()`. Every view of the player rebuilds from that one change event.
 
 ## Units and Coordinates
 

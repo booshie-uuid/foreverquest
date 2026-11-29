@@ -6,8 +6,12 @@ async function enterWorld(page, baseUrl, zone = "")
 {
     await page.goto(baseUrl + "/index.html" + (zone ? "?zone=" + zone : ""));
     await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
-    await page.click("[data-action=confirm]");
-    await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 10, { timeout: 20000 });
+    await page.click("[data-action=enter-world]");
+    await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+    const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+    await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 10), { timeout: 20000 });
     await page.evaluate(() => window.foreverQuest.game.rig.setDistance(9));
     await page.waitFor(() => window.foreverQuest.game.rig.shown > 8, { timeout: 20000 });
 }
@@ -50,8 +54,12 @@ export const tests =
         {
             await page.goto(baseUrl + "/index.html");
             await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
-            await page.click("[data-action=confirm]");
-            await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 10, { timeout: 20000 });
+            await page.click("[data-action=enter-world]");
+            await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+            const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+            await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 10), { timeout: 20000 });
 
             const first = await page.evaluate(() => ({ isFirstPerson: window.foreverQuest.game.rig.isFirstPerson, isPlayerShown: window.foreverQuest.game.playerView.root.visible }));
 
@@ -336,7 +344,7 @@ export const tests =
             {
                 return {
                     hair: window.foreverQuest.game.player.appearance.get("hair"),
-                    saved: JSON.parse(localStorage.getItem("foreverquest.character")).hair,
+                    saved: JSON.parse(localStorage.getItem("foreverquest.characters")).characters[0].hair,
                 };
             });
 

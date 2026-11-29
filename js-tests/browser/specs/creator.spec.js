@@ -5,7 +5,9 @@ export const covers = ["creator"];
 async function openCreator(page, baseUrl)
 {
     await page.goto(baseUrl + "/index.html");
-    await page.waitFor(() => window.foreverQuest?.isReady === true && window.foreverQuest.renderer.frameCount > 2, { timeout: 20000 });
+    await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
+    await page.click("[data-action=edit-character]");
+    await page.waitFor(() => window.foreverQuest.screen === "creator" && window.foreverQuest.renderer.frameCount > 2);
 }
 
 function draft()
@@ -131,7 +133,7 @@ export const tests =
             assert.equal(after.markings, "scar");
             assert.equal(after.label, "Scar");
             assert.ok(changed > 8, changed + " texels changed");
-            await page.evaluate(() => window.foreverQuest.creator.setView("face"));
+            await page.evaluate(() => window.foreverQuest.creator.preview.setView("face"));
             await screenshot("scar");
         },
     },
@@ -152,7 +154,7 @@ export const tests =
         },
     },
     {
-        name: "an invalid name disables Enter World",
+        name: "an invalid name disables Save Character",
         run: async ({ page, baseUrl }) =>
         {
             await openCreator(page, baseUrl);

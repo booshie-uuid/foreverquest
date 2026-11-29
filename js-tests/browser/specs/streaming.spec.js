@@ -50,7 +50,7 @@ export const tests =
         {
             await page.goto(baseUrl + "/index.html?zone=expanse");
             await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 30000 });
-            await page.click("[data-action=confirm]");
+            await page.click("[data-action=enter-world]");
             await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
             await settle(page);
 

@@ -6,8 +6,12 @@ async function enterTestField(page, baseUrl)
 {
     await page.goto(baseUrl + "/index.html?zone=testfield");
     await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
-    await page.click("[data-action=confirm]");
-    await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 10, { timeout: 20000 });
+    await page.click("[data-action=enter-world]");
+    await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+    const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+    await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 10), { timeout: 20000 });
 }
 
 export const tests =

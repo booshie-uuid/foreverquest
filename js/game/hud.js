@@ -6,8 +6,7 @@ const LABEL_RANGE = 32;
 
 export class Hud
 {
-    // `zones` lists the zone ids the picker offers.
-    constructor(container, graphics, actions, zones = [])
+    constructor(container, graphics, actions)
     {
         this.element = Controls.element("div", "hud");
         this.labels = Controls.element("div", "label-layer");
@@ -24,17 +23,15 @@ export class Hud
             + "<kbd>R</kbd> run &nbsp; <kbd>E</kbd> wave";
 
         const buttons = Controls.element("div", "hud-actions");
-        const appearanceButton = Controls.button("Appearance", actions.onAppearance, "button");
+        const leaveButton = Controls.button("Leave World", actions.onLeave, "button");
 
-        appearanceButton.dataset.action = "appearance";
+        leaveButton.dataset.action = "leave-world";
         this.runButton.dataset.action = "run";
         const settings = Controls.element("div", "panel hud-settings");
 
         this.toggles = Controls.graphicsToggles(graphics);
-        this.zonePicker = Controls.picker("Zone", zones.map((id) => [id, id.charAt(0).toUpperCase() + id.slice(1)]), (id) => actions.onTravel?.(id));
-        this.zonePicker.dataset.action = "zone";
-        settings.append(this.zonePicker, this.toggles.element);
-        buttons.append(settings, this.runButton, appearanceButton);
+        settings.append(this.toggles.element);
+        buttons.append(settings, this.runButton, leaveButton);
 
         this.element.append(this.labels, this.nameCard, help, this.chat, buttons);
         this.element.hidden = true;
@@ -112,11 +109,6 @@ export class Hud
 
         this.labels.append(node);
         this.bubbles.set(actor, { node, time: seconds });
-    }
-
-    setZone(id)
-    {
-        this.zonePicker.value = id;
     }
 
     /* LABELS *****************************************************************/

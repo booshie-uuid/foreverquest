@@ -98,29 +98,63 @@ describe("Entity", () =>
 
 describe("CharacterStore", () =>
 {
-    it("saves and loads a character", () =>
+    function memoryStorage(entries = {})
     {
-        const items = new Map();
-        const storage = { getItem: (key) => items.get(key) ?? null, setItem: (key, value) => items.set(key, value) };
+        const items = new Map(Object.entries(entries));
+
+        return { getItem: (key) => items.get(key) ?? null, setItem: (key, value) => items.set(key, value) };
+    }
+
+    it("saves up to six characters, selects the one saved, and loads them again with the zone chosen", () =>
+    {
+        const storage = memoryStorage();
         const store = new CharacterStore(storage);
+        const slots = [];
+
+        for(let i = 0; i < 6; i++) { slots.push(store.save(null, new Appearance(library, { name: "Tamsin" + "abcdef"[i] }))); }
+
+        store.selectZone("expanse");
+
+        const again = new CharacterStore(storage);
+
+        assert.deepEqual(slots, [0, 1, 2, 3, 4, 5]);
+        assert.equal(store.save(null, new Appearance(library)), null, "A seventh character was saved");
+        assert.deepEqual([again.count, again.selected, again.zone, again.get(2).name], [6, 5, "expanse", "Tamsinc"]);
+    });
+
+    it("saves over a slot, and keeps the selected character when one before it is removed", () =>
+    {
+        const store = new CharacterStore(memoryStorage());
+
+        for(const name of ["Tamsin", "Brannoc", "Elowen"]) { store.save(null, new Appearance(library, { name })); }
+
+        store.save(0, new Appearance(library, { name: "Mirelle" }));
+        store.select(2);
+        store.remove(0);
+
+        assert.deepEqual(store.list().map((data) => data.name), ["Brannoc", "Elowen"]);
+        assert.equal(store.get(store.selected).name, "Elowen");
+
+        store.remove(1);
+        store.remove(0);
+        assert.deepEqual([store.count, store.selected], [0, -1]);
+    });
+
+    it("starts with the one character saved under the old key", () =>
+    {
         const look = new Appearance(library, { name: "Tamsin", hair: "topknot" });
+        const store = new CharacterStore(memoryStorage({ "foreverquest.character": JSON.stringify(look.toJSON()) }));
 
-        assert.equal(store.save(look), true);
-        assert.deepEqual(store.load(), look.toJSON());
+        assert.deepEqual([store.count, store.selected, store.get(0)], [1, 0, look.toJSON()]);
     });
 
-    it("loads nothing from unreadable storage", () =>
+    it("starts with no characters from unreadable storage, and keeps them in memory without storage", () =>
     {
-        const store = new CharacterStore({ getItem: () => "{not json" });
+        const unreadable = new CharacterStore({ getItem: () => "{not json" });
+        const memory = new CharacterStore(null);
 
-        assert.equal(store.load(), null);
-    });
-
-    it("works without storage", () =>
-    {
-        const store = new CharacterStore(null);
-
-        assert.equal(store.load(), null);
-        assert.equal(store.save(new Appearance(library)), false);
+        assert.equal(unreadable.count, 0);
+        assert.equal(memory.save(null, new Appearance(library)), 0);
+        assert.equal(memory.count, 1);
     });
 });

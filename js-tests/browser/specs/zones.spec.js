@@ -6,8 +6,12 @@ async function enter(page, baseUrl, query)
 {
     await page.goto(baseUrl + "/index.html" + query);
     await page.waitFor(() => window.foreverQuest?.isReady === true, { timeout: 20000 });
-    await page.click("[data-action=confirm]");
-    await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 5, { timeout: 20000 });
+    await page.click("[data-action=enter-world]");
+    await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+    const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+    await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 5), { timeout: 20000 });
 }
 
 function state()
@@ -80,26 +84,24 @@ export const tests =
         },
     },
     {
-        name: "the zone picker takes the player to the zone chosen",
+        name: "the HUD offers no zone choice; Leave World and another zone on the launch menu take the player there",
         run: async ({ page, baseUrl }) =>
         {
             await enter(page, baseUrl, "");
 
-            const options = await page.evaluate(() => [...document.querySelectorAll(".hud [data-action=zone] option")].map((option) => option.value));
+            const hud = await page.evaluate(() => ({ zone: window.foreverQuest.game.zone.id, selects: document.querySelectorAll(".hud select").length }));
 
-            await page.evaluate(() =>
-            {
-                const picker = document.querySelector(".hud [data-action=zone]");
+            await page.click("[data-action=leave-world]");
+            await page.waitFor(() => window.foreverQuest.screen === "launch");
 
-                picker.value = "testfield";
-                picker.dispatchEvent(new Event("change"));
-            });
-            await page.waitFor(() => window.foreverQuest.game.zone.id === "testfield", { timeout: 20000 });
+            const options = await page.evaluate(() => [...document.querySelectorAll(".launch-zone")].map((zone) => zone.dataset.zone));
 
-            const picked = await page.evaluate(() => document.querySelector(".hud [data-action=zone]").value);
+            await page.click("[data-zone=testfield]");
+            await page.click("[data-action=enter-world]");
+            await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.game.zone.id === "testfield", { timeout: 20000 });
 
+            assert.deepEqual(hud, { zone: "hearthmere", selects: 0 });
             assert.deepEqual(options, ["expanse", "hearthmere", "kitfield", "testfield", "tutorial"]);
-            assert.equal(picked, "testfield");
         },
     },
     {

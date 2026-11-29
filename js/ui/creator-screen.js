@@ -1,27 +1,13 @@
 import * as Controls from "./controls.js";
-import * as PropMesher from "../render/prop-mesher.js";
-import * as THREE from "three";
 import { Appearance } from "../character/appearance.js";
-import { BlockBuilder } from "../geometry/block-builder.js";
-import { CharacterModel } from "../character/character-model.js";
-import { ClipPlayer } from "../kit/clip-player.js";
+import { CharacterPreview } from "./character-preview.js";
 import { Random } from "../util/random.js";
-
-const PANEL_WIDTH = 380;
-const NARROW_WIDTH = 760;
 
 const TABS =
 [
     { id: "body", name: "Body" },
     { id: "head", name: "Head" },
     { id: "gear", name: "Gear" },
-];
-
-const POSES =
-[
-    { id: "idle", name: "Idle" },
-    { id: "walk", name: "Walk" },
-    { id: "run", name: "Run" },
 ];
 
 
@@ -31,92 +17,36 @@ const POSES =
 
 export class CreatorScreen
 {
-    constructor(container, library, materials, prefabs, graphics, onConfirm, onCancel)
+    constructor(container, library, materials, prefabs, graphics)
     {
         this.library = library;
-        this.materials = materials;
-        this.prefabs = prefabs;
-        this.graphics = graphics;
-        this.onConfirm = onConfirm;
-        this.onCancel = onCancel;
         this.draft = new Appearance(library);
-        this.mode = "create";
+        this.onConfirm = null;
+        this.onCancel = null;
         this.tab = "body";
-        this.pose = "idle";
-        this.view = "body";
-        this.yaw = 0.4;
-        this.drag = null;
-        this.size = { width: 1, height: 1 };
+        this.preview = new CharacterPreview(this.draft, materials, prefabs, graphics);
 
-        this.scene = new THREE.Scene();
-        this.camera = new THREE.PerspectiveCamera(28, 1, 0.05, 50);
-        this.cameraTarget = new THREE.Vector3();
-        this.model = new CharacterModel(this.draft);
-        this.animator = new ClipPlayer(this.model);
-
-        this.buildScene();
         this.element = this.buildDom();
         container.append(this.element);
 
-        this.unsubscribers =
-        [
-            this.draft.onChange((look, key) => this.onDraftChange(key)),
-            this.model.onChange(() => this.updateStats()),
-        ];
+        this.unsubscribe = this.draft.onChange((look, key) => this.onDraftChange(key));
         this.renderTab();
-        this.updateStats();
         this.hide();
     }
 
-    open(appearance, mode)
+    get model()
     {
-        this.mode = mode;
-        this.draft.replace(appearance.toJSON());
-        this.confirmButton.textContent = mode === "edit" ? "Save Changes" : "Enter World";
-        this.cancelButton.hidden = mode !== "edit";
+        return this.preview.model;
     }
 
-    /* SCENE ******************************************************************/
-
-    buildScene()
+    open(data, { confirmLabel, onConfirm, onCancel })
     {
-        const scene = this.scene;
-        const moon = new THREE.DirectionalLight("#c4d0e6", 2.4);
-        const fire = new THREE.PointLight("#ff9a40", 6, 6, 1.4);
-
-        scene.background = new THREE.Color("#141518");
-        scene.fog = new THREE.Fog("#141518", 7, 14);
-        scene.add(new THREE.HemisphereLight("#8a94a8", "#2a2218", 1.9));
-
-        moon.position.set(2.5, 5, 3.5);
-        moon.castShadow = true;
-        moon.shadow.mapSize.set(1024, 1024);
-        moon.shadow.camera.left = -2;
-        moon.shadow.camera.right = 2;
-        moon.shadow.camera.top = 3;
-        moon.shadow.camera.bottom = -1;
-        moon.shadow.bias = -0.0006;
-        scene.add(moon);
-
-        fire.position.set(-1.8, 1.2, 1.4);
-        scene.add(fire);
-
-        scene.add(this.buildPedestal());
-        scene.add(this.model.root);
-    }
-
-    buildPedestal()
-    {
-        const builder = new BlockBuilder();
-
-        PropMesher.addPrefab(builder, this.materials.atlas, this.prefabs.pedestal, { x: 0, y: 0, z: 0, angle: 0, scale: 1 });
-
-        const mesh = new THREE.Mesh(builder.build(), this.materials.world);
-
-        mesh.receiveShadow = true;
-        mesh.castShadow = true;
-
-        return mesh;
+        this.onConfirm = onConfirm;
+        this.onCancel = onCancel;
+        this.draft.replace(data);
+        this.confirmButton.textContent = confirmLabel;
+        this.confirmButton.disabled = false;
+        this.renderTab();
     }
 
     /* DOM ********************************************************************/
@@ -140,9 +70,10 @@ export class CreatorScreen
         });
 
         this.tabBody = Controls.element("div", "tab-body");
-        this.confirmButton = Controls.button("Enter World", () => this.onConfirm(this.draft), "button primary");
+        this.confirmButton = Controls.button("Save Character", () => this.onConfirm(this.draft), "button primary");
         this.cancelButton = Controls.button("Cancel", () => this.onCancel(), "button");
         this.confirmButton.dataset.action = "confirm";
+        this.cancelButton.dataset.action = "cancel-creator";
 
         const actions = Controls.element("div", "creator-actions");
         const randomButton = Controls.button("Randomise", () => this.randomise(), "button");
@@ -150,41 +81,9 @@ export class CreatorScreen
         randomButton.dataset.action = "randomise";
         actions.append(randomButton, this.cancelButton, this.confirmButton);
         panel.append(tabs, this.tabBody, actions);
-        root.append(panel, this.buildPreviewBar());
+        root.append(panel, this.preview.element);
 
         return root;
-    }
-
-    buildPreviewBar()
-    {
-        const bar = Controls.element("div", "panel preview-bar");
-        const poses = Controls.element("div", "toggle-group");
-        const views = Controls.element("div", "toggle-group");
-
-        this.poseButtons = POSES.map((pose) => this.toggleButton(poses, pose.name, () => this.setPose(pose.id), pose.id === this.pose));
-        poses.append(Controls.button("Wave", () => this.animator.wave(), "toggle"));
-
-        this.viewButtons =
-        [
-            this.toggleButton(views, "Body", () => this.setView("body"), true),
-            this.toggleButton(views, "Face", () => this.setView("face"), false),
-        ];
-
-        this.stats = Controls.element("span", "stats");
-        this.toggles = Controls.graphicsToggles(this.graphics);
-        bar.append(poses, views, this.toggles.element, this.stats);
-
-        return bar;
-    }
-
-    toggleButton(group, text, onClick, isActive)
-    {
-        const node = Controls.button(text, onClick, "toggle");
-
-        node.classList.toggle("is-active", isActive);
-        group.append(node);
-
-        return node;
     }
 
     selectTab(tabId)
@@ -321,119 +220,39 @@ export class CreatorScreen
         this.renderTab();
     }
 
-    setPose(poseId)
-    {
-        this.pose = poseId;
-        this.poseButtons.forEach((node, i) => node.classList.toggle("is-active", POSES[i].id === poseId));
-    }
-
-    setView(viewId)
-    {
-        this.view = viewId;
-        this.viewButtons[0].classList.toggle("is-active", viewId === "body");
-        this.viewButtons[1].classList.toggle("is-active", viewId === "face");
-    }
-
-    updateStats()
-    {
-        this.stats.textContent = this.model.triangleCount.toLocaleString("en-GB") + " triangles";
-    }
-
     /* SCREEN *****************************************************************/
 
     show()
     {
         this.element.hidden = false;
-        this.attachPointer();
+        this.preview.attachPointer(this.element.parentElement.querySelector("canvas"));
     }
 
     hide()
     {
         this.element.hidden = true;
-        this.detachPointer?.();
-    }
-
-    attachPointer()
-    {
-        const canvas = this.element.parentElement.querySelector("canvas");
-        const down = (event) =>
-        {
-            this.drag = { x: event.clientX };
-            canvas.setPointerCapture?.(event.pointerId);
-        };
-        const move = (event) =>
-        {
-            if(!this.drag) { return; }
-
-            this.yaw += (event.clientX - this.drag.x) * 0.012;
-            this.drag.x = event.clientX;
-        };
-        const up = () =>
-        {
-            this.drag = null;
-        };
-
-        canvas.addEventListener("pointerdown", down);
-        canvas.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", up);
-
-        this.detachPointer = () =>
-        {
-            canvas.removeEventListener("pointerdown", down);
-            canvas.removeEventListener("pointermove", move);
-            window.removeEventListener("pointerup", up);
-            this.detachPointer = null;
-        };
+        this.preview.detachPointer?.();
     }
 
     resize(width, height)
     {
-        this.size = { width, height };
-        this.camera.aspect = width / height;
-
-        if(width >= NARROW_WIDTH)
-        {
-            this.camera.setViewOffset(width, height, -PANEL_WIDTH / 2, 0, width, height);
-        }
-        else
-        {
-            this.camera.setViewOffset(width, height, 0, height * 0.22, width, height);
-        }
-
-        this.camera.updateProjectionMatrix();
+        this.preview.resize(width, height);
     }
 
     update(delta)
     {
-        const speed = this.animator.speeds?.[this.pose] ?? 0;
-        const plan = this.model.plan;
-        const isFace = this.view === "face";
-        const headY = plan.height - plan.headHeight * 0.5;
-        const targetY = isFace ? headY : plan.height * 0.5;
-        const distance = isFace ? plan.headHeight * 6 : plan.height * 2.6 + 1.2;
-        const ease = Math.min(1, delta * 6);
-
-        this.animator.update(delta, speed);
-        this.model.root.rotation.y = this.yaw;
-
-        this.cameraTarget.y += (targetY - this.cameraTarget.y) * ease;
-        this.camera.position.lerp(new THREE.Vector3(0, targetY + distance * 0.12, distance), ease);
-        this.camera.lookAt(this.cameraTarget);
+        this.preview.update(delta);
     }
 
     render(webgl)
     {
-        webgl.render(this.scene, this.camera);
+        this.preview.render(webgl);
     }
 
     dispose()
     {
-        for(const unsubscribe of this.unsubscribers) { unsubscribe(); }
-
-        this.detachPointer?.();
-        this.toggles.dispose();
-        this.model.dispose();
-        this.scene.traverse((node) => node.geometry?.dispose());
+        this.unsubscribe();
+        this.preview.dispose();
         this.element.remove();
     }
 }

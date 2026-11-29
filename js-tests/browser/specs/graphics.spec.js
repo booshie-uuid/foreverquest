@@ -11,8 +11,12 @@ async function openCreator(page, baseUrl)
 async function enterWorld(page, baseUrl)
 {
     await openCreator(page, baseUrl);
-    await page.click("[data-action=confirm]");
-    await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 10, { timeout: 20000 });
+    await page.click("[data-action=enter-world]");
+    await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+    const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+    await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 10), { timeout: 20000 });
 }
 
 // The owner's rule: with no light at all, a room is still bright enough to
@@ -201,8 +205,12 @@ export const tests =
         run: async ({ page, baseUrl }) =>
         {
             await openCreator(page, baseUrl);
-            await page.click("[data-action=confirm]");
-            await page.waitFor(() => window.foreverQuest.screen === "game" && window.foreverQuest.renderer.frameCount > 10, { timeout: 20000 });
+            await page.click("[data-action=enter-world]");
+            await page.waitFor(() => window.foreverQuest.screen === "game", { timeout: 20000 });
+
+            const entered = await page.evaluate(() => window.foreverQuest.renderer.frameCount);
+
+            await page.waitFor("window.foreverQuest.renderer.frameCount > " + (entered + 10), { timeout: 20000 });
 
             const shadows = await page.evaluate(() =>
             {

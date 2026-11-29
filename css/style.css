@@ -329,17 +329,6 @@ button
     cursor: pointer;
 }
 
-.picker
-{
-    padding: 4px 6px;
-    border: 1px solid var(--panel-edge-soft);
-    border-radius: 3px;
-    background: rgba(0, 0, 0, 0.3);
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-}
-
 .toggle.is-active
 {
     border-color: var(--accent);
@@ -351,6 +340,119 @@ button
 {
     color: var(--ink-soft);
     font-size: 12px;
+}
+
+
+/* LAUNCH MENU ****************************************************************/
+
+.launch
+{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.launch-label
+{
+    margin: 4px 0 6px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.launch-slots,
+.launch-zones
+{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.launch-slot,
+.launch-zone
+{
+    padding: 6px 10px;
+    border: 1px solid var(--panel-edge-soft);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.launch-slot strong
+{
+    display: block;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.launch-slot span
+{
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.launch-slot.is-empty
+{
+    border-style: dashed;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    text-align: center;
+}
+
+.launch-zone
+{
+    font-family: var(--font-display);
+    font-size: 15px;
+}
+
+.launch-slot:hover,
+.launch-zone:hover
+{
+    border-color: var(--accent);
+}
+
+.launch-slot.is-on,
+.launch-zone.is-on
+{
+    border-color: var(--accent);
+    background: rgba(224, 176, 74, 0.14);
+}
+
+.launch-slot-actions
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    margin: 8px 0 14px;
+}
+
+.launch-slot-actions .button
+{
+    padding: 5px 10px;
+}
+
+.launch-question
+{
+    margin-right: auto;
+    font-family: var(--font-display);
+}
+
+.launch-zones
+{
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 12px;
+    overflow-y: auto;
+}
+
+.button.danger
+{
+    color: var(--danger);
 }
 
 

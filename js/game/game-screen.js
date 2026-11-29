@@ -22,13 +22,14 @@ const INSPECT_RANGE = 60;
 
 export class GameScreen
 {
-    // `onTravel(id)` takes the player to another zone.
-    constructor(container, canvas, appearance, materials, graphics, onAppearance, content, streamer, onTravel, status)
+    // `actions` holds onAppearance(), which opens the creator, and onLeave(),
+    // which leaves the world.
+    constructor(container, canvas, appearance, materials, graphics, content, streamer, status, actions)
     {
         this.materials = materials;
         this.status = status;
         this.content = content;
-        this.onAppearance = onAppearance;
+        this.actions = actions;
         this.size = { width: 1, height: 1 };
         this.world = null;
         this.streamer = null;
@@ -46,9 +47,8 @@ export class GameScreen
         this.hud = new Hud(container, graphics,
         {
             onToggleRun: () => this.toggleRun(),
-            onAppearance: () => this.onAppearance(),
-            onTravel,
-        }, content.zones);
+            onLeave: actions.onLeave,
+        });
 
         this.editMode = new EditMode(this, container);
 
@@ -113,7 +113,6 @@ export class GameScreen
 
         this.syncViews();
         this.applyGraphics();
-        this.hud.setZone(zone.id);
         this.drawStatus();
 
         for(const line of zone.welcome) { this.hud.system(line); }
@@ -180,7 +179,7 @@ export class GameScreen
             this.hud.say(event.name, event.line);
             this.hud.bubble(view, event.line);
 
-            if(event.role === "tailor") { this.onAppearance(); }
+            if(event.role === "tailor") { this.actions.onAppearance(); }
         }
 
         if(event.type === "running") { this.hud.setRunning(event.isRunning); }
