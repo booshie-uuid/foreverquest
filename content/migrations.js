@@ -35,7 +35,7 @@ export const IDS =
     "stamp": {},
     "clip": {},
     "action": {},
-    "prefab": Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].map((variant) => ["oak." + variant, "oakTree." + variant])),
+    "prefab": Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].flatMap((variant) => [["oak." + variant, "oakTree." + variant], ["grave." + variant, "rock." + variant]])),
     "object": {},
     "zone": {},
     "npc": {},

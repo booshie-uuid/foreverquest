@@ -12,7 +12,7 @@ export const BLOCK_TYPES =
         label: "Ground",
         ids:
         [
-            "grass", "moss", "dryGrass", "troddenGrass", "earth", "tilledEarth", "packedEarth", "mud", "peat", "crackedClay", "sand", "wetSand", "redSand",
+            "grass", "moss", "turf", "dryGrass", "troddenGrass", "earth", "tilledEarth", "packedEarth", "mud", "peat", "crackedClay", "sand", "wetSand", "redSand",
             "blackSand", "gravel", "riverPebbles", "scree", "leafLitter", "needleLitter", "snow", "packedSnow", "volcanicAsh", "cobble", "water",
         ],
     },
@@ -20,19 +20,20 @@ export const BLOCK_TYPES =
     wood: { label: "Wood", ids: ["thatch", "polishedWood", "wicker", ...Woods.SPECIES.flatMap((wood) => [wood + "Log", wood + "StrippedLog", wood + "Planks"])] },
     metal: { label: "Metal", ids: ["iron", "steel", "pewter", "brass", "plateSteel", "clockwork"] },
     glass: { label: "Glass", ids: ["window", "clearGlass", "leadedGlass", "stainedGlass", "grimyGlass", "glassGreen", "glassBrown"] },
-    cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print"] },
+    cloth: { label: "Cloth", ids: ["sacking", "banner", "linen", "leather", "parchment", "print", "fur"] },
     plants: { label: "Plants", ids: ["needles", "petalRed", "petalYellow", "petalWhite", "petalBlue", "apple", "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", ...Woods.SPECIES.map((wood) => wood + "Leaves")] },
     light: { label: "Light", ids: ["embers", "wax"] },
-    food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs"] },
+    food: { label: "Food", ids: ["bread", "cheese", "onion", "herbs", "pumpkin"] },
 };
 
 export const PIECE_TYPES =
 {
     furniture: { label: "Furniture", ids: ["bed", "bench", "pew", "stool", "table", "shelf", "lectern", "books", "banner", "runner"] },
-    storage: { label: "Storage", ids: ["barrel", "chest", "crate", "crateLarge", "crateSmall", "crate70", "crate65", "crate55", "crate50", "sacks", "cart", "broom", "bucket", "woodpile", "hayBale"] },
-    kitchen: { label: "Kitchen", ids: ["bottles", "bowl", "jug", "mugs", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack"] },
-    lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce", "candleBottle", "oilLamp"] },
-    faith: { label: "Faith", ids: ["altar", "cross", "sunburst", "cornDoll"] },
+    storage: { label: "Storage", ids: ["barrel", "chest", "crate", "crateLarge", "crateSmall", "crate70", "crate65", "crate55", "crate50", "sacks", "cart", "broom", "bucket", "woodpile", "hayBale", "washTub", "ladder", "wheelbarrow", "chickenCoop", "beehiveSkep", "pumpkinCart"] },
+    kitchen: { label: "Kitchen", ids: ["bottles", "bowl", "jug", "mugs", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "kettle", "butterChurn", "pestleMortar"] },
+    household: { label: "Household", ids: ["spinningWheel", "diceCup", "pipeAndTin", "woodenToy", "sleepingCat"] },
+    lighting: { label: "Lighting", ids: ["candelabra", "candlestick", "chandelier", "lantern", "lampPost", "sconce", "candleBottle", "oilLamp", "graveLantern"] },
+    faith: { label: "Faith", ids: ["altar", "cross", "sunburst", "cornDoll", "votiveStand", "witchBottle", "rowanCharm"] },
     mechanisms: { label: "Mechanisms", ids: ["leverBase", "leverHandle", "liftPlatform", "lockedDoor", "millWheel", "portcullis", "waterPump", "mantelClock", "ropeWinch", "bellows", "powderKeg"] },
     plants: { label: "Plants", ids: ["flowerBed", "flowerPot", "poppies", "wildflowers", "pine", "deadTree", "bush", "weeds", "rock", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack", ...Woods.SPECIES.map((wood) => wood + "Tree")] },
     structures:
@@ -40,8 +41,8 @@ export const PIECE_TYPES =
         label: "Structures",
         ids:
         [
-            "well", "stocks", "signpost", "gibbet", "grave", "chapel", "archway", "bridge", "landing", "pedestal", "cottage", "house",
-            "townhouse", "inn", "store", "smithy", "warehouse", "stable", "gatehouse", "watchtower", "mill", "barn", "noticeBoard",
+            "well", "stocks", "signpost", "gibbet", "graveHeadstone", "graveCross", "graveTomb", "graveSunken", "graveMarker", "graveMound", "graveMoundFresh", "chapel", "archway", "bridge", "landing", "pedestal", "cottage", "house",
+            "townhouse", "inn", "store", "smithy", "warehouse", "stable", "gatehouse", "watchtower", "mill", "barn", "noticeBoard", "marketStall",
         ],
     },
 };
@@ -57,9 +58,13 @@ export const PACKS =
         [
             "glassGreen", "glassBrown", "glaze", "pewter", "brass", "polishedWood", "leather", "parchment", "print", "wax", "wicker",
             "berryLeaves", "fruitLeaves", "autumnLeaves", "ivy", "bramble", "reeds", "hay", "plateSteel", "weatheredStone", "carvedStone",
-            "bread", "cheese", "onion", "herbs", "clockwork",
+            "bread", "cheese", "onion", "herbs", "clockwork", "pumpkin", "fur",
         ],
-        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "broom", "bucket", "woodpile", "hayBale", "sunburst", "cornDoll", "noticeBoard", "waterPump", "mantelClock", "ropeWinch", "bellows", "oilLamp", "powderKeg", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack"],
+        pieces: ["bottles", "jug", "bowl", "books", "candlestick", "chest", "cookingPot", "breadBoard", "cheeseWheel", "onionString", "herbBundles", "wineRack", "candleBottle", "broom", "bucket", "woodpile", "hayBale", "sunburst", "cornDoll", "noticeBoard", "waterPump", "mantelClock", "ropeWinch", "bellows", "oilLamp", "powderKeg", "appleTree", "autumnOak", "berryBush", "bramble", "reeds", "ivy", "haystack",
+            "kettle", "butterChurn", "pestleMortar", "diceCup", "pipeAndTin", "spinningWheel", "washTub", "ladder", "wheelbarrow", "chickenCoop", "beehiveSkep",
+            "votiveStand", "witchBottle", "rowanCharm", "marketStall", "pumpkinCart", "graveLantern", "sleepingCat", "woodenToy", "graveHeadstone", "graveCross",
+            "graveTomb", "graveSunken", "graveMarker", "graveMound", "graveMoundFresh",
+        ],
     },
 };
 
@@ -67,7 +72,7 @@ export const PACKS =
 // type.
 export const FAMILIES =
 {
-    grass: ["moss", "dryGrass", "troddenGrass"],
+    grass: ["moss", "turf", "dryGrass", "troddenGrass"],
     earth: ["tilledEarth", "packedEarth"],
     mud: ["peat", "crackedClay"],
     sand: ["wetSand", "redSand", "blackSand"],
@@ -106,4 +111,12 @@ export const PIECE_NAMES =
     crate65: "Crate, 65 cm",
     crate55: "Crate, 55 cm",
     crate50: "Crate, 50 cm",
+    pestleMortar: "Pestle and Mortar",
+    pipeAndTin: "Pipe and Tobacco Tin",
+    graveHeadstone: "Headstone",
+    graveCross: "Wheel Cross",
+    graveTomb: "Chest Tomb",
+    graveSunken: "Sunken Headstone",
+    graveMarker: "Wooden Grave Marker",
+    graveMoundFresh: "Fresh Grave Mound",
 };

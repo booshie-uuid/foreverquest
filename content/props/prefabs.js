@@ -23,7 +23,6 @@ const SPECIES =
     rock: (b, random) => Props.rock(b, 0, 0, 0, 1, random),
     bush: (b, random) => Props.bush(b, 0, 0, 0, 1, random),
     weeds: (b, random) => Props.weeds(b, 0, 0, 0, random),
-    grave: (b, random) => Props.grave(b, 0, 0, 0, 0, random),
     appleTree: (b, random) => Props.oak(b, 0, 0, 0, 0.9, random, "fruitLeaves"),
     autumnOak: (b, random) => Props.oak(b, 0, 0, 0, 1, random, "autumnLeaves"),
     berryBush: (b, random) => Props.bush(b, 0, 0, 0, 1, random, "berryLeaves"),

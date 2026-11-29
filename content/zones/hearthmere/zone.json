@@ -474,124 +474,199 @@
             "z": 5
         },
         {
-            "prefab": "grave.0",
+            "object": "graveSunken",
             "x": 4,
-            "z": -47,
-            "angle": 0
+            "z": -46.833333
         },
         {
-            "prefab": "grave.1",
+            "object": "graveMound",
             "x": 4,
-            "z": -44,
-            "angle": 0
+            "z": -45.666667
         },
         {
-            "prefab": "grave.2",
+            "object": "graveHeadstone",
             "x": 4,
-            "z": -41,
-            "angle": 0
+            "z": -43.833333
         },
         {
-            "prefab": "grave.3",
+            "object": "graveMound",
             "x": 4,
-            "z": -38,
-            "angle": 0
+            "z": -42.666667
         },
         {
-            "prefab": "grave.4",
+            "object": "graveMarker",
+            "x": 4,
+            "z": -40.833333
+        },
+        {
+            "object": "graveMoundFresh",
+            "x": 4,
+            "z": -39.666667
+        },
+        {
+            "object": "graveHeadstone",
+            "x": 4,
+            "z": -37.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 4,
+            "z": -36.666667
+        },
+        {
+            "object": "graveHeadstone",
             "x": 7,
-            "z": -47,
-            "angle": 0
+            "z": -46.833333
         },
         {
-            "prefab": "grave.5",
+            "object": "graveMound",
             "x": 7,
-            "z": -44,
-            "angle": 0
+            "z": -45.666667
         },
         {
-            "prefab": "grave.6",
+            "object": "graveCross",
             "x": 7,
-            "z": -41,
-            "angle": 0
+            "z": -43.833333
         },
         {
-            "prefab": "grave.7",
+            "object": "graveMound",
             "x": 7,
-            "z": -38,
-            "angle": 0
+            "z": -42.666667
         },
         {
-            "prefab": "grave.0",
+            "object": "graveSunken",
+            "x": 7,
+            "z": -40.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 7,
+            "z": -39.666667
+        },
+        {
+            "object": "graveMarker",
+            "x": 7,
+            "z": -37.833333
+        },
+        {
+            "object": "graveMoundFresh",
+            "x": 7,
+            "z": -36.666667
+        },
+        {
+            "object": "graveTomb",
+            "x": 10.166667,
+            "z": -46.166667
+        },
+        {
+            "object": "graveHeadstone",
             "x": 10,
-            "z": -47,
-            "angle": 0
+            "z": -43.833333
         },
         {
-            "prefab": "grave.1",
+            "object": "graveMound",
             "x": 10,
-            "z": -44,
-            "angle": 0
+            "z": -42.666667
         },
         {
-            "prefab": "grave.2",
+            "object": "graveHeadstone",
             "x": 10,
-            "z": -41,
-            "angle": 0
+            "z": -40.833333
         },
         {
-            "prefab": "grave.3",
+            "object": "graveMound",
             "x": 10,
-            "z": -38,
-            "angle": 0
+            "z": -39.666667
         },
         {
-            "prefab": "grave.4",
+            "object": "graveCross",
+            "x": 10,
+            "z": -37.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 10,
+            "z": -36.666667
+        },
+        {
+            "object": "graveSunken",
             "x": 13,
-            "z": -47,
-            "angle": 0
+            "z": -46.833333
         },
         {
-            "prefab": "grave.5",
+            "object": "graveMound",
             "x": 13,
-            "z": -44,
-            "angle": 0
+            "z": -45.666667
         },
         {
-            "prefab": "grave.6",
+            "object": "graveMarker",
             "x": 13,
-            "z": -41,
-            "angle": 0
+            "z": -43.833333
         },
         {
-            "prefab": "grave.7",
+            "object": "graveMoundFresh",
             "x": 13,
-            "z": -38,
-            "angle": 0
+            "z": -42.666667
         },
         {
-            "prefab": "grave.0",
-            "x": 16,
-            "z": -47,
-            "angle": 0
+            "object": "graveCross",
+            "x": 13,
+            "z": -40.833333
         },
         {
-            "prefab": "grave.1",
-            "x": 16,
-            "z": -44,
-            "angle": 0
+            "object": "graveMound",
+            "x": 13,
+            "z": -39.666667
         },
         {
-            "prefab": "grave.2",
-            "x": 16,
-            "z": -41,
-            "angle": 0
+            "object": "graveHeadstone",
+            "x": 13,
+            "z": -37.833333
         },
         {
-            "prefab": "grave.3",
+            "object": "graveMound",
+            "x": 13,
+            "z": -36.666667
+        },
+        {
+            "object": "graveCross",
             "x": 16,
-            "z": -38,
-            "angle": 0
+            "z": -46.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 16,
+            "z": -45.666667
+        },
+        {
+            "object": "graveSunken",
+            "x": 16,
+            "z": -43.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 16,
+            "z": -42.666667
+        },
+        {
+            "object": "graveHeadstone",
+            "x": 16,
+            "z": -40.833333
+        },
+        {
+            "object": "graveMound",
+            "x": 16,
+            "z": -39.666667
+        },
+        {
+            "object": "graveMarker",
+            "x": 16,
+            "z": -37.833333
+        },
+        {
+            "object": "graveMoundFresh",
+            "x": 16,
+            "z": -36.666667
         },
         {
             "prefab": "deadTree.2",

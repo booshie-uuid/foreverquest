@@ -4,7 +4,7 @@
     "welcome": [
         "You arrive in the Hearthmere Test Field, where the Hearthmere kit is laid out."
     ],
-    "columns": 192,
+    "columns": 256,
     "height": 64,
     "base": 16,
     "water": 8,

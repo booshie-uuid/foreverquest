@@ -2,6 +2,7 @@ export const BLOCKS =
 {
     grass: { faces: { top: "grass", side: "grassSide", bottom: "earth" } },
     moss: { faces: { top: "moss", side: "mossSide", bottom: "earth" } },
+    turf: { faces: { all: "grass" } },
     dryGrass: { faces: { top: "dryGrass", side: "dryGrassSide", bottom: "earth" } },
     troddenGrass: { faces: { top: "troddenGrass", side: "grassSide", bottom: "earth" } },
     earth: { faces: { all: "earth" } },

@@ -16,5 +16,7 @@ export const BLOCKS =
     cheese: { faces: { all: "cheese" } },
     onion: { faces: { all: "onion" } },
     herbs: { faces: { all: "herbs" } },
+    pumpkin: { faces: { all: "pumpkin" } },
+    fur: { faces: { all: "fur" } },
     clockwork: { faces: { all: "clockwork" } },
 };

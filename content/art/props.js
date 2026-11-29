@@ -450,27 +450,6 @@ export function gibbet(builder, x, y, z, angle)
 /* GRAVES AND NATURE                                                          */
 /******************************************************************************/
 
-export function grave(builder, x, y, z, angle, random)
-{
-    const put = placed(builder, x, y, z, angle);
-    const lean = random.range(-0.12, 0.12);
-
-    put([0.6, 0.06, 1.1], [0, 0.03, 0.75], "mud");
-
-    if(random.chance(0.25))
-    {
-        put([0.14, 1.2, 0.14], [0, 0.6, 0], "stoneSlab", [lean, 0, lean]);
-        put([0.6, 0.14, 0.14], [0, 0.85, 0], "stoneSlab", [lean, 0, lean]);
-    }
-    else
-    {
-        put([0.55, 0.7, 0.14], [0, 0.35, 0], "stoneSlab", [lean, 0, lean * 0.6]);
-        put([0.37, 0.12, 0.14], [0, 0.76, 0], "stoneSlab", [lean, 0, lean * 0.6]);
-    }
-
-    return { x, z, radius: 0.35 };
-}
-
 export function deadTree(builder, x, y, z, scale, random)
 {
     const put = placed(builder, x, y, z, random.range(0, Math.PI));
