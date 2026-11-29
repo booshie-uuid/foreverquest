@@ -88,8 +88,14 @@ describe("Movers", () =>
         const zone = await TestAssets.zone("testfield");
         const movers = new Movers(zone);
         const lift = movers.mover("lift");
+        const [destinationX, destinationY, destinationZ] = lift.entry.cellsMoved[4];
+        const bystander = body(zone, [destinationX, destinationY + 1, destinationZ]);
 
         lift.setTarget(1);
+        movers.tick(TICK, [bystander]);
+
+        assert.equal(bystander.riding, null, "The lift carried an entity from its destination");
+
         const [x, y, z] = lift.entry.cells[4];
         const rider = new Entity(1, new Appearance(library));
 
@@ -97,11 +103,12 @@ describe("Movers", () =>
 
         for(let i = 0; i < 40 && !rider.riding; i++)
         {
-            movers.tick(TICK, [rider]);
+            movers.tick(TICK, [rider, bystander]);
             rider.tick(TICK, zone);
         }
 
         assert.equal(rider.riding, lift);
+        assert.equal(bystander.riding, null);
         const landed = rider.position.y;
 
         movers.tick(TICK, [rider]);

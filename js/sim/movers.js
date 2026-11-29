@@ -74,11 +74,11 @@ export class Mover
 
     claimRiders(zone, entities)
     {
-        const [from, to] = this.ends();
+        const [from] = this.ends();
 
         for(const entity of entities)
         {
-            if(this.riders.includes(entity) || (!isOnTop(zone, entity, from) && !isOnTop(zone, entity, to))) { continue; }
+            if(this.riders.includes(entity) || !isOnTop(zone, entity, from)) { continue; }
 
             this.riders.push(entity);
             entity.riding = this;
