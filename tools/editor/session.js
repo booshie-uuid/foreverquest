@@ -23,8 +23,8 @@ const QUARTER = Math.PI / 2;
 const PRECISION = 1e6;
 const LEVEL = 1;
 const MAX_AGE = 100;
-const MAX_CAPTURE = { prefab: 96, object: 8 };
-const CAPTURED = { prefab: "prefabs", object: "objects" };
+const MAX_CAPTURE = { prefab: 96, building: 96, object: 8 };
+const CAPTURED = { prefab: "prefabs", building: "prefabs", object: "objects" };
 const LAYOUTS = path.join("props", "layouts.json");
 const ID_PATTERN = /^[a-z][A-Za-z0-9]*$/;
 const NEW_ZONE = { sizes: [128, 256, 512, 1024], height: 256, base: 48 };
@@ -729,9 +729,10 @@ export class EditSession
     /* CAPTURE ****************************************************************/
 
     // Copies the cubes in `box`, [x0, y0, z0, x1, y1, z1] in cells, to a new
-    // prefab or object `id` in content/, as data, trimmed to the cubes it
-    // holds. A placement's cubes are copied too, but then the cubes stay, as
-    // `replace` gives way to the new piece only for the zone's own cubes.
+    // prefab, building or object `id` in content/, as data, trimmed to the
+    // cubes it holds. A placement's cubes are copied too, but then the cubes
+    // stay, as `replace` gives way to the new piece only for the zone's own
+    // cubes.
     async capture({ box, id, as, replace })
     {
         const messages = [];
@@ -747,11 +748,11 @@ export class EditSession
 
         if(size.some((count) => count > MAX_CAPTURE[as])) { throw new Error("A captured " + as + " is at most " + MAX_CAPTURE[as] + " cubes a side; this one is " + size.join(" × ") + "."); }
 
-        const data = as === "prefab" ? this.prefabData(cells, low, size) : this.objectData(cells, low, size);
+        const data = as === "object" ? this.objectData(cells, low, size) : this.prefabData(cells, low, size, as === "building");
         const file = path.join(this.contentRoot, CAPTURED[as], id + ".json");
         const blocks = new Map(this.context.blocks.map((block) => [block.id, block]));
         const problems = [];
-        const baked = as === "prefab" ? Props.fromCells(data, blocks, "Prefab " + id, problems) : Objects.bakeData(id, data, blocks, "Object " + id, problems);
+        const baked = as === "object" ? Objects.bakeData(id, data, blocks, "Object " + id, problems) : Props.fromCells(data, blocks, "Prefab " + id, problems);
 
         if(!baked) { throw new Error(problems.join("\n")); }
 
@@ -776,7 +777,7 @@ export class EditSession
         const size = [this.zone.columns, this.zone.height, this.zone.columns];
         const isBox = Array.isArray(box) && box.length === 6 && box.every(Number.isInteger) && [0, 1, 2].every((axis) => box[axis] >= 0 && box[axis] <= box[axis + 3] && box[axis + 3] < size[axis]);
 
-        if(!CAPTURED[as]) { throw new Error("Capture as a prefab or an object."); }
+        if(!CAPTURED[as]) { throw new Error("Capture as a prefab, a building or an object."); }
         if(!ID_PATTERN.test(id ?? "")) { throw new Error("The name needs to start with a lower-case letter and hold only letters and digits."); }
         if(this.context.prefabs[id] || this.context.objects[id]) { throw new Error("A prefab or object called " + id + " exists already."); }
         if(!isBox) { throw new Error("The capture box needs two corners inside the zone."); }
@@ -808,14 +809,14 @@ export class EditSession
         return cubes;
     }
 
-    prefabData(cells, low, size)
+    prefabData(cells, low, size, isBuilding)
     {
         const palette = [null, ...new Set(cells.map((cell) => cell[3]))];
         const data = new Uint8Array(size[0] * size[1] * size[2]);
 
         for(const [x, y, z, id] of cells) { data[((y - low[1]) * size[2] + z - low[2]) * size[0] + x - low[0]] = palette.indexOf(id); }
 
-        return { cells: size, palette, runs: FineMesher.encode(data) };
+        return { cells: size, palette, runs: FineMesher.encode(data), isBuilding };
     }
 
     // Each cube becomes FINE by FINE by FINE fine cubes of its block.

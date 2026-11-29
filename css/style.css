@@ -123,7 +123,7 @@ button
 {
     position: absolute;
     top: 16px;
-    bottom: 16px;
+    bottom: 44px;
     left: 16px;
     width: 348px;
     display: flex;
@@ -303,7 +303,7 @@ button
 .preview-bar
 {
     position: absolute;
-    bottom: 16px;
+    bottom: 44px;
     left: calc(380px + (100% - 380px) / 2);
     transform: translateX(-50%);
     display: flex;
@@ -354,22 +354,43 @@ button
 }
 
 
-/* GAME HUD *******************************************************************/
+/* STATUS BAR *****************************************************************/
+
+.status-bar
+{
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 18px;
+    padding: 5px 10px;
+    color: var(--ink-soft);
+    font: 12px Consolas, monospace;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.status-context
+{
+    display: flex;
+    gap: 18px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.status-dirty
+{
+    color: var(--accent);
+}
 
 .frame-stats
 {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 6px 14px;
-    color: var(--accent);
-    background: rgb(0 0 0 / 0.75);
-    border: 1px solid var(--accent);
-    font: 16px monospace;
-    pointer-events: none;
-    z-index: 10;
+    margin-left: auto;
 }
+
+
+/* GAME HUD *******************************************************************/
 
 .hud
 {
@@ -424,7 +445,7 @@ button
 {
     position: absolute;
     left: 16px;
-    bottom: 16px;
+    bottom: 44px;
     width: min(440px, calc(100% - 32px));
     height: 168px;
     padding: 8px 10px;
@@ -452,7 +473,7 @@ button
 {
     position: absolute;
     right: 16px;
-    bottom: 16px;
+    bottom: 44px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -999,24 +1020,6 @@ button
 {
     color: #111;
 }
-.editor-status
-{
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-    display: flex;
-    gap: 18px;
-    padding: 5px 10px;
-    color: var(--ink-soft);
-    font: 12px Consolas, monospace;
-}
-
-.editor-dirty
-{
-    margin-left: auto;
-    color: var(--accent);
-}
 
 .editor-pins
 {
@@ -1107,7 +1110,7 @@ button
     {
         top: auto;
         right: 8px;
-        bottom: 8px;
+        bottom: 44px;
         left: 8px;
         width: auto;
         height: 52%;

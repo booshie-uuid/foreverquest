@@ -35,7 +35,7 @@ async function start()
     try
     {
         const params = new URLSearchParams(location.search);
-        const app = new App(container, readStorage(), await AssetSource.http("assets/"), { zone: params.get("zone") ?? undefined, showStats: params.has("stats"), edit: editOf(params) });
+        const app = new App(container, readStorage(), await AssetSource.http("assets/"), { zone: params.get("zone") ?? undefined, edit: editOf(params) });
 
         window.foreverQuest = app;
         await app.start();

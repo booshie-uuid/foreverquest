@@ -9,21 +9,20 @@ import { Library } from "./kit/library.js";
 import { MaterialLibrary } from "./engine/materials.js";
 import { RegionStreamer } from "./engine/region-streamer.js";
 import { Renderer } from "./engine/renderer.js";
-import { StatsOverlay } from "./ui/stats-overlay.js";
+import { StatusBar } from "./ui/status-bar.js";
 import { WorldAtlas } from "./engine/world-atlas.js";
 
 export class App
 {
     // `edit` opens the game in the editor, with the camera at `edit.view`
     // when it is given.
-    constructor(container, storage, assets, { zone = "hearthmere", showStats = false, edit = null } = {})
+    constructor(container, storage, assets, { zone = "hearthmere", edit = null } = {})
     {
         this.container = container;
         this.assets = assets;
         this.startZone = zone;
-        this.showStats = showStats;
         this.edit = edit;
-        this.stats = null;
+        this.status = null;
         this.content = null;
         this.streamer = null;
         this.store = new CharacterStore(storage);
@@ -55,6 +54,7 @@ export class App
             loading.remove();
         }
 
+        this.status = new StatusBar(this.container, this);
         this.appearance = new Appearance(this.library, this.store.load() ?? {});
         this.creator = new CreatorScreen(
             this.container,
@@ -68,8 +68,6 @@ export class App
 
         this.showCreator("create");
         this.renderer.start();
-
-        if(this.showStats) { this.stats = new StatsOverlay(this.container, this); }
 
         if(this.edit)
         {
@@ -106,6 +104,7 @@ export class App
     {
         this.creator.open(this.appearance, mode === "edit" ? "edit" : "create");
         this.renderer.setScreen(this.creator);
+        this.status.setContext([]);
     }
 
     confirmCreator(draft)
@@ -119,7 +118,7 @@ export class App
     {
         if(!this.game)
         {
-            this.game = new GameScreen(this.container, this.renderer.canvas, this.appearance, this.materials, this.graphics, () => this.showCreator("edit"), this.content, this.streamer, (id) => this.travel(id));
+            this.game = new GameScreen(this.container, this.renderer.canvas, this.appearance, this.materials, this.graphics, () => this.showCreator("edit"), this.content, this.streamer, (id) => this.travel(id), this.status);
         }
 
         this.renderer.setScreen(this.game);

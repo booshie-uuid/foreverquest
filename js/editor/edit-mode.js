@@ -177,6 +177,7 @@ export class EditMode
         this.panel.setCard(null);
         this.panel.hide();
         this.screen.hud.show();
+        this.screen.drawStatus();
         this.screen.resume();
     }
 
@@ -280,7 +281,7 @@ export class EditMode
 
         const count = this.state.steps;
 
-        this.panel.setStatus(parts, this.state.isDirty ? "● " + count + " change" + (count === 1 ? "" : "s") + " not saved" : "");
+        this.screen.status.setContext(parts, this.state.isDirty ? "● " + count + " change" + (count === 1 ? "" : "s") + " not saved" : "");
     }
 
     // One cube's worth of texture on the top and two sides, seen from above.

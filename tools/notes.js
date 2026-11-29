@@ -83,7 +83,7 @@ async function capture(zone, id)
             edit.setTool("notes");
             edit.tools.notes.show(edit.tools.notes.notes.find((entry) => entry.id === noteId), false);
 
-            for(const selector of [".editor-bar", ".editor-palette", ".editor-status"]) { document.querySelector(selector).hidden = true; }
+            for(const selector of [".editor-bar", ".editor-palette", ".status-bar"]) { document.querySelector(selector).hidden = true; }
         }, note.id);
         await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
         fs.mkdirSync(SCREENS, { recursive: true });

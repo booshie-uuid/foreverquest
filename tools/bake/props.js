@@ -69,9 +69,10 @@ export function record(build, ...args)
 
 // A prefab captured from a zone holds its `cells`, [width, height, depth] in
 // cubes, with a `palette` of block ids after a first null and `runs` of
-// [palette index, count], y then z then x. Each row's runs become blocks of
-// one block type each. The origin is the cube corner nearest the middle of
-// the bottom, so a quarter turn keeps every cube on the grid.
+// [palette index, count], y then z then x, and `isBuilding` true for one the
+// editor lists with the buildings. Each row's runs become blocks of one block
+// type each. The origin is the cube corner nearest the middle of the bottom,
+// so a quarter turn keeps every cube on the grid.
 export function fromCells(data, blocks, where, problems)
 {
     const [width, height, depth] = Array.isArray(data.cells) ? data.cells : [];
@@ -115,7 +116,7 @@ export function fromCells(data, blocks, where, problems)
         at += count;
     }
 
-    return { blocks: out, colliders: [], lights: [], rooms: [], doors: [], clears: [], objects: [], problems: [], cells: data.cells };
+    return { blocks: out, colliders: [], lights: [], rooms: [], doors: [], clears: [], objects: [], problems: [], cells: data.cells, isBuilding: data.isBuilding === true };
 }
 
 function facesOf({ faces })

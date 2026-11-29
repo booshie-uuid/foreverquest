@@ -12,7 +12,7 @@ F8 again, or the Play button, leaves the editor and lands the character where th
 
 ## Modes and Keys
 
-The tool bar along the top shows each mode as a tab, with the mode's number key on a key cap. A locked zone has Cubes, Objects, Brush and Notes modes; a zone whose terrain is not locked in yet has Terrain mode in place of Cubes, on the same key, and no Brush mode. The Zone tab follows the modes. Undo, redo, save and play sit at the right of the tabs. The row under the open tab shows the mode's tools, then, after a divider, the options of the tool that is on. A tool acts in the world only while its mode is open, so the Zone tab, which holds settings, turns the tool off. Escape, once nothing is left for it to cancel, also turns the tool off, so a click in the world changes nothing until a tool is chosen again. The palette, the inspector and the bench show each block and piece by its name, such as Lamp Post, and give its id, such as `lampPost`, in the tooltip and the inspector. The palette on the left changes with the mode, the inspector on the right shows the selection, and the status line along the bottom shows the cell under the pointer, its height above the ground, its region and age, and the number of changes not saved.
+The tool bar along the top shows each mode as a tab, with the mode's number key on a key cap. A locked zone has Cubes, Objects, Brush and Notes modes; a zone whose terrain is not locked in yet has Terrain mode in place of Cubes, on the same key, and no Brush mode. The Zone tab follows the modes. Undo, redo, save and play sit at the right of the tabs. The row under the open tab shows the mode's tools, then, after a divider, the options of the tool that is on. A tool acts in the world only while its mode is open, so the Zone tab, which holds settings, turns the tool off. Escape, once nothing is left for it to cancel, also turns the tool off, so a click in the world changes nothing until a tool is chosen again. The palette, the inspector and the bench show each block and piece by its name, such as Lamp Post, and give its id, such as `lampPost`, in the tooltip and the inspector. The palette on the left changes with the mode, the inspector on the right shows the selection, and the status bar along the bottom shows the cell under the pointer, its height above the ground, its region and age, the zone's name and, straight after it, the number of changes not saved. The frame stats stay at the bar's right, as in the game.
 
 | Key | Action |
 |---|---|
@@ -67,18 +67,19 @@ The inspector of a construct sets **Wakes when near**, its wake distance in metr
 
 #### Capture
 
-Capture saves the cubes in a box as a new prefab or object, as a data file in `content/`. The steps:
+Capture saves the cubes in a box as a new prefab, building or object, as a data file in `content/`. The steps:
 
 1. Choose **Capture** in Objects mode's tool bar.
 2. Click one corner of the box's footprint, then the opposite corner. A click on the top of the ground marks the cube above it, so the box stands on the ground and leaves it out; Shift+Page Down later takes the ground in, as for a paved floor. The footprint lies flat at the lower corner's height.
 3. Move the pointer up or down: the box's top follows it, starting at the highest cube in the footprint. Click to set it. Page Up or Page Down, or **Raise** and **Lower**, then moves the top a cube, and with Shift the bottom.
-4. Name the piece, and choose **Save as prefab** or **Save as object**. Escape or Cancel puts the box away, ready for a new one.
+4. Name the piece, and choose **Save as prefab**, **Save as building** or **Save as object**. Escape or Cancel puts the box away, ready for a new one.
 
 The box shrinks to the cubes it holds, without water. A placement's cubes are copied too, so a building's doorway can become a piece of its own. **Put the new piece in the cubes' place**, on by default, removes the cubes and places the new piece where they stood, as one step of the undo history; when a placement owns some of the cubes, they stay, and only the file is written.
 
 | Saved as | Becomes | Size |
 |---|---|---|
 | Prefab | `content/prefabs/<name>.json`, a prefab at cube scale that places and turns like any other | At most 96 cubes a side |
+| Building | `content/prefabs/<name>.json` with `isBuilding` true, a prefab that the palette lists under Buildings | At most 96 cubes a side |
 | Object | `content/objects/<name>.json`, an object in which each cube becomes 8 × 8 × 8 fine cubes of its block, for detail in the bench | At most 8 cubes a side |
 
 The server then runs the full bake, about 10 seconds, and the page loads again at the camera's view, so the palette lists the new piece; a new object opens in the bench. The zone's changes that are not saved stay in the server's session. The file stays when the step is undone.

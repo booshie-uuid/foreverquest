@@ -11,6 +11,7 @@ import * as zlib from "node:zlib";
 import { describe, it } from "node:test";
 import { EditSession } from "../../tools/editor/session.js";
 import { EditorRoutes } from "../../tools/editor/routes.js";
+import { ObjectsTool } from "../../js/editor/objects-tool.js";
 
 const CONTENT = path.resolve(import.meta.dirname, "..", "..", "content");
 const REGION = RegionCodec.REGION;
@@ -347,6 +348,22 @@ describe("Capture", () =>
         });
     });
 
+    it("saves the cubes as a building, a prefab the bake marks as a building, and puts it in their place", async () =>
+    {
+        await withArch(async (session, root) =>
+        {
+            const [x, y, z] = ARCH;
+            const props = session.zone.props.length;
+            const answer = await session.capture({ box: [x, y, z, x + 2, y + 1, z + 1], id: "testHall", as: "building", replace: true });
+            const saved = JSON.parse(fs.readFileSync(path.join(root, "prefabs", "testHall.json"), "utf8"));
+
+            assert.deepEqual([answer.written, saved.cells, saved.isBuilding], [["prefabs/testHall.json"], [3, 2, 2], true]);
+            assert.equal(session.context.prefabs.testHall.isBuilding, true);
+            assert.equal(session.zone.props.at(-1).prefab, "testHall");
+            assert.equal(session.zone.props.length, props + 1);
+        });
+    });
+
     it("saves the cubes as an object of eight fine cubes a side for each, without replacing them", async () =>
     {
         await withArch(async (session, root) =>
@@ -378,6 +395,23 @@ describe("Capture", () =>
             await assert.rejects(session.capture({ box: [x, y + 5, z, x + 2, y + 6, z + 1], id: "testAir", as: "prefab" }), /no cubes/);
             await assert.rejects(session.capture({ box: [x - 10, y - 1, z, x + 2, y + 1, z + 1], id: "testWide", as: "object" }), /at most 8 cubes/);
         });
+    });
+});
+
+describe("The Objects palette", () =>
+{
+    it("lists a prefab with doors or marked as a building under Buildings, and every other prefab under Prefabs", () =>
+    {
+        const prefabs = { arch: { doors: [] }, captured: { doors: [], isBuilding: false }, hall: { doors: [], isBuilding: true }, cottage: { doors: [{ size: [1, 2, 1], at: [0, 1, 0] }] } };
+        const tool = new ObjectsTool({ content: { prefabs, objects: {}, catalogue: { pieceTypes: [], packs: [], pieces: {} } }, redraw: () => {} });
+
+        tool.setTab("buildings");
+
+        const buildings = tool.ids();
+
+        tool.setTab("prefabs");
+
+        assert.deepEqual([buildings, tool.ids()], [["cottage", "hall"], ["arch", "captured"]]);
     });
 });
 

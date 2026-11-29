@@ -179,7 +179,7 @@ export class ObjectsTool
 
         if(!prefab) { return null; }
 
-        return { tab: (prefab.doors ?? []).length > 0 ? "buildings" : "prefabs", id: owner.name };
+        return { tab: isBuilding(prefab) ? "buildings" : "prefabs", id: owner.name };
     }
 
     reveal(entry)
@@ -203,9 +203,7 @@ export class ObjectsTool
         if(this.tab === "objects") { return Object.keys(objects).sort(); }
         if(this.tab === "constructs") { return [...this.editor.constructs.keys()].sort(); }
 
-        const isBuilding = (id) => (prefabs[id].doors ?? []).length > 0;
-
-        return Object.keys(prefabs).filter((id) => isBuilding(id) === (this.tab === "buildings")).sort();
+        return Object.keys(prefabs).filter((id) => isBuilding(prefabs[id]) === (this.tab === "buildings")).sort();
     }
 
     setTab(tab)
@@ -753,10 +751,11 @@ export class ObjectsTool
         this.editor.panel.setCard(
         {
             title: "Capture " + [x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1].join(" × ") + " cubes",
-            content: [nameField, replaceField, Controls.element("div", "editor-hint", "Page Up and Page Down move the top of the box a cube; with Shift, its bottom. The box shrinks to the cubes it holds. A prefab stays at cube scale; an object, at most 8 cubes a side, turns each cube into 8 × 8 × 8 fine cubes.")],
+            content: [nameField, replaceField, Controls.element("div", "editor-hint", "Page Up and Page Down move the top of the box a cube; with Shift, its bottom. The box shrinks to the cubes it holds. A prefab or building stays at cube scale; an object, at most 8 cubes a side, turns each cube into 8 × 8 × 8 fine cubes.")],
             actions:
             [
                 { label: "Save as prefab", isOn: true, action: "capture-prefab", onClick: () => save("prefab") },
+                { label: "Save as building", action: "capture-building", onClick: () => save("building") },
                 { label: "Save as object", action: "capture-object", onClick: () => save("object") },
                 { label: "Cancel", action: "capture-cancel", onClick: () => this.clearCapture() },
             ],
@@ -779,6 +778,11 @@ function footprintOf(from, to)
     const y = Math.min(from[1], to[1]);
 
     return [Math.min(from[0], to[0]), y, Math.min(from[2], to[2]), Math.max(from[0], to[0]), y, Math.max(from[2], to[2])];
+}
+
+function isBuilding(prefab)
+{
+    return prefab.isBuilding === true || (prefab.doors ?? []).length > 0;
 }
 
 // A click on the top of a cube marks the cell above it, so a capture box

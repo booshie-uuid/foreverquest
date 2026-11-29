@@ -59,7 +59,7 @@ export const tests =
         },
     },
     {
-        name: "a click adds a cube that the server bakes into the zone, and undo takes it away",
+        name: "a click adds a cube that the server bakes into the zone, the status bar counts it after the zone's name, and undo takes it away",
         run: async ({ page, baseUrl, screenshot }) =>
         {
             await openEditor(page, baseUrl);
@@ -86,7 +86,9 @@ export const tests =
                     const chunk = region.chunks.find((entry) => entry.x === Math.floor(x / 32) && entry.y === Math.floor(y / 32) && entry.z === Math.floor(z / 32));
                     const served = chunk.cells ? chunk.cells[((y % 32) * 32 + (z % 32)) * 32 + (x % 32)] : chunk.uniform;
 
-                    return { block: edit.zone.blockAt(x, y, z), served, cobble: edit.blocks.number("cobble"), isDirty: edit.state.isDirty };
+                    const status = [...document.querySelectorAll(".status-context span")].map((span) => span.textContent).slice(-2);
+
+                    return { block: edit.zone.blockAt(x, y, z), served, cobble: edit.blocks.number("cobble"), isDirty: edit.state.isDirty, status, zoneName: edit.zone.name };
                 }, target);
 
                 await page.evaluate(() => window.foreverQuest.game.editMode.undo());
@@ -97,6 +99,7 @@ export const tests =
                 assert.equal(added.block, added.cobble, "The cube was not added");
                 assert.equal(added.served, added.cobble, "The server did not bake the cube into the region it serves");
                 assert.equal(added.isDirty, true);
+                assert.deepEqual(added.status, [added.zoneName, "● 1 change not saved"]);
                 assert.equal(undone, 0, "Undo left the cube");
             }
             finally

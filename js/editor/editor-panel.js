@@ -13,7 +13,6 @@ export class EditorPanel
         this.toolbar = Controls.element("div", "panel editor-bar");
         this.palette = Controls.element("div", "panel editor-palette");
         this.inspector = Controls.element("div", "panel editor-inspector");
-        this.status = Controls.element("div", "panel editor-status");
         this.pins = Controls.element("div", "editor-pins");
         this.card = Controls.element("div", "panel editor-card");
         this.message = Controls.element("div", "editor-message");
@@ -25,7 +24,7 @@ export class EditorPanel
         this.message.hidden = true;
         this.legend.hidden = true;
         this.element.hidden = true;
-        this.element.append(this.pins, this.toolbar, this.palette, this.inspector, this.status, this.legend, this.card, this.message);
+        this.element.append(this.pins, this.toolbar, this.palette, this.inspector, this.legend, this.card, this.message);
         container.append(this.element);
     }
 
@@ -289,16 +288,7 @@ export class EditorPanel
         this.inspector.hidden = false;
     }
 
-    /* STATUS *****************************************************************/
-
-    setStatus(parts, unsaved)
-    {
-        const items = parts.map((text) => Controls.element("span", "", text));
-
-        if(unsaved) { items.push(Controls.element("span", "editor-dirty", unsaved)); }
-
-        this.status.replaceChildren(...items);
-    }
+    /* LEGEND *****************************************************************/
 
     // `legend` holds { title, colours }, one colour a level from 0, or null.
     setLegend(legend)

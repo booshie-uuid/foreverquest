@@ -23,9 +23,10 @@ const INSPECT_RANGE = 60;
 export class GameScreen
 {
     // `onTravel(id)` takes the player to another zone.
-    constructor(container, canvas, appearance, materials, graphics, onAppearance, content, streamer, onTravel)
+    constructor(container, canvas, appearance, materials, graphics, onAppearance, content, streamer, onTravel, status)
     {
         this.materials = materials;
+        this.status = status;
         this.content = content;
         this.onAppearance = onAppearance;
         this.size = { width: 1, height: 1 };
@@ -113,6 +114,7 @@ export class GameScreen
         this.syncViews();
         this.applyGraphics();
         this.hud.setZone(zone.id);
+        this.drawStatus();
 
         for(const line of zone.welcome) { this.hud.system(line); }
     }
@@ -404,6 +406,13 @@ export class GameScreen
     {
         this.input.attach();
         this.hud.show();
+        this.drawStatus();
+    }
+
+    drawStatus()
+    {
+        if(this.editMode.isActive) { this.editMode.drawStatus(); }
+        else { this.status.setContext([this.zone.name]); }
     }
 
     hide()
